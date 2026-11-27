@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refresh the app copy</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem}</style>
+</head>
+<body>
+<h2>Refreshing the saved copy of the app...</h2>
+<p id="msg">Please wait.</p>
+<p>Your progress and scores are not deleted.</p>
+<script>
+(async () => {
+  const msg = document.getElementById('msg');
+  try {
+    const regs = navigator.serviceWorker ? await navigator.serviceWorker.getRegistrations() : [];
+    for (const r of regs) await r.unregister();
+    const keys = window.caches ? await caches.keys() : [];
+    for (const k of keys) await caches.delete(k);
+    msg.innerHTML = 'Done (' + regs.length + ' saved copy removed). <a href="/">Open the app</a>';
+    setTimeout(() => { location.replace('/'); }, 1500);
+  } catch (e) {
+    msg.textContent = 'Could not refresh: ' + e;
+  }
+})();
+</script>
+</body>
+</html>

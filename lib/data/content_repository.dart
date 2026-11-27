@@ -1,0 +1,300 @@
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:flutter/services.dart';
+
+import '../widgets/diagram_view.dart';
+import 'districts.dart';
+import 'extras.dart';
+import 'models.dart';
+import 'writing.dart';
+
+/// All exam, subject and question content, loaded once at startup from the
+/// JSON files bundled in assets/content (works fully offline).
+class ContentRepository {
+  ContentRepository({
+    required this.exams,
+    required this.subjects,
+    required this.questions,
+    this.writingSets = const {},
+    this.areaNames = const {},
+    this.areaTopics = const {},
+    this.districts = const [],
+    this.stateMap = StateMap.empty,
+    this.diagrams = const [],
+    this.currentAffairs = CurrentAffairs.empty,
+    this.officialLinks = OfficialLinks.empty,
+  });
+
+  /// Diagrams shown at the top of study topics.
+  final List<Diagram> diagrams;
+
+  List<Diagram> diagramsFor(String subjectId, String topicId) =>
+      diagrams.where((d) => d.topic == '$subjectId/$topicId').toList();
+
+  final CurrentAffairs currentAffairs;
+  final OfficialLinks officialLinks;
+
+  /// The 13 districts of Uttarakhand.
+  final List<District> districts;
+
+  /// District outlines for the clickable state map.
+  final StateMap stateMap;
+
+  List<Question> districtQuestions(String districtId) =>
+      questions.where((q) => q.district == districtId).toList();
+
+  /// Area id → 'subject/topic' that explains it (the "Read more" link).
+  final Map<String, String> areaTopics;
+
+  /// The study topic to read for [q], as (subject, index into its topics).
+  (Subject, int)? topicFor(Question q) {
+    final link = q.area == null ? null : areaTopics[q.area];
+    if (link == null) return null;
+    final parts = link.split('/');
+    final subject = subjects[parts.first];
+    if (subject == null || parts.length < 2) return null;
+    final i = subject.topics.indexWhere((t) => t.id == parts[1]);
+    return i < 0 ? null : (subject, i);
+  }
+
+  /// Area id → name (see tool/gen/areas.py).
+  final Map<String, LText> areaNames;
+
+  /// Writing sets of descriptive papers, keyed 'examId/paperId'.
+  final Map<String, List<WritingSet>> writingSets;
+
+  List<WritingSet> writingSetsFor(Exam exam, ExamPaper paper) =>
+      writingSets['${exam.id}/${paper.id}'] ?? const [];
+
+  final List<Exam> exams;
+  final Map<String, Subject> subjects;
+  final List<Question> questions;
+
+  static const _base = 'assets/content';
+
+  static Future<ContentRepository> load(AssetBundle bundle) async {
+    final examsJson = await bundle.loadString('$_base/exams.json');
+    final subjectsJson = await bundle.loadString('$_base/subjects.json');
+    final subjectIds = (jsonDecode(subjectsJson) as List)
+        .map((s) => (s as Map<String, dynamic>)['id'] as String);
+
+    // Each subject's questions live in questions/<subject id>.json (written by
+    // hand) and questions/generated/<subject id>.json (tool/generate_questions.py).
+    final questionFiles = <String>[];
+    for (final id in subjectIds) {
+      for (final path in [
+        '$_base/questions/$id.json',
+        '$_base/questions/generated/$id.json'
+      ]) {
+        try {
+          questionFiles.add(await bundle.loadString(path));
+        } catch (_) {
+          // No file of this kind for the subject.
+        }
+      }
+    }
+    String? factFiles;
+    try {
+      factFiles = await bundle.loadString('$_base/notes_generated.json');
+    } catch (_) {
+      // No generated fact files.
+    }
+    String? extraNotes;
+    try {
+      extraNotes = await bundle.loadString('$_base/notes_extra.json');
+    } catch (_) {
+      // No extra notes.
+    }
+    String? areas;
+    try {
+      areas = await bundle.loadString('$_base/areas.json');
+    } catch (_) {
+      // No area names.
+    }
+    String? districts;
+    try {
+      districts = await bundle.loadString('$_base/districts.json');
+    } catch (_) {
+      // No district profiles.
+    }
+    String? currentAffairs;
+    try {
+      currentAffairs = await bundle.loadString('$_base/current_affairs.json');
+    } catch (_) {
+      // No capsule.
+    }
+    String? stateMap;
+    try {
+      stateMap = await bundle.loadString('$_base/uk_map.json');
+    } catch (_) {
+      // No state map.
+    }
+    String? diagrams;
+    try {
+      diagrams = await bundle.loadString('$_base/diagrams.json');
+    } catch (_) {
+      // No diagrams.
+    }
+    String? links;
+    try {
+      links = await bundle.loadString('$_base/links.json');
+    } catch (_) {
+      // No official links.
+    }
+    String? writing;
+    try {
+      writing = await bundle.loadString('$_base/writing.json');
+    } catch (_) {
+      // No writing sets.
+    }
+    return ContentRepository.fromJsonStrings(
+      examsJson: examsJson,
+      subjectsJson: subjectsJson,
+      questionFiles: questionFiles,
+      factFilesJson: factFiles,
+      extraNotesJson: extraNotes,
+      writingJson: writing,
+      areasJson: areas,
+      districtsJson: districts,
+      currentAffairsJson: currentAffairs,
+      linksJson: links,
+      diagramsJson: diagrams,
+      stateMapJson: stateMap,
+    );
+  }
+
+  factory ContentRepository.fromJsonStrings({
+    required String examsJson,
+    required String subjectsJson,
+    required List<String> questionFiles,
+    String? factFilesJson,
+    String? extraNotesJson,
+    String? writingJson,
+    String? areasJson,
+    String? districtsJson,
+    String? currentAffairsJson,
+    String? linksJson,
+    String? diagramsJson,
+    String? stateMapJson,
+  }) {
+    final exams = (jsonDecode(examsJson) as List)
+        .map((e) => Exam.fromJson(e as Map<String, dynamic>))
+        .toList();
+    // Fact-file topics (tables from tool/generate_questions.py) go after the
+    // hand-written notes of each subject.
+    final factFiles = factFilesJson == null
+        ? const <String, dynamic>{}
+        : jsonDecode(factFilesJson) as Map<String, dynamic>;
+    // Detailed notes (assets/content/notes_extra.json) follow the core notes.
+    final extraNotes = extraNotesJson == null
+        ? const <String, dynamic>{}
+        : jsonDecode(extraNotesJson) as Map<String, dynamic>;
+    final subjectList = (jsonDecode(subjectsJson) as List).map((s) {
+      final map = Map<String, dynamic>.from(s as Map<String, dynamic>);
+      final detailed = extraNotes[map['id']] as List?;
+      if (detailed != null) {
+        map['topics'] = [...(map['topics'] as List? ?? const []), ...detailed];
+      }
+      final extra = factFiles[map['id']] as List?;
+      if (extra != null) {
+        map['topics'] = [...(map['topics'] as List? ?? const []), ...extra];
+      }
+      return Subject.fromJson(map);
+    });
+    final questions = <Question>[
+      for (final file in questionFiles)
+        ...(jsonDecode(file) as List)
+            .map((q) => Question.fromJson(q as Map<String, dynamic>)),
+    ];
+    return ContentRepository(
+      exams: exams,
+      subjects: {for (final s in subjectList) s.id: s},
+      questions: questions,
+      areaNames: areasJson == null
+          ? const {}
+          : {
+              for (final e
+                  in (jsonDecode(areasJson) as Map<String, dynamic>).entries)
+                e.key: LText.fromJson(e.value),
+            },
+      stateMap: stateMapJson == null
+          ? StateMap.empty
+          : StateMap.fromJson(jsonDecode(stateMapJson) as Map<String, dynamic>),
+      diagrams: diagramsJson == null
+          ? const []
+          : (jsonDecode(diagramsJson) as List)
+              .map((d) => Diagram.fromJson(d as Map<String, dynamic>))
+              .toList(),
+      currentAffairs: currentAffairsJson == null
+          ? CurrentAffairs.empty
+          : CurrentAffairs.fromJson(
+              jsonDecode(currentAffairsJson) as Map<String, dynamic>),
+      officialLinks: linksJson == null
+          ? OfficialLinks.empty
+          : OfficialLinks.fromJson(
+              jsonDecode(linksJson) as Map<String, dynamic>),
+      districts: districtsJson == null
+          ? const []
+          : (jsonDecode(districtsJson) as List)
+              .map((d) => District.fromJson(d as Map<String, dynamic>))
+              .toList(),
+      areaTopics: areasJson == null
+          ? const {}
+          : {
+              for (final e
+                  in (jsonDecode(areasJson) as Map<String, dynamic>).entries)
+                if ((e.value as Map)['topic'] is String)
+                  e.key: (e.value as Map)['topic'] as String,
+            },
+      writingSets: writingJson == null
+          ? const {}
+          : parseWritingSets(jsonDecode(writingJson) as Map<String, dynamic>),
+    );
+  }
+
+  List<Question> questionsFor(Iterable<String> subjectIds) {
+    final ids = subjectIds.toSet();
+    return questions.where((q) => ids.contains(q.subject)).toList();
+  }
+
+  late final Map<String, Question> _byId = {for (final q in questions) q.id: q};
+
+  Question? questionById(String id) => _byId[id];
+
+  /// The day's challenge: [count] questions from different subjects, the
+  /// same for everyone on that date and different on the next.
+  List<Question> dailyQuestions(DateTime day, {int count = 10}) {
+    if (questions.isEmpty) return const [];
+    final seed = day.year * 10000 + day.month * 100 + day.day;
+    final rng = Random(seed);
+    final bySubject = <String, List<Question>>{};
+    for (final q in questions) {
+      bySubject.putIfAbsent(q.subject, () => []).add(q);
+    }
+    for (final pool in bySubject.values) {
+      pool.sort((a, b) => a.id.compareTo(b.id));
+    }
+    final subjectIds = bySubject.keys.toList()..sort();
+    subjectIds.shuffle(rng);
+    final picked = <Question>[];
+    var round = 0;
+    while (picked.length < count && round < count) {
+      for (final id in subjectIds) {
+        if (picked.length >= count) break;
+        final pool = bySubject[id]!;
+        final q = pool[rng.nextInt(pool.length)];
+        if (!picked.contains(q)) picked.add(q);
+      }
+      round++;
+    }
+    return picked;
+  }
+
+  Exam? examById(String id) {
+    for (final exam in exams) {
+      if (exam.id == id) return exam;
+    }
+    return null;
+  }
+}

@@ -1,0 +1,3702 @@
+[
+  {
+    "id": "uksssc_graduate",
+    "category": "state",
+    "icon": "account_balance",
+    "name": {
+      "en": "UKSSSC Graduate Level (Group C)",
+      "hi": "UKSSSC स्नातक स्तरीय परीक्षा (समूह ग)"
+    },
+    "short_name": {
+      "en": "Graduate Level",
+      "hi": "स्नातक स्तरीय"
+    },
+    "body": {
+      "en": "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
+      "hi": "उत्तराखंड अधीनस्थ सेवा चयन आयोग (UKSSSC)"
+    },
+    "posts": {
+      "en": "Patwari, Lekhpal, VDO, VPDO, ARO and other Group C posts",
+      "hi": "पटवारी, लेखपाल, ग्राम विकास अधिकारी, ग्राम पंचायत विकास अधिकारी, सहायक समीक्षा अधिकारी आदि"
+    },
+    "eligibility": {
+      "en": "Graduate in any discipline (check the notification for age limits)",
+      "hi": "किसी भी विषय में स्नातक (आयु सीमा हेतु अधिसूचना देखें)"
+    },
+    "applicants": {
+      "en": "~1.54 lakh registered for 416 posts (2025–26)",
+      "hi": "416 पदों हेतु ~1.54 लाख पंजीकृत (2025–26)"
+    },
+    "official_site": "https://sssc.uk.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "Pattern of the 2022 Patwari/Lekhpal paper: General Hindi 20, General Knowledge/General Studies 40, Uttarakhand 40 (100 questions, 2 hours). A quarter of the marks for a question is deducted for each wrong answer.",
+      "hi": "2022 पटवारी/लेखपाल प्रश्नपत्र का पैटर्न: सामान्य हिंदी 20, सामान्य ज्ञान/सामान्य अध्ययन 40, उत्तराखंड 40 (100 प्रश्न, 2 घंटे)। प्रत्येक गलत उत्तर पर उस प्रश्न के अंकों का चौथाई भाग कटता है।"
+    },
+    "papers": [
+      {
+        "id": "written",
+        "name": {
+          "en": "Written Exam",
+          "hi": "लिखित परीक्षा"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General Hindi",
+              "hi": "सामान्य हिंदी"
+            },
+            "subjects": [
+              "hindi"
+            ],
+            "questions": 20
+          },
+          {
+            "title": {
+              "en": "General Knowledge & General Studies (incl. reasoning, computer)",
+              "hi": "सामान्य ज्ञान एवं सामान्य अध्ययन (तार्किक क्षमता, कंप्यूटर सहित)"
+            },
+            "subjects": [
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy",
+              "reasoning",
+              "computer"
+            ],
+            "questions": 40
+          },
+          {
+            "title": {
+              "en": "Uttarakhand Related Various Knowledge",
+              "hi": "उत्तराखंड से संबंधित विविध जानकारियाँ"
+            },
+            "subjects": [
+              "uk_gk"
+            ],
+            "questions": 40
+          }
+        ],
+        "scoring": {
+          "type": "min_marks",
+          "note": {
+            "en": "UKSSSC minimum qualifying marks: 45% for General/OBC/EWS and 35% for SC/ST. Among those who qualify, selection is by merit (category-wise cut-off).",
+            "hi": "UKSSSC न्यूनतम अर्हक अंक: सामान्य/ओबीसी/ईडब्ल्यूएस हेतु 45% तथा एससी/एसटी हेतु 35%। अर्ह अभ्यर्थियों में चयन श्रेष्ठता (श्रेणीवार कट-ऑफ) से होता है।"
+          },
+          "min_percent": {
+            "UR": 45,
+            "OBC": 45,
+            "EWS": 45,
+            "SC": 35,
+            "ST": 35
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General Hindi (20 questions)",
+        "hi": "सामान्य हिंदी (20 प्रश्न)"
+      },
+      {
+        "en": "General knowledge and general studies (40): history, polity, geography, economy, current affairs, reasoning, computer",
+        "hi": "सामान्य ज्ञान एवं सामान्य अध्ययन (40): इतिहास, राजव्यवस्था, भूगोल, अर्थव्यवस्था, समसामयिकी, तार्किक क्षमता, कंप्यूटर"
+      },
+      {
+        "en": "State related various knowledge – Uttarakhand (40)",
+        "hi": "राज्य से संबंधित विविध जानकारियाँ – उत्तराखंड (40)"
+      }
+    ],
+    "career": {
+      "en": "Patwari / Lekhpal → Revenue Inspector (Kanungo) → Naib Tehsildar → Tehsildar; VDO / VPDO → Assistant Development Officer → Block Development Officer",
+      "hi": "पटवारी / लेखपाल → राजस्व निरीक्षक (कानूनगो) → नायब तहसीलदार → तहसीलदार; ग्राम विकास अधिकारी / ग्राम पंचायत विकास अधिकारी → सहायक विकास अधिकारी → खंड विकास अधिकारी"
+    }
+  },
+  {
+    "id": "ukpsc_upper_pcs",
+    "category": "state",
+    "icon": "gavel",
+    "name": {
+      "en": "UKPSC Upper PCS (State Civil Services Prelims)",
+      "hi": "UKPSC अपर पीसीएस (राज्य सिविल सेवा प्रारंभिक परीक्षा)"
+    },
+    "short_name": {
+      "en": "Upper PCS",
+      "hi": "अपर पीसीएस"
+    },
+    "body": {
+      "en": "Uttarakhand Public Service Commission (UKPSC), Haridwar",
+      "hi": "उत्तराखंड लोक सेवा आयोग (UKPSC), हरिद्वार"
+    },
+    "posts": {
+      "en": "Deputy Collector, Deputy SP, Finance Officer and other Group A/B posts",
+      "hi": "डिप्टी कलेक्टर, पुलिस उपाधीक्षक, वित्त अधिकारी आदि समूह क/ख पद"
+    },
+    "eligibility": {
+      "en": "Graduate in any discipline (check the notification for age limits)",
+      "hi": "किसी भी विषय में स्नातक (आयु सीमा हेतु अधिसूचना देखें)"
+    },
+    "applicants": {
+      "en": "1,49,509 registered; ~1.41 lakh appeared (2024 prelims)",
+      "hi": "1,49,509 पंजीकृत; ~1.41 लाख उपस्थित (2024 प्रारंभिक)"
+    },
+    "official_site": "https://psc.uk.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "Prelims → Mains (descriptive) → Interview. Paper II is qualifying (33%); merit for Mains is decided by Paper I.",
+      "hi": "प्रारंभिक → मुख्य (वर्णनात्मक) → साक्षात्कार। प्रश्नपत्र II क्वालिफाइंग (33%) है; मुख्य परीक्षा हेतु चयन प्रश्नपत्र I के अंकों से होता है।"
+    },
+    "papers": [
+      {
+        "id": "paper1",
+        "name": {
+          "en": "Paper I – General Studies",
+          "hi": "प्रश्नपत्र I – सामान्य अध्ययन"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "Uttarakhand",
+              "hi": "उत्तराखंड"
+            },
+            "subjects": [
+              "uk_gk"
+            ],
+            "questions": 30
+          },
+          {
+            "title": {
+              "en": "History & National Movement",
+              "hi": "इतिहास एवं राष्ट्रीय आंदोलन"
+            },
+            "subjects": [
+              "gs_history"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "Indian Polity",
+              "hi": "भारतीय राजव्यवस्था"
+            },
+            "subjects": [
+              "gs_polity"
+            ],
+            "questions": 20
+          },
+          {
+            "title": {
+              "en": "Geography",
+              "hi": "भूगोल"
+            },
+            "subjects": [
+              "gs_geography"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "Economy",
+              "hi": "अर्थव्यवस्था"
+            },
+            "subjects": [
+              "gs_economy"
+            ],
+            "questions": 20
+          },
+          {
+            "title": {
+              "en": "Science & Technology",
+              "hi": "विज्ञान एवं प्रौद्योगिकी"
+            },
+            "subjects": [
+              "science"
+            ],
+            "questions": 20
+          },
+          {
+            "title": {
+              "en": "Environment",
+              "hi": "पर्यावरण"
+            },
+            "subjects": [
+              "environment"
+            ],
+            "questions": 10
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit paper: only Paper I marks decide who goes to Mains, and only if you clear Paper II (33%). There is no fixed pass mark; the cut-off depends on vacancies.",
+            "hi": "मेरिट प्रश्नपत्र: मुख्य परीक्षा हेतु चयन केवल प्रश्नपत्र I के अंकों से होता है, बशर्ते आप प्रश्नपत्र II (33%) उत्तीर्ण करें। कोई निश्चित उत्तीर्णांक नहीं; कट-ऑफ पदों पर निर्भर।"
+          }
+        }
+      },
+      {
+        "id": "paper2",
+        "name": {
+          "en": "Paper II – General Aptitude (CSAT)",
+          "hi": "प्रश्नपत्र II – सामान्य अभिरुचि (CSAT)"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1.5,
+        "qualifying": true,
+        "sections": [
+          {
+            "title": {
+              "en": "General English",
+              "hi": "सामान्य अंग्रेज़ी"
+            },
+            "subjects": [
+              "english"
+            ],
+            "questions": 10
+          },
+          {
+            "title": {
+              "en": "General Hindi",
+              "hi": "सामान्य हिंदी"
+            },
+            "subjects": [
+              "hindi"
+            ],
+            "questions": 10
+          },
+          {
+            "title": {
+              "en": "Reasoning & Decision Making",
+              "hi": "तार्किक क्षमता एवं निर्णय क्षमता"
+            },
+            "subjects": [
+              "reasoning"
+            ],
+            "questions": 40
+          },
+          {
+            "title": {
+              "en": "Numerical Ability",
+              "hi": "आंकिक क्षमता"
+            },
+            "subjects": [
+              "maths"
+            ],
+            "questions": 40
+          }
+        ],
+        "scoring": {
+          "type": "qualifying",
+          "note": {
+            "en": "Qualifying only: you need at least 33% (50 of 150). These marks are not added to merit.",
+            "hi": "केवल क्वालिफाइंग: न्यूनतम 33% (150 में से 50) आवश्यक। ये अंक मेरिट में नहीं जुड़ते।"
+          },
+          "min_percent": {
+            "ALL": 33
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "History of India and the Indian National Movement",
+        "hi": "भारत का इतिहास एवं भारतीय राष्ट्रीय आंदोलन"
+      },
+      {
+        "en": "Indian and world geography",
+        "hi": "भारत एवं विश्व का भूगोल"
+      },
+      {
+        "en": "Indian polity and governance",
+        "hi": "भारतीय राजव्यवस्था एवं शासन"
+      },
+      {
+        "en": "Economic and social development",
+        "hi": "आर्थिक एवं सामाजिक विकास"
+      },
+      {
+        "en": "Environment, ecology and general science",
+        "hi": "पर्यावरण, पारिस्थितिकी एवं सामान्य विज्ञान"
+      },
+      {
+        "en": "Uttarakhand-specific knowledge",
+        "hi": "उत्तराखंड विशेष ज्ञान"
+      },
+      {
+        "en": "CSAT: comprehension, reasoning, numeracy, decision making",
+        "hi": "CSAT: अपठित, तर्कशक्ति, आंकिक क्षमता, निर्णय क्षमता"
+      }
+    ],
+    "career": {
+      "en": "Deputy Collector (SDM) → Additional District Magistrate → promotion to IAS; Deputy SP → Additional SP → SP / promotion to IPS",
+      "hi": "डिप्टी कलेक्टर (एसडीएम) → अपर ज़िलाधिकारी → आईएएस में पदोन्नति; पुलिस उपाधीक्षक → अपर पुलिस अधीक्षक → पुलिस अधीक्षक / आईपीएस में पदोन्नति"
+    }
+  },
+  {
+    "id": "ukpsc_lower_pcs",
+    "category": "state",
+    "icon": "balance",
+    "name": {
+      "en": "UKPSC Lower PCS (Combined Lower Subordinate Services)",
+      "hi": "UKPSC लोअर पीसीएस (सम्मिलित राज्य अवर अधीनस्थ सेवा)"
+    },
+    "short_name": {
+      "en": "Lower PCS",
+      "hi": "लोअर पीसीएस"
+    },
+    "body": {
+      "en": "Uttarakhand Public Service Commission (UKPSC), Haridwar",
+      "hi": "उत्तराखंड लोक सेवा आयोग (UKPSC), हरिद्वार"
+    },
+    "posts": {
+      "en": "Naib Tehsildar and other subordinate service posts",
+      "hi": "नायब तहसीलदार एवं अन्य अधीनस्थ सेवा पद"
+    },
+    "eligibility": {
+      "en": "Graduate in any discipline (check the notification for age limits)",
+      "hi": "किसी भी विषय में स्नातक (आयु सीमा हेतु अधिसूचना देखें)"
+    },
+    "applicants": {
+      "en": "88,688 registered; 54,410 appeared (prelims, May 2025)",
+      "hi": "88,688 पंजीकृत; 54,410 उपस्थित (प्रारंभिक, मई 2025)"
+    },
+    "official_site": "https://psc.uk.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "Prelims (objective) → Mains (descriptive) → Interview.",
+      "hi": "प्रारंभिक (वस्तुनिष्ठ) → मुख्य (वर्णनात्मक) → साक्षात्कार।"
+    },
+    "papers": [
+      {
+        "id": "prelims",
+        "name": {
+          "en": "Prelims – General Studies & Aptitude",
+          "hi": "प्रारंभिक – सामान्य अध्ययन एवं अभिरुचि"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "Uttarakhand",
+              "hi": "उत्तराखंड"
+            },
+            "subjects": [
+              "uk_gk"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "History",
+              "hi": "इतिहास"
+            },
+            "subjects": [
+              "gs_history"
+            ],
+            "questions": 20
+          },
+          {
+            "title": {
+              "en": "Polity",
+              "hi": "राजव्यवस्था"
+            },
+            "subjects": [
+              "gs_polity"
+            ],
+            "questions": 15
+          },
+          {
+            "title": {
+              "en": "Geography",
+              "hi": "भूगोल"
+            },
+            "subjects": [
+              "gs_geography"
+            ],
+            "questions": 20
+          },
+          {
+            "title": {
+              "en": "Economy",
+              "hi": "अर्थव्यवस्था"
+            },
+            "subjects": [
+              "gs_economy"
+            ],
+            "questions": 10
+          },
+          {
+            "title": {
+              "en": "Science",
+              "hi": "विज्ञान"
+            },
+            "subjects": [
+              "science"
+            ],
+            "questions": 15
+          },
+          {
+            "title": {
+              "en": "Environment",
+              "hi": "पर्यावरण"
+            },
+            "subjects": [
+              "environment"
+            ],
+            "questions": 5
+          },
+          {
+            "title": {
+              "en": "Reasoning",
+              "hi": "तार्किक क्षमता"
+            },
+            "subjects": [
+              "reasoning"
+            ],
+            "questions": 20
+          },
+          {
+            "title": {
+              "en": "Numerical Ability",
+              "hi": "आंकिक क्षमता"
+            },
+            "subjects": [
+              "maths"
+            ],
+            "questions": 20
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Screening test: no fixed pass mark. Candidates are shortlisted for Mains by category-wise cut-off. Sources differ on whether prelims has one 150-mark paper or two papers – confirm with the notification.",
+            "hi": "छँटनी परीक्षा: कोई निश्चित उत्तीर्णांक नहीं। मुख्य परीक्षा हेतु श्रेणीवार कट-ऑफ से चयन। प्रारंभिक में एक 150 अंकों का प्रश्नपत्र है या दो, इस पर स्रोतों में अंतर है – अधिसूचना से पुष्टि करें।"
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General studies: history, polity, geography, economy, science",
+        "hi": "सामान्य अध्ययन: इतिहास, राजव्यवस्था, भूगोल, अर्थव्यवस्था, विज्ञान"
+      },
+      {
+        "en": "Uttarakhand-specific knowledge",
+        "hi": "उत्तराखंड विशेष ज्ञान"
+      },
+      {
+        "en": "Reasoning and numerical ability",
+        "hi": "तार्किक एवं आंकिक क्षमता"
+      }
+    ],
+    "career": {
+      "en": "Naib Tehsildar → Tehsildar → Deputy Collector",
+      "hi": "नायब तहसीलदार → तहसीलदार → डिप्टी कलेक्टर"
+    }
+  },
+  {
+    "id": "uksssc_forest_guard",
+    "category": "state",
+    "icon": "forest",
+    "name": {
+      "en": "UKSSSC Forest Guard (Van Aarakshi)",
+      "hi": "UKSSSC वन आरक्षी"
+    },
+    "short_name": {
+      "en": "Forest Guard",
+      "hi": "वन आरक्षी"
+    },
+    "body": {
+      "en": "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
+      "hi": "उत्तराखंड अधीनस्थ सेवा चयन आयोग (UKSSSC)"
+    },
+    "posts": {
+      "en": "Forest Guard, Uttarakhand Forest Department",
+      "hi": "वन आरक्षी, उत्तराखंड वन विभाग"
+    },
+    "eligibility": {
+      "en": "12th pass (Intermediate); physical standards apply",
+      "hi": "इंटरमीडिएट (12वीं) उत्तीर्ण; शारीरिक मानक लागू"
+    },
+    "applicants": {
+      "en": "~1.5 lakh applied (earlier round; single source)",
+      "hi": "~1.5 लाख आवेदन (पिछला चक्र; एकल स्रोत)"
+    },
+    "official_site": "https://sssc.uk.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "Pattern from the official 2022 syllabus: General Hindi 20, General Knowledge & General Studies 40, Uttarakhand 40 (100 questions, 2 hours, a quarter mark cut per wrong answer). Then a physical walking test and medical; check the notification for the walk distance and time limit.",
+      "hi": "आधिकारिक 2022 पाठ्यक्रम के अनुसार पैटर्न: सामान्य हिंदी 20, सामान्य ज्ञान एवं सामान्य अध्ययन 40, उत्तराखंड 40 (100 प्रश्न, 2 घंटे, प्रत्येक गलत उत्तर पर चौथाई अंक कटता है)। इसके बाद शारीरिक पैदल चाल परीक्षा एवं चिकित्सा परीक्षण; दूरी एवं समय सीमा हेतु अधिसूचना देखें।"
+    },
+    "papers": [
+      {
+        "id": "written",
+        "name": {
+          "en": "Written Exam",
+          "hi": "लिखित परीक्षा"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General Hindi",
+              "hi": "सामान्य हिंदी"
+            },
+            "subjects": [
+              "hindi"
+            ],
+            "questions": 20
+          },
+          {
+            "title": {
+              "en": "General Knowledge & General Studies (incl. reasoning, computer)",
+              "hi": "सामान्य ज्ञान एवं सामान्य अध्ययन (तार्किक क्षमता, कंप्यूटर सहित)"
+            },
+            "subjects": [
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy",
+              "reasoning",
+              "computer"
+            ],
+            "questions": 40
+          },
+          {
+            "title": {
+              "en": "Uttarakhand Related Various Knowledge",
+              "hi": "उत्तराखंड से संबंधित विविध जानकारियाँ"
+            },
+            "subjects": [
+              "uk_gk"
+            ],
+            "questions": 40
+          }
+        ],
+        "scoring": {
+          "type": "min_marks",
+          "note": {
+            "en": "UKSSSC minimum qualifying marks: 45% for General/OBC/EWS and 35% for SC/ST. Among those who qualify, selection is by merit (category-wise cut-off).",
+            "hi": "UKSSSC न्यूनतम अर्हक अंक: सामान्य/ओबीसी/ईडब्ल्यूएस हेतु 45% तथा एससी/एसटी हेतु 35%। अर्ह अभ्यर्थियों में चयन श्रेष्ठता (श्रेणीवार कट-ऑफ) से होता है।"
+          },
+          "min_percent": {
+            "UR": 45,
+            "OBC": 45,
+            "EWS": 45,
+            "SC": 35,
+            "ST": 35
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General Hindi (20 questions)",
+        "hi": "सामान्य हिंदी (20 प्रश्न)"
+      },
+      {
+        "en": "General knowledge and general studies (40): reasoning and mental ability, history, geography, polity, economics, current events, computer fundamentals",
+        "hi": "सामान्य ज्ञान एवं सामान्य अध्ययन (40): सामान्य बुद्धि परीक्षण एवं मानसिक योग्यता, इतिहास, भूगोल, राजनीति विज्ञान, अर्थशास्त्र, समसामयिक घटनाएँ, कंप्यूटर की मूलभूत जानकारी"
+      },
+      {
+        "en": "Uttarakhand related various knowledge (40)",
+        "hi": "उत्तराखंड से संबंधित विविध जानकारियाँ (40)"
+      }
+    ],
+    "career": {
+      "en": "Forest Guard → Forester (Van Daroga) → Deputy Ranger → Range Forest Officer",
+      "hi": "वन आरक्षी → वन दरोगा → उप वन क्षेत्राधिकारी → वन क्षेत्राधिकारी (रेंजर)"
+    }
+  },
+  {
+    "id": "uksssc_lt_teacher",
+    "category": "state",
+    "icon": "school",
+    "name": {
+      "en": "UKSSSC Assistant Teacher (LT Grade)",
+      "hi": "UKSSSC सहायक अध्यापक (एलटी)"
+    },
+    "short_name": {
+      "en": "LT Teacher",
+      "hi": "एलटी शिक्षक"
+    },
+    "body": {
+      "en": "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
+      "hi": "उत्तराखंड अधीनस्थ सेवा चयन आयोग (UKSSSC)"
+    },
+    "posts": {
+      "en": "Assistant Teacher (LT) in government secondary schools",
+      "hi": "राजकीय माध्यमिक विद्यालयों में सहायक अध्यापक (एलटी)"
+    },
+    "eligibility": {
+      "en": "Graduate in the subject + B.Ed (check the notification)",
+      "hi": "संबंधित विषय में स्नातक + बी.एड. (अधिसूचना देखें)"
+    },
+    "applicants": {
+      "en": "51,544 registered; 45,720 appeared for 1,544 posts (Aug 2024)",
+      "hi": "1,544 पदों हेतु 51,544 पंजीकृत; 45,720 उपस्थित (अगस्त 2024)"
+    },
+    "official_site": "https://sssc.uk.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "100 questions, 100 marks, 2 hours, 1/4 mark deducted per wrong answer. The real subject section is specific to your teaching subject; this mock mixes the subjects available. Sources differ on the exact section split.",
+      "hi": "100 प्रश्न, 100 अंक, 2 घंटे, प्रत्येक गलत उत्तर पर 1/4 अंक कटौती। वास्तविक विषय खंड आपके शिक्षण विषय का होता है; यह मॉक उपलब्ध विषयों को मिलाता है। खंडवार विभाजन पर स्रोतों में अंतर है।"
+    },
+    "papers": [
+      {
+        "id": "written",
+        "name": {
+          "en": "Written Exam",
+          "hi": "लिखित परीक्षा"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "Subject Knowledge",
+              "hi": "विषय ज्ञान"
+            },
+            "subjects": [
+              "hindi",
+              "english",
+              "maths",
+              "science"
+            ],
+            "questions": 50
+          },
+          {
+            "title": {
+              "en": "Educational Aptitude & Pedagogy",
+              "hi": "शैक्षिक अभिरुचि एवं शिक्षण शास्त्र"
+            },
+            "subjects": [
+              "pedagogy"
+            ],
+            "questions": 30
+          },
+          {
+            "title": {
+              "en": "General Knowledge (incl. Uttarakhand)",
+              "hi": "सामान्य ज्ञान (उत्तराखंड सहित)"
+            },
+            "subjects": [
+              "uk_gk",
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy"
+            ],
+            "questions": 20
+          }
+        ],
+        "scoring": {
+          "type": "min_marks",
+          "note": {
+            "en": "UKSSSC minimum qualifying marks: 45% for General/OBC/EWS and 35% for SC/ST. Among those who qualify, selection is by merit (category-wise cut-off).",
+            "hi": "UKSSSC न्यूनतम अर्हक अंक: सामान्य/ओबीसी/ईडब्ल्यूएस हेतु 45% तथा एससी/एसटी हेतु 35%। अर्ह अभ्यर्थियों में चयन श्रेष्ठता (श्रेणीवार कट-ऑफ) से होता है।"
+          },
+          "min_percent": {
+            "UR": 45,
+            "OBC": 45,
+            "EWS": 45,
+            "SC": 35,
+            "ST": 35
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "Your teaching subject at graduation level",
+        "hi": "स्नातक स्तर पर आपका शिक्षण विषय"
+      },
+      {
+        "en": "Child development, pedagogy, NEP 2020, RTE Act",
+        "hi": "बाल विकास, शिक्षण शास्त्र, राष्ट्रीय शिक्षा नीति 2020, आरटीई अधिनियम"
+      },
+      {
+        "en": "Uttarakhand GK and general studies",
+        "hi": "उत्तराखंड सामान्य ज्ञान एवं सामान्य अध्ययन"
+      }
+    ],
+    "career": {
+      "en": "Assistant Teacher (LT) → Lecturer (Pravakta) → Headmaster / Principal",
+      "hi": "सहायक अध्यापक (एलटी) → प्रवक्ता → प्रधानाध्यापक / प्रधानाचार्य"
+    }
+  },
+  {
+    "id": "utet",
+    "category": "state",
+    "icon": "menu_book",
+    "name": {
+      "en": "Uttarakhand TET (UTET)",
+      "hi": "उत्तराखंड शिक्षक पात्रता परीक्षा (UTET)"
+    },
+    "short_name": {
+      "en": "UTET",
+      "hi": "UTET"
+    },
+    "body": {
+      "en": "Uttarakhand Board of School Education (UBSE), Ramnagar",
+      "hi": "उत्तराखंड विद्यालयी शिक्षा परिषद, रामनगर"
+    },
+    "posts": {
+      "en": "Eligibility certificate for primary (Paper I) and upper-primary (Paper II) teachers",
+      "hi": "प्राथमिक (प्रश्नपत्र I) एवं उच्च प्राथमिक (प्रश्नपत्र II) शिक्षक हेतु पात्रता प्रमाण पत्र"
+    },
+    "eligibility": {
+      "en": "Paper I: 12th + D.El.Ed; Paper II: Graduate + B.Ed (or equivalent)",
+      "hi": "प्रश्नपत्र I: 12वीं + डी.एल.एड.; प्रश्नपत्र II: स्नातक + बी.एड. (या समकक्ष)"
+    },
+    "applicants": {
+      "en": "~39,100 paper registrations; ~32,750 appeared (2025)",
+      "hi": "~39,100 पंजीकरण; ~32,750 उपस्थित (2025)"
+    },
+    "official_site": "https://ubse.uk.gov.in/document-category/utet/",
+    "verify": true,
+    "notes": {
+      "en": "150 questions, 150 marks, 2½ hours per paper. No negative marking.",
+      "hi": "प्रत्येक प्रश्नपत्र 150 प्रश्न, 150 अंक, 2½ घंटे। कोई ऋणात्मक अंकन नहीं।"
+    },
+    "papers": [
+      {
+        "id": "paper1",
+        "name": {
+          "en": "Paper I (Classes 1–5)",
+          "hi": "प्रश्नपत्र I (कक्षा 1–5)"
+        },
+        "duration_minutes": 150,
+        "negative_marking": 0,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "Child Development & Pedagogy",
+              "hi": "बाल विकास एवं शिक्षण शास्त्र"
+            },
+            "subjects": [
+              "pedagogy"
+            ],
+            "questions": 30
+          },
+          {
+            "title": {
+              "en": "Language I – Hindi",
+              "hi": "भाषा I – हिंदी"
+            },
+            "subjects": [
+              "hindi"
+            ],
+            "questions": 30
+          },
+          {
+            "title": {
+              "en": "Language II – English",
+              "hi": "भाषा II – अंग्रेज़ी"
+            },
+            "subjects": [
+              "english"
+            ],
+            "questions": 30
+          },
+          {
+            "title": {
+              "en": "Mathematics",
+              "hi": "गणित"
+            },
+            "subjects": [
+              "maths"
+            ],
+            "questions": 30
+          },
+          {
+            "title": {
+              "en": "Environmental Studies",
+              "hi": "पर्यावरण अध्ययन"
+            },
+            "subjects": [
+              "environment",
+              "science"
+            ],
+            "questions": 30
+          }
+        ],
+        "scoring": {
+          "type": "qualifying",
+          "note": {
+            "en": "Pass marks: General/EWS 60% (90), OBC/PwD/Ex-servicemen 50% (75), SC/ST 40% (60). Passing gives the TET certificate; there is no merit list.",
+            "hi": "उत्तीर्णांक: सामान्य/ईडब्ल्यूएस 60% (90), ओबीसी/दिव्यांग/पूर्व सैनिक 50% (75), एससी/एसटी 40% (60)। उत्तीर्ण होने पर टीईटी प्रमाण पत्र मिलता है; कोई मेरिट सूची नहीं।"
+          },
+          "min_percent": {
+            "UR": 60,
+            "OBC": 50,
+            "EWS": 60,
+            "SC": 40,
+            "ST": 40
+          }
+        }
+      },
+      {
+        "id": "paper2",
+        "name": {
+          "en": "Paper II (Classes 6–8, Maths & Science)",
+          "hi": "प्रश्नपत्र II (कक्षा 6–8, गणित एवं विज्ञान)"
+        },
+        "duration_minutes": 150,
+        "negative_marking": 0,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "Child Development & Pedagogy",
+              "hi": "बाल विकास एवं शिक्षण शास्त्र"
+            },
+            "subjects": [
+              "pedagogy"
+            ],
+            "questions": 30
+          },
+          {
+            "title": {
+              "en": "Language I – Hindi",
+              "hi": "भाषा I – हिंदी"
+            },
+            "subjects": [
+              "hindi"
+            ],
+            "questions": 30
+          },
+          {
+            "title": {
+              "en": "Language II – English",
+              "hi": "भाषा II – अंग्रेज़ी"
+            },
+            "subjects": [
+              "english"
+            ],
+            "questions": 30
+          },
+          {
+            "title": {
+              "en": "Mathematics & Science",
+              "hi": "गणित एवं विज्ञान"
+            },
+            "subjects": [
+              "maths",
+              "science"
+            ],
+            "questions": 60
+          }
+        ],
+        "scoring": {
+          "type": "qualifying",
+          "note": {
+            "en": "Pass marks: General/EWS 60% (90), OBC/PwD/Ex-servicemen 50% (75), SC/ST 40% (60). Passing gives the TET certificate; there is no merit list.",
+            "hi": "उत्तीर्णांक: सामान्य/ईडब्ल्यूएस 60% (90), ओबीसी/दिव्यांग/पूर्व सैनिक 50% (75), एससी/एसटी 40% (60)। उत्तीर्ण होने पर टीईटी प्रमाण पत्र मिलता है; कोई मेरिट सूची नहीं।"
+          },
+          "min_percent": {
+            "UR": 60,
+            "OBC": 50,
+            "EWS": 60,
+            "SC": 40,
+            "ST": 40
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "Child development and pedagogy",
+        "hi": "बाल विकास एवं शिक्षण शास्त्र"
+      },
+      {
+        "en": "Language I (Hindi) and Language II (English)",
+        "hi": "भाषा I (हिंदी) एवं भाषा II (अंग्रेज़ी)"
+      },
+      {
+        "en": "Mathematics, environmental studies / science",
+        "hi": "गणित, पर्यावरण अध्ययन / विज्ञान"
+      }
+    ],
+    "career": {
+      "en": "UTET pass → Assistant Teacher (primary / upper primary) → Head Teacher → education administration posts",
+      "hi": "UTET उत्तीर्ण → सहायक अध्यापक (प्राथमिक / उच्च प्राथमिक) → प्रधानाध्यापक → शिक्षा प्रशासन के पद"
+    }
+  },
+  {
+    "id": "uksssc_inter_group_c",
+    "category": "state",
+    "icon": "keyboard",
+    "name": {
+      "en": "UKSSSC Intermediate Level (Junior Assistant & Group C)",
+      "hi": "UKSSSC इंटरमीडिएट स्तरीय (कनिष्ठ सहायक एवं समूह ग)"
+    },
+    "short_name": {
+      "en": "Junior Assistant",
+      "hi": "कनिष्ठ सहायक"
+    },
+    "body": {
+      "en": "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
+      "hi": "उत्तराखंड अधीनस्थ सेवा चयन आयोग (UKSSSC)"
+    },
+    "posts": {
+      "en": "Junior Assistant, Computer Operator, Registrar Clerk, Data Entry Operator etc.",
+      "hi": "कनिष्ठ सहायक, कंप्यूटर ऑपरेटर, रजिस्ट्रार कानूनगो लिपिक, डाटा एंट्री ऑपरेटर आदि"
+    },
+    "eligibility": {
+      "en": "12th pass; Hindi typing speed required for Junior Assistant",
+      "hi": "12वीं उत्तीर्ण; कनिष्ठ सहायक हेतु हिंदी टंकण गति आवश्यक"
+    },
+    "applicants": {
+      "en": "Not published; 569 Junior Assistant posts in the 2026 calendar",
+      "hi": "प्रकाशित नहीं; 2026 कैलेंडर में कनिष्ठ सहायक के 569 पद"
+    },
+    "official_site": "https://sssc.uk.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "Pattern of the 2022 Junior Assistant paper: General Knowledge/General Studies 75 and General Hindi 25 (100 questions, 2 hours, 1/4 negative marking), then a qualifying Hindi typing test. The 2026 Junior Assistant & Stenographer notice reportedly lists a 140-mark written exam of 2½ hours – confirm the current pattern.",
+      "hi": "2022 कनिष्ठ सहायक प्रश्नपत्र का पैटर्न: सामान्य ज्ञान/सामान्य अध्ययन 75 एवं सामान्य हिंदी 25 (100 प्रश्न, 2 घंटे, 1/4 ऋणात्मक अंकन), फिर अर्हक हिंदी टंकण परीक्षा। 2026 की कनिष्ठ सहायक एवं आशुलिपिक विज्ञप्ति में कथित रूप से 2½ घंटे की 140 अंकों की लिखित परीक्षा है – वर्तमान पैटर्न की पुष्टि करें।"
+    },
+    "papers": [
+      {
+        "id": "written",
+        "name": {
+          "en": "Written Exam",
+          "hi": "लिखित परीक्षा"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General Knowledge / General Studies (incl. Uttarakhand)",
+              "hi": "सामान्य ज्ञान / सामान्य अध्ययन (उत्तराखंड सहित)"
+            },
+            "subjects": [
+              "uk_gk",
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy",
+              "science",
+              "computer"
+            ],
+            "questions": 75
+          },
+          {
+            "title": {
+              "en": "General Hindi",
+              "hi": "सामान्य हिंदी"
+            },
+            "subjects": [
+              "hindi"
+            ],
+            "questions": 25
+          }
+        ],
+        "scoring": {
+          "type": "min_marks",
+          "note": {
+            "en": "UKSSSC minimum qualifying marks: 45% for General/OBC/EWS and 35% for SC/ST. Among those who qualify, selection is by merit (category-wise cut-off).",
+            "hi": "UKSSSC न्यूनतम अर्हक अंक: सामान्य/ओबीसी/ईडब्ल्यूएस हेतु 45% तथा एससी/एसटी हेतु 35%। अर्ह अभ्यर्थियों में चयन श्रेष्ठता (श्रेणीवार कट-ऑफ) से होता है।"
+          },
+          "min_percent": {
+            "UR": 45,
+            "OBC": 45,
+            "EWS": 45,
+            "SC": 35,
+            "ST": 35
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General knowledge and general studies, including Uttarakhand (75 questions)",
+        "hi": "सामान्य ज्ञान एवं सामान्य अध्ययन, उत्तराखंड सहित (75 प्रश्न)"
+      },
+      {
+        "en": "General Hindi (25)",
+        "hi": "सामान्य हिंदी (25)"
+      },
+      {
+        "en": "Hindi typing test (qualifying)",
+        "hi": "हिंदी टंकण परीक्षा (अर्हक)"
+      }
+    ],
+    "career": {
+      "en": "Junior Assistant → Senior Assistant → Administrative Officer → Senior / Chief Administrative Officer",
+      "hi": "कनिष्ठ सहायक → वरिष्ठ सहायक → प्रशासनिक अधिकारी → वरिष्ठ / मुख्य प्रशासनिक अधिकारी"
+    }
+  },
+  {
+    "id": "uk_police_constable",
+    "category": "defence",
+    "icon": "local_police",
+    "name": {
+      "en": "Uttarakhand Police Constable",
+      "hi": "उत्तराखंड पुलिस आरक्षी"
+    },
+    "short_name": {
+      "en": "Police Constable",
+      "hi": "पुलिस आरक्षी"
+    },
+    "body": {
+      "en": "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
+      "hi": "उत्तराखंड अधीनस्थ सेवा चयन आयोग (UKSSSC)"
+    },
+    "posts": {
+      "en": "Constable – District Police, PAC/IRB",
+      "hi": "आरक्षी – जनपदीय पुलिस, पीएसी/आईआरबी"
+    },
+    "eligibility": {
+      "en": "12th pass; physical standards (height, chest) apply",
+      "hi": "12वीं उत्तीर्ण; शारीरिक मानक (ऊँचाई, सीना) लागू"
+    },
+    "applicants": {
+      "en": "Total not published; 35,017 wrote the exam for 2,000 posts (Aug 2025)",
+      "hi": "कुल संख्या प्रकाशित नहीं; 2,000 पदों हेतु 35,017 ने लिखित परीक्षा दी (अगस्त 2025)"
+    },
+    "official_site": "https://sssc.uk.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "Written paper pattern from the 2021 exam: Part 1 General Hindi (20), Part 2 General Knowledge/General Studies (40), Part 3 Uttarakhand (40). In the 2024–25 round, physical measurement and efficiency tests came first; candidates who passed then took the written exam.",
+      "hi": "2021 परीक्षा के अनुसार लिखित पैटर्न: भाग 1 सामान्य हिंदी (20), भाग 2 सामान्य ज्ञान/सामान्य अध्ययन (40), भाग 3 उत्तराखंड (40)। 2024–25 चक्र में पहले शारीरिक माप एवं दक्षता परीक्षण हुए; सफल अभ्यर्थियों ने फिर लिखित परीक्षा दी।"
+    },
+    "papers": [
+      {
+        "id": "written",
+        "name": {
+          "en": "Written Exam",
+          "hi": "लिखित परीक्षा"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General Hindi",
+              "hi": "सामान्य हिंदी"
+            },
+            "subjects": [
+              "hindi"
+            ],
+            "questions": 20
+          },
+          {
+            "title": {
+              "en": "General Knowledge / General Studies",
+              "hi": "सामान्य ज्ञान / सामान्य अध्ययन"
+            },
+            "subjects": [
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy",
+              "science"
+            ],
+            "questions": 40
+          },
+          {
+            "title": {
+              "en": "Uttarakhand Related Various Knowledge",
+              "hi": "उत्तराखंड से संबंधित विविध जानकारियाँ"
+            },
+            "subjects": [
+              "uk_gk"
+            ],
+            "questions": 40
+          }
+        ],
+        "scoring": {
+          "type": "min_marks",
+          "note": {
+            "en": "UKSSSC minimum qualifying marks: 45% for General/OBC/EWS and 35% for SC/ST. Among those who qualify, selection is by merit (category-wise cut-off).",
+            "hi": "UKSSSC न्यूनतम अर्हक अंक: सामान्य/ओबीसी/ईडब्ल्यूएस हेतु 45% तथा एससी/एसटी हेतु 35%। अर्ह अभ्यर्थियों में चयन श्रेष्ठता (श्रेणीवार कट-ऑफ) से होता है।"
+          },
+          "min_percent": {
+            "UR": 45,
+            "OBC": 45,
+            "EWS": 45,
+            "SC": 35,
+            "ST": 35
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General Hindi (20 questions)",
+        "hi": "सामान्य हिंदी (20 प्रश्न)"
+      },
+      {
+        "en": "General knowledge and general studies (40)",
+        "hi": "सामान्य ज्ञान एवं सामान्य अध्ययन (40)"
+      },
+      {
+        "en": "State related various knowledge – Uttarakhand (40)",
+        "hi": "राज्य से संबंधित विविध जानकारियाँ – उत्तराखंड (40)"
+      }
+    ],
+    "career": {
+      "en": "Constable → Head Constable → Assistant Sub-Inspector / Sub-Inspector (through departmental exams)",
+      "hi": "आरक्षी → मुख्य आरक्षी → सहायक उपनिरीक्षक / उपनिरीक्षक (विभागीय परीक्षा द्वारा)"
+    }
+  },
+  {
+    "id": "uk_police_si",
+    "category": "defence",
+    "icon": "shield",
+    "name": {
+      "en": "Uttarakhand Police Sub-Inspector (Daroga)",
+      "hi": "उत्तराखंड पुलिस उपनिरीक्षक (दरोगा)"
+    },
+    "short_name": {
+      "en": "Police SI",
+      "hi": "पुलिस दरोगा"
+    },
+    "body": {
+      "en": "UKSSSC (earlier UKPSC)",
+      "hi": "UKSSSC (पहले UKPSC)"
+    },
+    "posts": {
+      "en": "Sub-Inspector (Civil Police), Platoon Commander (PAC), Fire Station Officer",
+      "hi": "उपनिरीक्षक (नागरिक पुलिस), प्लाटून कमांडर (पीएसी), अग्निशमन द्वितीय अधिकारी"
+    },
+    "eligibility": {
+      "en": "Check the latest notification: the 2026 proposal changes eligibility and age limits",
+      "hi": "नवीनतम अधिसूचना देखें: 2026 के प्रस्ताव में पात्रता एवं आयु सीमा बदली है"
+    },
+    "applicants": {
+      "en": "Not published; 222 posts (2024), 198 SI posts proposed (Oct 2026)",
+      "hi": "प्रकाशित नहीं; 222 पद (2024), 198 दरोगा पद प्रस्तावित (अक्टूबर 2026)"
+    },
+    "official_site": "https://sssc.uk.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "2024 exam (held in 2025): Paper I has 300 questions in 3 hours (General Hindi 100, General Awareness 100 including Uttarakhand and computers, Mathematical Ability 50, Reasoning 50). Paper II has 100 questions in 2 hours (Physics 35, Chemistry 35, and Biology or Mathematics 30). A quarter mark is cut for each wrong answer. Physical tests follow. Confirm the weightage in the notification.",
+      "hi": "2024 परीक्षा (2025 में आयोजित): प्रश्नपत्र I में 3 घंटे में 300 प्रश्न (सामान्य हिंदी 100, सामान्य जागरूकता 100 – उत्तराखंड एवं कंप्यूटर सहित, गणितीय योग्यता 50, तार्किक क्षमता 50)। प्रश्नपत्र II में 2 घंटे में 100 प्रश्न (भौतिकी 35, रसायन 35, तथा जीव विज्ञान या गणित 30)। प्रत्येक गलत उत्तर पर चौथाई अंक कटता है। इसके बाद शारीरिक परीक्षण। भारांक अधिसूचना में देखें।"
+    },
+    "papers": [
+      {
+        "id": "paper1",
+        "name": {
+          "en": "Paper I – Hindi, General Awareness, Mental Ability",
+          "hi": "प्रश्नपत्र I – हिंदी, सामान्य जागरूकता, मानसिक योग्यता"
+        },
+        "duration_minutes": 180,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General Hindi",
+              "hi": "सामान्य हिंदी"
+            },
+            "subjects": [
+              "hindi"
+            ],
+            "questions": 100
+          },
+          {
+            "title": {
+              "en": "General Awareness – Uttarakhand",
+              "hi": "सामान्य जागरूकता – उत्तराखंड"
+            },
+            "subjects": [
+              "uk_gk"
+            ],
+            "questions": 35
+          },
+          {
+            "title": {
+              "en": "General Awareness – India, world, computer",
+              "hi": "सामान्य जागरूकता – भारत, विश्व, कंप्यूटर"
+            },
+            "subjects": [
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy",
+              "computer"
+            ],
+            "questions": 65
+          },
+          {
+            "title": {
+              "en": "Mathematical Ability",
+              "hi": "गणितीय योग्यता"
+            },
+            "subjects": [
+              "maths"
+            ],
+            "questions": 50
+          },
+          {
+            "title": {
+              "en": "General Intelligence and Reasoning",
+              "hi": "सामान्य बुद्धि एवं तार्किक क्षमता"
+            },
+            "subjects": [
+              "reasoning"
+            ],
+            "questions": 50
+          }
+        ],
+        "scoring": {
+          "type": "min_marks",
+          "note": {
+            "en": "UKSSSC minimum qualifying marks: 45% for General/OBC/EWS and 35% for SC/ST. Among those who qualify, selection is by merit (category-wise cut-off).",
+            "hi": "UKSSSC न्यूनतम अर्हक अंक: सामान्य/ओबीसी/ईडब्ल्यूएस हेतु 45% तथा एससी/एसटी हेतु 35%। अर्ह अभ्यर्थियों में चयन श्रेष्ठता (श्रेणीवार कट-ऑफ) से होता है।"
+          },
+          "min_percent": {
+            "UR": 45,
+            "OBC": 45,
+            "EWS": 45,
+            "SC": 35,
+            "ST": 35
+          }
+        }
+      },
+      {
+        "id": "paper2",
+        "name": {
+          "en": "Paper II – General Science and Mathematics",
+          "hi": "प्रश्नपत्र II – सामान्य विज्ञान एवं गणित"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "Physics and Chemistry",
+              "hi": "भौतिक एवं रसायन विज्ञान"
+            },
+            "subjects": [
+              "science"
+            ],
+            "questions": 70
+          },
+          {
+            "title": {
+              "en": "Mathematics (optional section; Biology is the other choice)",
+              "hi": "गणित (वैकल्पिक खंड; दूसरा विकल्प जीव विज्ञान)"
+            },
+            "subjects": [
+              "maths"
+            ],
+            "questions": 30
+          }
+        ],
+        "scoring": {
+          "type": "min_marks",
+          "note": {
+            "en": "UKSSSC minimum qualifying marks: 45% for General/OBC/EWS and 35% for SC/ST. Among those who qualify, selection is by merit (category-wise cut-off).",
+            "hi": "UKSSSC न्यूनतम अर्हक अंक: सामान्य/ओबीसी/ईडब्ल्यूएस हेतु 45% तथा एससी/एसटी हेतु 35%। अर्ह अभ्यर्थियों में चयन श्रेष्ठता (श्रेणीवार कट-ऑफ) से होता है।"
+          },
+          "min_percent": {
+            "UR": 45,
+            "OBC": 45,
+            "EWS": 45,
+            "SC": 35,
+            "ST": 35
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General Hindi",
+        "hi": "सामान्य हिंदी"
+      },
+      {
+        "en": "General studies, including the Constitution and laws",
+        "hi": "सामान्य अध्ययन, संविधान एवं विधि सहित"
+      },
+      {
+        "en": "Uttarakhand GK",
+        "hi": "उत्तराखंड सामान्य ज्ञान"
+      }
+    ],
+    "career": {
+      "en": "Sub-Inspector → Inspector → Deputy SP (Circle Officer)",
+      "hi": "उपनिरीक्षक → निरीक्षक → पुलिस उपाधीक्षक (क्षेत्राधिकारी)"
+    }
+  },
+  {
+    "id": "agniveer_gd",
+    "category": "defence",
+    "icon": "military_tech",
+    "name": {
+      "en": "Indian Army Agniveer (General Duty)",
+      "hi": "भारतीय सेना अग्निवीर (जनरल ड्यूटी)"
+    },
+    "short_name": {
+      "en": "Agniveer GD",
+      "hi": "अग्निवीर जीडी"
+    },
+    "body": {
+      "en": "Indian Army – recruiting offices at Lansdowne, Almora and Pithoragarh",
+      "hi": "भारतीय सेना – सेना भर्ती कार्यालय लैंसडौन, अल्मोड़ा, पिथौरागढ़"
+    },
+    "posts": {
+      "en": "Agniveer GD, Technical, Clerk/SKT, Tradesman (4-year service under Agnipath)",
+      "hi": "अग्निवीर जीडी, तकनीकी, क्लर्क/एसकेटी, ट्रेड्समैन (अग्निपथ के तहत 4 वर्ष सेवा)"
+    },
+    "eligibility": {
+      "en": "10th pass for GD (other categories need 12th); check age limits in the notification",
+      "hi": "जीडी हेतु 10वीं उत्तीर्ण (अन्य श्रेणियों हेतु 12वीं); आयु सीमा अधिसूचना में देखें"
+    },
+    "applicants": {
+      "en": "~1.08 lakh registered statewide (about 2023); ~4,500 selected in 2024",
+      "hi": "राज्य से ~1.08 लाख पंजीकरण (लगभग 2023); 2024 में ~4,500 चयनित"
+    },
+    "official_site": "https://joinindianarmy.nic.in",
+    "verify": true,
+    "notes": {
+      "en": "Online Common Entrance Exam → recruitment rally (1.6 km run, pull-ups, 9-ft ditch, zig-zag balance) → medical.",
+      "hi": "ऑनलाइन सामान्य प्रवेश परीक्षा → भर्ती रैली (1.6 किमी दौड़, पुल-अप्स, 9 फीट गड्ढा, ज़िग-ज़ैग बैलेंस) → चिकित्सा परीक्षण।"
+    },
+    "papers": [
+      {
+        "id": "cee",
+        "name": {
+          "en": "Common Entrance Exam (CEE)",
+          "hi": "सामान्य प्रवेश परीक्षा (CEE)"
+        },
+        "duration_minutes": 60,
+        "negative_marking": 0.25,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "General Knowledge",
+              "hi": "सामान्य ज्ञान"
+            },
+            "subjects": [
+              "defence",
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "uk_gk"
+            ],
+            "questions": 15
+          },
+          {
+            "title": {
+              "en": "General Science",
+              "hi": "सामान्य विज्ञान"
+            },
+            "subjects": [
+              "science"
+            ],
+            "questions": 15
+          },
+          {
+            "title": {
+              "en": "Mathematics",
+              "hi": "गणित"
+            },
+            "subjects": [
+              "maths"
+            ],
+            "questions": 15
+          },
+          {
+            "title": {
+              "en": "Logical Reasoning",
+              "hi": "तार्किक क्षमता"
+            },
+            "subjects": [
+              "reasoning"
+            ],
+            "questions": 5
+          }
+        ],
+        "scoring": {
+          "type": "min_marks",
+          "note": {
+            "en": "Same minimum for every candidate: about 35 of 100 for Agniveer GD (some years 32). Army recruitment has no SC/ST/OBC/EWS reservation; vacancies are shared out by state and district (recruitable male population). Wrong answers cost 0.5 marks; those above the minimum are called to the rally in order of merit.",
+            "hi": "सभी अभ्यर्थियों हेतु समान न्यूनतम: अग्निवीर जीडी हेतु 100 में लगभग 35 अंक (कुछ वर्षों में 32)। सेना भर्ती में एससी/एसटी/ओबीसी/ईडब्ल्यूएस आरक्षण नहीं है; रिक्तियाँ राज्य एवं ज़िलेवार (भर्ती योग्य पुरुष जनसंख्या के आधार पर) बाँटी जाती हैं। गलत उत्तर पर 0.5 अंक कटते हैं; न्यूनतम से ऊपर वालों को मेरिट क्रम में रैली हेतु बुलाया जाता है।"
+          },
+          "min_percent": {
+            "ALL": 35
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General knowledge and defence awareness",
+        "hi": "सामान्य ज्ञान एवं रक्षा जागरूकता"
+      },
+      {
+        "en": "General science (Class 10 level)",
+        "hi": "सामान्य विज्ञान (कक्षा 10 स्तर)"
+      },
+      {
+        "en": "Mathematics (Class 10 level)",
+        "hi": "गणित (कक्षा 10 स्तर)"
+      },
+      {
+        "en": "Logical reasoning",
+        "hi": "तार्किक क्षमता"
+      }
+    ],
+    "career": {
+      "en": "Agniveer (4 years) → up to 25% become regular soldiers: Sepoy → Lance Naik → Naik → Havildar → JCO ranks; others leave with Seva Nidhi and reserved posts in CAPFs and many state police forces",
+      "hi": "अग्निवीर (4 वर्ष) → अधिकतम 25% नियमित सैनिक: सिपाही → लांस नायक → नायक → हवलदार → जेसीओ रैंक; शेष को सेवा निधि तथा केंद्रीय बलों व कई राज्य पुलिस में आरक्षित पद"
+    }
+  },
+  {
+    "id": "itbp_constable",
+    "category": "defence",
+    "icon": "terrain",
+    "name": {
+      "en": "ITBP Constable",
+      "hi": "आईटीबीपी आरक्षी"
+    },
+    "short_name": {
+      "en": "ITBP",
+      "hi": "आईटीबीपी"
+    },
+    "body": {
+      "en": "Indo-Tibetan Border Police (Ministry of Home Affairs)",
+      "hi": "भारत-तिब्बत सीमा पुलिस (गृह मंत्रालय)"
+    },
+    "posts": {
+      "en": "Constable GD (through SSC GD); Tradesman, Driver, Pioneer, Kitchen Services (direct recruitment)",
+      "hi": "आरक्षी जीडी (एसएससी जीडी द्वारा); ट्रेड्समैन, ड्राइवर, पायनियर, किचन सेवा (सीधी भर्ती)"
+    },
+    "eligibility": {
+      "en": "10th pass (some trades need ITI or 12th)",
+      "hi": "10वीं उत्तीर्ण (कुछ ट्रेड हेतु आईटीआई या 12वीं)"
+    },
+    "applicants": {
+      "en": "National recruitment; Uttarakhand count not published",
+      "hi": "राष्ट्रीय भर्ती; उत्तराखंड की संख्या प्रकाशित नहीं"
+    },
+    "official_site": "https://recruitment.itbpolice.nic.in",
+    "verify": true,
+    "notes": {
+      "en": "ITBP guards the India–China border, including the Uttarkashi, Chamoli and Pithoragarh stretch in Uttarakhand. PET/PST → written exam → trade test → medical.",
+      "hi": "आईटीबीपी भारत-चीन सीमा की रक्षा करती है, जिसमें उत्तराखंड के उत्तरकाशी, चमोली और पिथौरागढ़ का क्षेत्र शामिल है। पीईटी/पीएसटी → लिखित परीक्षा → ट्रेड टेस्ट → चिकित्सा।"
+    },
+    "papers": [
+      {
+        "id": "written",
+        "name": {
+          "en": "Written Exam (Tradesman / Driver)",
+          "hi": "लिखित परीक्षा (ट्रेड्समैन / ड्राइवर)"
+        },
+        "duration_minutes": 60,
+        "negative_marking": 0,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General Awareness",
+              "hi": "सामान्य जागरूकता"
+            },
+            "subjects": [
+              "defence",
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy"
+            ],
+            "questions": 15
+          },
+          {
+            "title": {
+              "en": "Elementary Maths",
+              "hi": "प्रारंभिक गणित"
+            },
+            "subjects": [
+              "maths"
+            ],
+            "questions": 10
+          },
+          {
+            "title": {
+              "en": "Analytical Aptitude",
+              "hi": "विश्लेषणात्मक क्षमता"
+            },
+            "subjects": [
+              "reasoning"
+            ],
+            "questions": 15
+          },
+          {
+            "title": {
+              "en": "Hindi / English",
+              "hi": "हिंदी / अंग्रेज़ी"
+            },
+            "subjects": [
+              "hindi",
+              "english"
+            ],
+            "questions": 10
+          }
+        ],
+        "scoring": {
+          "type": "min_marks",
+          "note": {
+            "en": "Written test of 50 one-mark questions (Class 10 level), 1 hour, no negative marking. Minimum 18/50 for UR/EWS and 17/50 for SC/ST/OBC. Some recent notices describe a 100-question CBT – confirm. Central government reservation applies: SC 15%, ST 7.5%, OBC 27%, EWS 10%.",
+            "hi": "50 एक-अंकीय प्रश्नों की लिखित परीक्षा (कक्षा 10 स्तर), 1 घंटा, कोई ऋणात्मक अंकन नहीं। न्यूनतम: अनारक्षित/ईडब्ल्यूएस 18/50, एससी/एसटी/ओबीसी 17/50। कुछ हालिया विज्ञप्तियों में 100 प्रश्नों की सीबीटी बताई गई है – पुष्टि करें। केंद्र सरकार का आरक्षण लागू: एससी 15%, एसटी 7.5%, ओबीसी 27%, ईडब्ल्यूएस 10%।"
+          },
+          "min_percent": {
+            "UR": 36,
+            "EWS": 36,
+            "OBC": 34,
+            "SC": 34,
+            "ST": 34
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General awareness and defence GK",
+        "hi": "सामान्य जागरूकता एवं रक्षा सामान्य ज्ञान"
+      },
+      {
+        "en": "Elementary maths and reasoning",
+        "hi": "प्रारंभिक गणित एवं तार्किक क्षमता"
+      },
+      {
+        "en": "Basic Hindi or English",
+        "hi": "प्रारंभिक हिंदी या अंग्रेज़ी"
+      }
+    ],
+    "career": {
+      "en": "Constable → Head Constable → Assistant Sub-Inspector → Sub-Inspector → Inspector",
+      "hi": "आरक्षी → मुख्य आरक्षी → सहायक उपनिरीक्षक → उपनिरीक्षक → निरीक्षक"
+    }
+  },
+  {
+    "id": "ssb_constable",
+    "category": "defence",
+    "icon": "flag",
+    "name": {
+      "en": "SSB Constable",
+      "hi": "एसएसबी आरक्षी"
+    },
+    "short_name": {
+      "en": "SSB",
+      "hi": "एसएसबी"
+    },
+    "body": {
+      "en": "Sashastra Seema Bal (Ministry of Home Affairs)",
+      "hi": "सशस्त्र सीमा बल (गृह मंत्रालय)"
+    },
+    "posts": {
+      "en": "Constable GD (through SSC GD); Tradesman, Driver and other direct-recruitment posts",
+      "hi": "आरक्षी जीडी (एसएससी जीडी द्वारा); ट्रेड्समैन, ड्राइवर एवं अन्य सीधी भर्ती पद"
+    },
+    "eligibility": {
+      "en": "10th pass (some trades need ITI or 12th)",
+      "hi": "10वीं उत्तीर्ण (कुछ ट्रेड हेतु आईटीआई या 12वीं)"
+    },
+    "applicants": {
+      "en": "National recruitment; Uttarakhand count not published",
+      "hi": "राष्ट्रीय भर्ती; उत्तराखंड की संख्या प्रकाशित नहीं"
+    },
+    "official_site": "https://ssbrectt.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "SSB guards the India–Nepal and India–Bhutan borders; in Uttarakhand it covers the Nepal border in Pithoragarh, Champawat and Udham Singh Nagar.",
+      "hi": "एसएसबी भारत-नेपाल एवं भारत-भूटान सीमा की रक्षा करती है; उत्तराखंड में पिथौरागढ़, चंपावत और ऊधमसिंह नगर की नेपाल सीमा इसके अधीन है।"
+    },
+    "papers": [
+      {
+        "id": "written",
+        "name": {
+          "en": "Written Exam (Tradesman / Driver)",
+          "hi": "लिखित परीक्षा (ट्रेड्समैन / ड्राइवर)"
+        },
+        "duration_minutes": 60,
+        "negative_marking": 0,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General Awareness",
+              "hi": "सामान्य जागरूकता"
+            },
+            "subjects": [
+              "defence",
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy"
+            ],
+            "questions": 15
+          },
+          {
+            "title": {
+              "en": "Elementary Maths",
+              "hi": "प्रारंभिक गणित"
+            },
+            "subjects": [
+              "maths"
+            ],
+            "questions": 10
+          },
+          {
+            "title": {
+              "en": "Analytical Aptitude",
+              "hi": "विश्लेषणात्मक क्षमता"
+            },
+            "subjects": [
+              "reasoning"
+            ],
+            "questions": 15
+          },
+          {
+            "title": {
+              "en": "Hindi / English",
+              "hi": "हिंदी / अंग्रेज़ी"
+            },
+            "subjects": [
+              "hindi",
+              "english"
+            ],
+            "questions": 10
+          }
+        ],
+        "scoring": {
+          "type": "min_marks",
+          "note": {
+            "en": "Written test of 50 one-mark questions (Class 10 level), 1 hour, no negative marking. Minimum 18/50 for UR/EWS and 17/50 for SC/ST/OBC. Some recent notices describe a 100-question CBT – confirm. Central government reservation applies: SC 15%, ST 7.5%, OBC 27%, EWS 10%.",
+            "hi": "50 एक-अंकीय प्रश्नों की लिखित परीक्षा (कक्षा 10 स्तर), 1 घंटा, कोई ऋणात्मक अंकन नहीं। न्यूनतम: अनारक्षित/ईडब्ल्यूएस 18/50, एससी/एसटी/ओबीसी 17/50। कुछ हालिया विज्ञप्तियों में 100 प्रश्नों की सीबीटी बताई गई है – पुष्टि करें। केंद्र सरकार का आरक्षण लागू: एससी 15%, एसटी 7.5%, ओबीसी 27%, ईडब्ल्यूएस 10%।"
+          },
+          "min_percent": {
+            "UR": 36,
+            "EWS": 36,
+            "OBC": 34,
+            "SC": 34,
+            "ST": 34
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General awareness and defence GK",
+        "hi": "सामान्य जागरूकता एवं रक्षा सामान्य ज्ञान"
+      },
+      {
+        "en": "Elementary maths and reasoning",
+        "hi": "प्रारंभिक गणित एवं तार्किक क्षमता"
+      },
+      {
+        "en": "Basic Hindi or English",
+        "hi": "प्रारंभिक हिंदी या अंग्रेज़ी"
+      }
+    ],
+    "career": {
+      "en": "Constable → Head Constable → Assistant Sub-Inspector → Sub-Inspector → Inspector",
+      "hi": "आरक्षी → मुख्य आरक्षी → सहायक उपनिरीक्षक → उपनिरीक्षक → निरीक्षक"
+    }
+  },
+  {
+    "id": "bsf_constable",
+    "category": "defence",
+    "icon": "security",
+    "name": {
+      "en": "Border Security Force Constable (Tradesman)",
+      "hi": "सीमा सुरक्षा बल आरक्षी (ट्रेड्समैन)"
+    },
+    "short_name": {
+      "en": "BSF",
+      "hi": "बीएसएफ"
+    },
+    "body": {
+      "en": "Border Security Force (Ministry of Home Affairs)",
+      "hi": "सीमा सुरक्षा बल (गृह मंत्रालय)"
+    },
+    "posts": {
+      "en": "Constable (Tradesman) – cook, cobbler, tailor, barber, washerman, sweeper, carpenter etc.; Constable GD is recruited through SSC GD",
+      "hi": "आरक्षी (ट्रेड्समैन) – रसोइया, मोची, दर्ज़ी, नाई, धोबी, सफ़ाईकर्मी, बढ़ई आदि; आरक्षी जीडी की भर्ती एसएससी जीडी से"
+    },
+    "eligibility": {
+      "en": "10th pass plus trade skill or ITI (check notification for age and physical standards)",
+      "hi": "10वीं उत्तीर्ण एवं ट्रेड कौशल या आईटीआई (आयु एवं शारीरिक मानक हेतु अधिसूचना देखें)"
+    },
+    "applicants": {
+      "en": "National recruitment; Uttarakhand count not published",
+      "hi": "राष्ट्रीय भर्ती; उत्तराखंड की संख्या प्रकाशित नहीं"
+    },
+    "official_site": "https://rectt.bsf.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "BSF guards India's borders with Pakistan and Bangladesh. Selection: PET/PST → written test → trade test → documents and medical.",
+      "hi": "बीएसएफ पाकिस्तान एवं बांग्लादेश सीमा की रक्षा करता है। चयन: पीईटी/पीएसटी → लिखित परीक्षा → ट्रेड टेस्ट → दस्तावेज़ एवं चिकित्सा।"
+    },
+    "papers": [
+      {
+        "id": "written",
+        "name": {
+          "en": "Written Test",
+          "hi": "लिखित परीक्षा"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General Awareness",
+              "hi": "सामान्य जागरूकता"
+            },
+            "subjects": [
+              "defence",
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "Hindi / English",
+              "hi": "हिंदी / अंग्रेज़ी"
+            },
+            "subjects": [
+              "hindi",
+              "english"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "Numerical Aptitude",
+              "hi": "आंकिक अभिरुचि"
+            },
+            "subjects": [
+              "maths"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "Reasoning",
+              "hi": "तर्कशक्ति"
+            },
+            "subjects": [
+              "reasoning"
+            ],
+            "questions": 25
+          }
+        ],
+        "scoring": {
+          "type": "min_marks",
+          "min_percent": {
+            "UR": 35,
+            "EWS": 35,
+            "OBC": 33,
+            "SC": 33,
+            "ST": 33
+          },
+          "note": {
+            "en": "Minimum qualifying marks: UR/EWS 35%, SC/ST/OBC 33% (confirm in the notification). Sources differ on negative marking (none or −0.25); this mock uses none. Central government reservation applies: SC 15%, ST 7.5%, OBC 27%, EWS 10%.",
+            "hi": "न्यूनतम अर्हक अंक: अनारक्षित/ईडब्ल्यूएस 35%, एससी/एसटी/ओबीसी 33% (अधिसूचना से पुष्टि करें)। ऋणात्मक अंकन पर स्रोतों में अंतर (नहीं या −0.25); यह मॉक बिना ऋणात्मक अंकन के है। केंद्र सरकार का आरक्षण लागू: एससी 15%, एसटी 7.5%, ओबीसी 27%, ईडब्ल्यूएस 10%।"
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General awareness and defence GK",
+        "hi": "सामान्य जागरूकता एवं रक्षा सामान्य ज्ञान"
+      },
+      {
+        "en": "Elementary maths and reasoning (Class 10 level)",
+        "hi": "प्रारंभिक गणित एवं तर्कशक्ति (कक्षा 10 स्तर)"
+      },
+      {
+        "en": "Basic Hindi or English",
+        "hi": "प्रारंभिक हिंदी या अंग्रेज़ी"
+      }
+    ],
+    "career": {
+      "en": "Constable → Head Constable → Assistant Sub-Inspector → Sub-Inspector → Inspector",
+      "hi": "आरक्षी → मुख्य आरक्षी → सहायक उपनिरीक्षक → उपनिरीक्षक → निरीक्षक"
+    }
+  },
+  {
+    "id": "crpf_constable",
+    "category": "defence",
+    "icon": "groups",
+    "name": {
+      "en": "Central Reserve Police Force Constable (Tradesman)",
+      "hi": "केंद्रीय रिज़र्व पुलिस बल आरक्षी (ट्रेड्समैन)"
+    },
+    "short_name": {
+      "en": "CRPF",
+      "hi": "सीआरपीएफ"
+    },
+    "body": {
+      "en": "Central Reserve Police Force (Ministry of Home Affairs)",
+      "hi": "केंद्रीय रिज़र्व पुलिस बल (गृह मंत्रालय)"
+    },
+    "posts": {
+      "en": "Constable (Tradesman) – cook, cobbler, tailor, barber, washerman, sweeper, carpenter etc.; Constable GD is recruited through SSC GD",
+      "hi": "आरक्षी (ट्रेड्समैन) – रसोइया, मोची, दर्ज़ी, नाई, धोबी, सफ़ाईकर्मी, बढ़ई आदि; आरक्षी जीडी की भर्ती एसएससी जीडी से"
+    },
+    "eligibility": {
+      "en": "10th pass plus trade skill or ITI (check notification for age and physical standards)",
+      "hi": "10वीं उत्तीर्ण एवं ट्रेड कौशल या आईटीआई (आयु एवं शारीरिक मानक हेतु अधिसूचना देखें)"
+    },
+    "applicants": {
+      "en": "National recruitment; Uttarakhand count not published",
+      "hi": "राष्ट्रीय भर्ती; उत्तराखंड की संख्या प्रकाशित नहीं"
+    },
+    "official_site": "https://rect.crpf.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "CRPF is India's largest central armed police force (internal security). Selection: PET/PST → written test → trade test → documents and medical.",
+      "hi": "सीआरपीएफ भारत का सबसे बड़ा केंद्रीय सशस्त्र पुलिस बल है (आंतरिक सुरक्षा)। चयन: पीईटी/पीएसटी → लिखित परीक्षा → ट्रेड टेस्ट → दस्तावेज़ एवं चिकित्सा।"
+    },
+    "papers": [
+      {
+        "id": "written",
+        "name": {
+          "en": "Written Test",
+          "hi": "लिखित परीक्षा"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General Awareness",
+              "hi": "सामान्य जागरूकता"
+            },
+            "subjects": [
+              "defence",
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "Hindi / English",
+              "hi": "हिंदी / अंग्रेज़ी"
+            },
+            "subjects": [
+              "hindi",
+              "english"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "Numerical Aptitude",
+              "hi": "आंकिक अभिरुचि"
+            },
+            "subjects": [
+              "maths"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "Reasoning",
+              "hi": "तर्कशक्ति"
+            },
+            "subjects": [
+              "reasoning"
+            ],
+            "questions": 25
+          }
+        ],
+        "scoring": {
+          "type": "min_marks",
+          "min_percent": {
+            "UR": 35,
+            "EWS": 35,
+            "OBC": 33,
+            "SC": 33,
+            "ST": 33
+          },
+          "note": {
+            "en": "Minimum qualifying marks: UR/EWS 35%, SC/ST/OBC 33% (confirm in the notification). Wrong answers cost 0.25 marks. Central government reservation applies: SC 15%, ST 7.5%, OBC 27%, EWS 10%.",
+            "hi": "न्यूनतम अर्हक अंक: अनारक्षित/ईडब्ल्यूएस 35%, एससी/एसटी/ओबीसी 33% (अधिसूचना से पुष्टि करें)। गलत उत्तर पर 0.25 अंक कटते हैं। केंद्र सरकार का आरक्षण लागू: एससी 15%, एसटी 7.5%, ओबीसी 27%, ईडब्ल्यूएस 10%।"
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General awareness and defence GK",
+        "hi": "सामान्य जागरूकता एवं रक्षा सामान्य ज्ञान"
+      },
+      {
+        "en": "Elementary maths and reasoning (Class 10 level)",
+        "hi": "प्रारंभिक गणित एवं तर्कशक्ति (कक्षा 10 स्तर)"
+      },
+      {
+        "en": "Basic Hindi or English",
+        "hi": "प्रारंभिक हिंदी या अंग्रेज़ी"
+      }
+    ],
+    "career": {
+      "en": "Constable → Head Constable → Assistant Sub-Inspector → Sub-Inspector → Inspector",
+      "hi": "आरक्षी → मुख्य आरक्षी → सहायक उपनिरीक्षक → उपनिरीक्षक → निरीक्षक"
+    }
+  },
+  {
+    "id": "ssc_cpo",
+    "category": "defence",
+    "icon": "star",
+    "name": {
+      "en": "SSC CPO – Sub-Inspector in CAPFs & Delhi Police",
+      "hi": "एसएससी सीपीओ – केंद्रीय बलों एवं दिल्ली पुलिस में उपनिरीक्षक"
+    },
+    "short_name": {
+      "en": "SSC CPO (SI)",
+      "hi": "एसएससी सीपीओ (एसआई)"
+    },
+    "body": {
+      "en": "Staff Selection Commission (SSC)",
+      "hi": "कर्मचारी चयन आयोग (SSC)"
+    },
+    "posts": {
+      "en": "Sub-Inspector (GD) in BSF, CRPF, ITBP, SSB, CISF; Sub-Inspector (Executive) in Delhi Police – the direct officer-level entry below Assistant Commandant",
+      "hi": "बीएसएफ, सीआरपीएफ, आईटीबीपी, एसएसबी, सीआईएसएफ में उपनिरीक्षक (जीडी); दिल्ली पुलिस में उपनिरीक्षक (कार्यकारी) – सहायक कमांडेंट से नीचे की सीधी अधिकारी-स्तरीय प्रविष्टि"
+    },
+    "eligibility": {
+      "en": "Graduate; age 20–25 (check notification); physical standards apply",
+      "hi": "स्नातक; आयु 20–25 (अधिसूचना देखें); शारीरिक मानक लागू"
+    },
+    "applicants": {
+      "en": "National exam; Uttarakhand count not published",
+      "hi": "राष्ट्रीय परीक्षा; उत्तराखंड की संख्या प्रकाशित नहीं"
+    },
+    "official_site": "https://ssc.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "There is no direct recruitment at Inspector rank in the GD cadre; Sub-Inspector (this exam) and Assistant Commandant (UPSC CAPF) are the direct entries. Paper 1 → PET/PST → Paper 2 (English, 200 questions) → medical. Merit = Paper 1 + Paper 2.",
+      "hi": "जीडी कैडर में निरीक्षक पद पर सीधी भर्ती नहीं होती; उपनिरीक्षक (यह परीक्षा) एवं सहायक कमांडेंट (UPSC CAPF) सीधी प्रविष्टियाँ हैं। प्रश्नपत्र 1 → पीईटी/पीएसटी → प्रश्नपत्र 2 (अंग्रेज़ी, 200 प्रश्न) → चिकित्सा। मेरिट = प्रश्नपत्र 1 + 2।"
+    },
+    "papers": [
+      {
+        "id": "paper1",
+        "name": {
+          "en": "Paper 1",
+          "hi": "प्रश्नपत्र 1"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General Intelligence & Reasoning",
+              "hi": "सामान्य बुद्धि एवं तर्क"
+            },
+            "subjects": [
+              "reasoning"
+            ],
+            "questions": 50
+          },
+          {
+            "title": {
+              "en": "General Knowledge & Awareness",
+              "hi": "सामान्य ज्ञान एवं जागरूकता"
+            },
+            "subjects": [
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy",
+              "science"
+            ],
+            "questions": 50
+          },
+          {
+            "title": {
+              "en": "Quantitative Aptitude",
+              "hi": "मात्रात्मक योग्यता"
+            },
+            "subjects": [
+              "maths"
+            ],
+            "questions": 50
+          },
+          {
+            "title": {
+              "en": "English Comprehension",
+              "hi": "अंग्रेज़ी बोध"
+            },
+            "subjects": [
+              "english"
+            ],
+            "questions": 50
+          }
+        ],
+        "scoring": {
+          "type": "min_marks",
+          "min_percent": {
+            "UR": 30,
+            "OBC": 25,
+            "EWS": 25,
+            "SC": 20,
+            "ST": 20
+          },
+          "note": {
+            "en": "Minimum qualifying marks: UR 30%, OBC/EWS 25%, others 20%. Wrong answers cost 0.25 marks. Shortlisting for PET and Paper 2 is by category-wise cut-off. Central government reservation applies: SC 15%, ST 7.5%, OBC 27%, EWS 10%.",
+            "hi": "न्यूनतम अर्हक अंक: अनारक्षित 30%, ओबीसी/ईडब्ल्यूएस 25%, अन्य 20%। गलत उत्तर पर 0.25 अंक कटते हैं। पीईटी एवं प्रश्नपत्र 2 हेतु श्रेणीवार कट-ऑफ से चयन। केंद्र सरकार का आरक्षण लागू: एससी 15%, एसटी 7.5%, ओबीसी 27%, ईडब्ल्यूएस 10%।"
+          }
+        }
+      },
+      {
+        "id": "paper2",
+        "name": {
+          "en": "Paper 2 – English Language & Comprehension",
+          "hi": "प्रश्नपत्र 2 – अंग्रेज़ी भाषा एवं बोध"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "English Language & Comprehension",
+              "hi": "अंग्रेज़ी भाषा एवं बोध"
+            },
+            "subjects": [
+              "english"
+            ],
+            "questions": 200
+          }
+        ],
+        "scoring": {
+          "type": "min_marks",
+          "min_percent": {
+            "UR": 30,
+            "OBC": 25,
+            "EWS": 25,
+            "SC": 20,
+            "ST": 20
+          },
+          "note": {
+            "en": "200 questions, 1 mark each, 2 hours; 0.25 mark is deducted for each wrong answer. Same minimum qualifying marks as Paper 1 (UR 30%, OBC/EWS 25%, others 20%). Paper 2 marks are added to Paper 1 for the final merit.",
+            "hi": "200 प्रश्न, प्रत्येक 1 अंक, 2 घंटे; प्रत्येक गलत उत्तर पर 0.25 अंक कटते हैं। न्यूनतम अर्हक अंक प्रश्नपत्र 1 जैसे (अनारक्षित 30%, ओबीसी/ईडब्ल्यूएस 25%, अन्य 20%)। अंतिम मेरिट में प्रश्नपत्र 2 के अंक प्रश्नपत्र 1 में जोड़े जाते हैं।"
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "Reasoning, general awareness, quantitative aptitude, English (Paper 1)",
+        "hi": "तर्कशक्ति, सामान्य जागरूकता, मात्रात्मक योग्यता, अंग्रेज़ी (प्रश्नपत्र 1)"
+      },
+      {
+        "en": "English language and comprehension (Paper 2)",
+        "hi": "अंग्रेज़ी भाषा एवं बोध (प्रश्नपत्र 2)"
+      }
+    ],
+    "career": {
+      "en": "Sub-Inspector → Inspector → Assistant Commandant (by promotion) → Deputy Commandant",
+      "hi": "उपनिरीक्षक → निरीक्षक → सहायक कमांडेंट (पदोन्नति से) → उप कमांडेंट"
+    }
+  },
+  {
+    "id": "upsc_capf_ac",
+    "category": "defence",
+    "icon": "workspace_premium",
+    "name": {
+      "en": "UPSC CAPF – Assistant Commandant",
+      "hi": "UPSC CAPF – सहायक कमांडेंट"
+    },
+    "short_name": {
+      "en": "CAPF (AC)",
+      "hi": "CAPF (एसी)"
+    },
+    "body": {
+      "en": "Union Public Service Commission (UPSC)",
+      "hi": "संघ लोक सेवा आयोग (UPSC)"
+    },
+    "posts": {
+      "en": "Assistant Commandant (Group A gazetted officer) in BSF, CRPF, CISF, ITBP, SSB",
+      "hi": "बीएसएफ, सीआरपीएफ, सीआईएसएफ, आईटीबीपी, एसएसबी में सहायक कमांडेंट (समूह क राजपत्रित अधिकारी)"
+    },
+    "eligibility": {
+      "en": "Graduate; age 20–25 (check notification); physical and medical standards",
+      "hi": "स्नातक; आयु 20–25 (अधिसूचना देखें); शारीरिक एवं चिकित्सा मानक"
+    },
+    "applicants": {
+      "en": "National exam; Uttarakhand count not published",
+      "hi": "राष्ट्रीय परीक्षा; उत्तराखंड की संख्या प्रकाशित नहीं"
+    },
+    "official_site": "https://upsc.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "Paper I (objective, 250 marks) + Paper II (descriptive: essays, comprehension, précis, report and language skills, 200 marks) → physical efficiency test → interview. Both papers are covered here; Paper II is practised as timed writing with model answers. Current events are not in the question bank yet.",
+      "hi": "प्रश्नपत्र I (वस्तुनिष्ठ, 250 अंक) + प्रश्नपत्र II (वर्णनात्मक: निबंध, बोध, सार-लेखन, रिपोर्ट व भाषा कौशल, 200 अंक) → शारीरिक दक्षता परीक्षा → साक्षात्कार। यहाँ दोनों प्रश्नपत्र शामिल हैं; प्रश्नपत्र II का अभ्यास आदर्श उत्तरों के साथ समयबद्ध लेखन से होता है। समसामयिकी अभी प्रश्न बैंक में नहीं है।"
+    },
+    "papers": [
+      {
+        "id": "paper1",
+        "name": {
+          "en": "Paper I – General Ability & Intelligence",
+          "hi": "प्रश्नपत्र I – सामान्य योग्यता एवं बुद्धिमत्ता"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.3333,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "General Mental Ability",
+              "hi": "सामान्य मानसिक योग्यता"
+            },
+            "subjects": [
+              "reasoning",
+              "maths"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "General Science",
+              "hi": "सामान्य विज्ञान"
+            },
+            "subjects": [
+              "science"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "Indian Polity & Economy",
+              "hi": "भारतीय राजव्यवस्था एवं अर्थव्यवस्था"
+            },
+            "subjects": [
+              "gs_polity",
+              "gs_economy"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "History of India",
+              "hi": "भारत का इतिहास"
+            },
+            "subjects": [
+              "gs_history"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "Indian & World Geography",
+              "hi": "भारत एवं विश्व भूगोल"
+            },
+            "subjects": [
+              "gs_geography"
+            ],
+            "questions": 25
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "125 questions, 2 marks each; one-third of the marks (0.67) is deducted for each wrong answer. UPSC fixes minimum marks for each paper every year; selection is by merit.",
+            "hi": "125 प्रश्न, प्रत्येक 2 अंक; प्रत्येक गलत उत्तर पर एक-तिहाई अंक (0.67) कटते हैं। UPSC हर वर्ष प्रत्येक प्रश्नपत्र के न्यूनतम अंक तय करता है; चयन मेरिट से।"
+          }
+        }
+      },
+      {
+        "id": "paper2",
+        "kind": "descriptive",
+        "name": {
+          "en": "Paper II – General Studies, Essay & Comprehension",
+          "hi": "प्रश्नपत्र II – सामान्य अध्ययन, निबंध एवं बोध"
+        },
+        "duration_minutes": 180,
+        "total_marks": 200,
+        "sections": [],
+        "parts": [
+          {
+            "title": {
+              "en": "Part A – Essays (English or Hindi)",
+              "hi": "भाग A – निबंध (अंग्रेज़ी या हिंदी)"
+            },
+            "marks": 80
+          },
+          {
+            "title": {
+              "en": "Part B – Comprehension, précis, report, counter-argument & language skills (English only)",
+              "hi": "भाग B – बोध, सार-लेखन, रिपोर्ट, प्रति-तर्क एवं भाषा कौशल (केवल अंग्रेज़ी)"
+            },
+            "marks": 120
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Descriptive paper of 200 marks in 3 hours, checked by examiners. UPSC evaluates Paper II only of candidates who reach its minimum in Paper I, and sets minimum marks for each paper every year. Marks of both papers count for the merit list.",
+            "hi": "3 घंटे का 200 अंकों का वर्णनात्मक प्रश्नपत्र, जिसे परीक्षक जाँचते हैं। UPSC प्रश्नपत्र II केवल उन्हीं अभ्यर्थियों का जाँचता है जो प्रश्नपत्र I में न्यूनतम अंक पाते हैं, और हर वर्ष प्रत्येक प्रश्नपत्र के न्यूनतम अंक तय करता है। मेरिट सूची में दोनों प्रश्नपत्रों के अंक गिने जाते हैं।"
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General mental ability, general science, current events",
+        "hi": "सामान्य मानसिक योग्यता, सामान्य विज्ञान, समसामयिकी"
+      },
+      {
+        "en": "Indian polity, economy, history and geography",
+        "hi": "भारतीय राजव्यवस्था, अर्थव्यवस्था, इतिहास एवं भूगोल"
+      },
+      {
+        "en": "Paper II: essay, comprehension, précis (descriptive)",
+        "hi": "प्रश्नपत्र II: निबंध, बोध, सार-लेखन (वर्णनात्मक)"
+      }
+    ],
+    "career": {
+      "en": "Assistant Commandant → Deputy Commandant → Second-in-Command → Commandant → DIG → IG → ADG",
+      "hi": "सहायक कमांडेंट → उप कमांडेंट → द्वितीय कमान अधिकारी → कमांडेंट → उप महानिरीक्षक → महानिरीक्षक → अपर महानिदेशक"
+    }
+  },
+  {
+    "id": "ssc_gd",
+    "category": "national",
+    "icon": "badge",
+    "name": {
+      "en": "SSC GD Constable",
+      "hi": "एसएससी जीडी आरक्षी"
+    },
+    "short_name": {
+      "en": "SSC GD",
+      "hi": "एसएससी जीडी"
+    },
+    "body": {
+      "en": "Staff Selection Commission (SSC)",
+      "hi": "कर्मचारी चयन आयोग (SSC)"
+    },
+    "posts": {
+      "en": "Constable (GD) in BSF, CISF, CRPF, ITBP, SSB, SSF; Rifleman in Assam Rifles",
+      "hi": "बीएसएफ, सीआईएसएफ, सीआरपीएफ, आईटीबीपी, एसएसबी, एसएसएफ में आरक्षी (जीडी); असम राइफल्स में राइफलमैन"
+    },
+    "eligibility": {
+      "en": "10th pass (check the notification for age limits)",
+      "hi": "10वीं उत्तीर्ण (आयु सीमा हेतु अधिसूचना देखें)"
+    },
+    "applicants": {
+      "en": "21.57 lakh sat the computer test nationally; 2.59 lakh reached the physical test (2025)",
+      "hi": "देशभर में 21.57 लाख ने कंप्यूटर परीक्षा दी; 2.59 लाख शारीरिक परीक्षा तक पहुँचे (2025)"
+    },
+    "official_site": "https://ssc.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "Computer-based exam → PET/PST → medical. Questions in Hindi, English and regional languages.",
+      "hi": "कंप्यूटर आधारित परीक्षा → पीईटी/पीएसटी → चिकित्सा। प्रश्न हिंदी, अंग्रेज़ी व क्षेत्रीय भाषाओं में।"
+    },
+    "papers": [
+      {
+        "id": "cbe",
+        "name": {
+          "en": "Computer Based Exam",
+          "hi": "कंप्यूटर आधारित परीक्षा"
+        },
+        "duration_minutes": 60,
+        "negative_marking": 0.125,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "Reasoning",
+              "hi": "तार्किक क्षमता"
+            },
+            "subjects": [
+              "reasoning"
+            ],
+            "questions": 20
+          },
+          {
+            "title": {
+              "en": "General Knowledge & Awareness",
+              "hi": "सामान्य ज्ञान एवं जागरूकता"
+            },
+            "subjects": [
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy",
+              "science",
+              "defence"
+            ],
+            "questions": 20
+          },
+          {
+            "title": {
+              "en": "Elementary Maths",
+              "hi": "प्रारंभिक गणित"
+            },
+            "subjects": [
+              "maths"
+            ],
+            "questions": 20
+          },
+          {
+            "title": {
+              "en": "English / Hindi",
+              "hi": "अंग्रेज़ी / हिंदी"
+            },
+            "subjects": [
+              "english",
+              "hindi"
+            ],
+            "questions": 20
+          }
+        ],
+        "scoring": {
+          "type": "min_marks",
+          "note": {
+            "en": "Minimum qualifying marks: UR 30%, OBC/EWS 25%, others 20%. Wrong answers cost 0.25 marks. Merit is based on normalised CBE marks; PET/PST are qualifying. Central government reservation applies: SC 15%, ST 7.5%, OBC 27%, EWS 10%.",
+            "hi": "न्यूनतम अर्हक अंक: अनारक्षित 30%, ओबीसी/ईडब्ल्यूएस 25%, अन्य 20%। गलत उत्तर पर 0.25 अंक कटते हैं। मेरिट सामान्यीकृत सीबीई अंकों पर; पीईटी/पीएसटी केवल क्वालिफाइंग। केंद्र सरकार का आरक्षण लागू: एससी 15%, एसटी 7.5%, ओबीसी 27%, ईडब्ल्यूएस 10%।"
+          },
+          "min_percent": {
+            "UR": 30,
+            "OBC": 25,
+            "EWS": 25,
+            "SC": 20,
+            "ST": 20
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General intelligence and reasoning",
+        "hi": "सामान्य बुद्धि एवं तर्क"
+      },
+      {
+        "en": "General knowledge and awareness",
+        "hi": "सामान्य ज्ञान एवं जागरूकता"
+      },
+      {
+        "en": "Elementary mathematics",
+        "hi": "प्रारंभिक गणित"
+      },
+      {
+        "en": "English or Hindi",
+        "hi": "अंग्रेज़ी या हिंदी"
+      }
+    ],
+    "career": {
+      "en": "Constable (GD) → Head Constable → Assistant Sub-Inspector → Sub-Inspector",
+      "hi": "आरक्षी (जीडी) → मुख्य आरक्षी → सहायक उपनिरीक्षक → उपनिरीक्षक"
+    }
+  },
+  {
+    "id": "ssc_cgl",
+    "category": "national",
+    "icon": "work",
+    "name": {
+      "en": "SSC CGL (Combined Graduate Level)",
+      "hi": "एसएससी सीजीएल (संयुक्त स्नातक स्तरीय)"
+    },
+    "short_name": {
+      "en": "SSC CGL",
+      "hi": "एसएससी सीजीएल"
+    },
+    "body": {
+      "en": "Staff Selection Commission (SSC)",
+      "hi": "कर्मचारी चयन आयोग (SSC)"
+    },
+    "posts": {
+      "en": "Inspector (Income Tax, GST, Excise), Assistant Section Officer, Auditor, Accountant and more",
+      "hi": "निरीक्षक (आयकर, जीएसटी, उत्पाद शुल्क), सहायक अनुभाग अधिकारी, लेखा परीक्षक, लेखाकार आदि"
+    },
+    "eligibility": {
+      "en": "Graduate in any discipline",
+      "hi": "किसी भी विषय में स्नातक"
+    },
+    "applicants": {
+      "en": "~28.15 lakh applied nationally (2025)",
+      "hi": "देशभर से ~28.15 लाख आवेदन (2025)"
+    },
+    "official_site": "https://ssc.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "Tier 1 (screening) → Tier 2 (merit) → document verification.",
+      "hi": "टियर 1 (स्क्रीनिंग) → टियर 2 (मेरिट) → दस्तावेज़ सत्यापन।"
+    },
+    "papers": [
+      {
+        "id": "tier1",
+        "name": {
+          "en": "Tier 1",
+          "hi": "टियर 1"
+        },
+        "duration_minutes": 60,
+        "negative_marking": 0.25,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "General Intelligence & Reasoning",
+              "hi": "सामान्य बुद्धि एवं तर्क"
+            },
+            "subjects": [
+              "reasoning"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "General Awareness",
+              "hi": "सामान्य जागरूकता"
+            },
+            "subjects": [
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy",
+              "science"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "Quantitative Aptitude",
+              "hi": "मात्रात्मक योग्यता"
+            },
+            "subjects": [
+              "maths"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "English Comprehension",
+              "hi": "अंग्रेज़ी बोध"
+            },
+            "subjects": [
+              "english"
+            ],
+            "questions": 25
+          }
+        ],
+        "scoring": {
+          "type": "qualifying",
+          "note": {
+            "en": "Tier 1 is qualifying: you need UR 30%, OBC/EWS 25%, others 20%, then a category-wise cut-off for Tier 2. Final merit uses Tier 2. Wrong answers cost 0.5 marks.",
+            "hi": "टियर 1 क्वालिफाइंग है: अनारक्षित 30%, ओबीसी/ईडब्ल्यूएस 25%, अन्य 20% आवश्यक, फिर टियर 2 हेतु श्रेणीवार कट-ऑफ। अंतिम मेरिट टियर 2 से। गलत उत्तर पर 0.5 अंक कटते हैं।"
+          },
+          "min_percent": {
+            "UR": 30,
+            "OBC": 25,
+            "EWS": 25,
+            "SC": 20,
+            "ST": 20
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "Reasoning, general awareness, quantitative aptitude, English",
+        "hi": "तर्कशक्ति, सामान्य जागरूकता, मात्रात्मक योग्यता, अंग्रेज़ी"
+      }
+    ],
+    "career": {
+      "en": "Inspector (Income Tax / GST) → Superintendent → Assistant Commissioner; Assistant Section Officer → Section Officer → Under Secretary",
+      "hi": "निरीक्षक (आयकर / जीएसटी) → अधीक्षक → सहायक आयुक्त; सहायक अनुभाग अधिकारी → अनुभाग अधिकारी → अवर सचिव"
+    }
+  },
+  {
+    "id": "ssc_chsl",
+    "category": "national",
+    "icon": "edit_note",
+    "name": {
+      "en": "SSC CHSL (Combined Higher Secondary Level)",
+      "hi": "एसएससी सीएचएसएल (संयुक्त उच्चतर माध्यमिक स्तर)"
+    },
+    "short_name": {
+      "en": "SSC CHSL",
+      "hi": "एसएससी सीएचएसएल"
+    },
+    "body": {
+      "en": "Staff Selection Commission (SSC)",
+      "hi": "कर्मचारी चयन आयोग (SSC)"
+    },
+    "posts": {
+      "en": "Lower Division Clerk, Junior Secretariat Assistant, Data Entry Operator",
+      "hi": "अवर श्रेणी लिपिक, कनिष्ठ सचिवालय सहायक, डाटा एंट्री ऑपरेटर"
+    },
+    "eligibility": {
+      "en": "12th pass",
+      "hi": "12वीं उत्तीर्ण"
+    },
+    "applicants": {
+      "en": "Not found in the research",
+      "hi": "शोध में आंकड़ा नहीं मिला"
+    },
+    "official_site": "https://ssc.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "Tier 1 (screening) → Tier 2 (merit + typing/skill test).",
+      "hi": "टियर 1 (स्क्रीनिंग) → टियर 2 (मेरिट + टंकण/कौशल परीक्षा)।"
+    },
+    "papers": [
+      {
+        "id": "tier1",
+        "name": {
+          "en": "Tier 1",
+          "hi": "टियर 1"
+        },
+        "duration_minutes": 60,
+        "negative_marking": 0.25,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "English Language",
+              "hi": "अंग्रेज़ी भाषा"
+            },
+            "subjects": [
+              "english"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "General Intelligence",
+              "hi": "सामान्य बुद्धि"
+            },
+            "subjects": [
+              "reasoning"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "Quantitative Aptitude",
+              "hi": "मात्रात्मक योग्यता"
+            },
+            "subjects": [
+              "maths"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "General Awareness",
+              "hi": "सामान्य जागरूकता"
+            },
+            "subjects": [
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy",
+              "science"
+            ],
+            "questions": 25
+          }
+        ],
+        "scoring": {
+          "type": "qualifying",
+          "note": {
+            "en": "Tier 1 is qualifying: you need UR 30%, OBC/EWS 25%, others 20%, then a category-wise cut-off for Tier 2. Final merit uses Tier 2. Wrong answers cost 0.5 marks.",
+            "hi": "टियर 1 क्वालिफाइंग है: अनारक्षित 30%, ओबीसी/ईडब्ल्यूएस 25%, अन्य 20% आवश्यक, फिर टियर 2 हेतु श्रेणीवार कट-ऑफ। अंतिम मेरिट टियर 2 से। गलत उत्तर पर 0.5 अंक कटते हैं।"
+          },
+          "min_percent": {
+            "UR": 30,
+            "OBC": 25,
+            "EWS": 25,
+            "SC": 20,
+            "ST": 20
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "English, reasoning, quantitative aptitude, general awareness",
+        "hi": "अंग्रेज़ी, तर्कशक्ति, मात्रात्मक योग्यता, सामान्य जागरूकता"
+      }
+    ],
+    "career": {
+      "en": "Lower Division Clerk → Upper Division Clerk → Assistant → Section Officer",
+      "hi": "अवर श्रेणी लिपिक → उच्च श्रेणी लिपिक → सहायक → अनुभाग अधिकारी"
+    }
+  },
+  {
+    "id": "rrb_ntpc",
+    "category": "national",
+    "icon": "train",
+    "name": {
+      "en": "RRB NTPC (Railways)",
+      "hi": "आरआरबी एनटीपीसी (रेलवे)"
+    },
+    "short_name": {
+      "en": "RRB NTPC",
+      "hi": "आरआरबी एनटीपीसी"
+    },
+    "body": {
+      "en": "Railway Recruitment Boards (RRB)",
+      "hi": "रेलवे भर्ती बोर्ड (RRB)"
+    },
+    "posts": {
+      "en": "Station Master, Goods Train Manager, Commercial-cum-Ticket Clerk, Junior Clerk and more",
+      "hi": "स्टेशन मास्टर, मालगाड़ी प्रबंधक, वाणिज्यिक-सह-टिकट लिपिक, कनिष्ठ लिपिक आदि"
+    },
+    "eligibility": {
+      "en": "12th pass (undergraduate posts) or Graduate (graduate posts)",
+      "hi": "12वीं (अंडरग्रेजुएट पद) या स्नातक (ग्रेजुएट पद)"
+    },
+    "applicants": {
+      "en": "~1.22 crore applied nationally (2025)",
+      "hi": "देशभर से ~1.22 करोड़ आवेदन (2025)"
+    },
+    "official_site": "https://indianrailways.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "CBT 1 → CBT 2 → typing/aptitude test (post-wise) → documents & medical.",
+      "hi": "सीबीटी 1 → सीबीटी 2 → टंकण/अभिरुचि परीक्षा (पदानुसार) → दस्तावेज़ एवं चिकित्सा।"
+    },
+    "papers": [
+      {
+        "id": "cbt1",
+        "name": {
+          "en": "CBT 1",
+          "hi": "सीबीटी 1"
+        },
+        "duration_minutes": 90,
+        "negative_marking": 0.3333,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General Awareness",
+              "hi": "सामान्य जागरूकता"
+            },
+            "subjects": [
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy",
+              "science"
+            ],
+            "questions": 40
+          },
+          {
+            "title": {
+              "en": "Mathematics",
+              "hi": "गणित"
+            },
+            "subjects": [
+              "maths"
+            ],
+            "questions": 30
+          },
+          {
+            "title": {
+              "en": "General Intelligence & Reasoning",
+              "hi": "सामान्य बुद्धि एवं तर्क"
+            },
+            "subjects": [
+              "reasoning"
+            ],
+            "questions": 30
+          }
+        ],
+        "scoring": {
+          "type": "qualifying",
+          "note": {
+            "en": "CBT 1 is a screening test. Minimum to be eligible: UR/EWS 40%, OBC 30%, SC 30%, ST 25%. Wrong answers cost 1/3 mark. Shortlisting for CBT 2 is by normalised marks.",
+            "hi": "सीबीटी 1 छँटनी परीक्षा है। पात्रता हेतु न्यूनतम: अनारक्षित/ईडब्ल्यूएस 40%, ओबीसी 30%, एससी 30%, एसटी 25%। गलत उत्तर पर 1/3 अंक कटता है। सीबीटी 2 हेतु चयन सामान्यीकृत अंकों से।"
+          },
+          "min_percent": {
+            "UR": 40,
+            "EWS": 40,
+            "OBC": 30,
+            "SC": 30,
+            "ST": 25
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General awareness, mathematics, reasoning",
+        "hi": "सामान्य जागरूकता, गणित, तर्कशक्ति"
+      }
+    ],
+    "career": {
+      "en": "Station Master → Station Superintendent; Clerk → Senior Clerk → Office Superintendent; departmental exams open officer (Group B) posts",
+      "hi": "स्टेशन मास्टर → स्टेशन अधीक्षक; लिपिक → वरिष्ठ लिपिक → कार्यालय अधीक्षक; विभागीय परीक्षा से अधिकारी (समूह ख) पद"
+    }
+  },
+  {
+    "id": "rrb_group_d",
+    "category": "national",
+    "icon": "construction",
+    "name": {
+      "en": "RRB Group D (Level 1)",
+      "hi": "आरआरबी ग्रुप डी (लेवल 1)"
+    },
+    "short_name": {
+      "en": "RRB Group D",
+      "hi": "आरआरबी ग्रुप डी"
+    },
+    "body": {
+      "en": "Railway Recruitment Boards (RRB)",
+      "hi": "रेलवे भर्ती बोर्ड (RRB)"
+    },
+    "posts": {
+      "en": "Track Maintainer, Assistant (various departments), Pointsman",
+      "hi": "ट्रैक मेंटेनर, सहायक (विभिन्न विभाग), पॉइंट्समैन"
+    },
+    "eligibility": {
+      "en": "10th pass or ITI",
+      "hi": "10वीं उत्तीर्ण या आईटीआई"
+    },
+    "applicants": {
+      "en": "~1.08 crore applied nationally (2025)",
+      "hi": "देशभर से ~1.08 करोड़ आवेदन (2025)"
+    },
+    "official_site": "https://indianrailways.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "CBT → physical efficiency test → documents & medical.",
+      "hi": "सीबीटी → शारीरिक दक्षता परीक्षा → दस्तावेज़ एवं चिकित्सा।"
+    },
+    "papers": [
+      {
+        "id": "cbt",
+        "name": {
+          "en": "Computer Based Test",
+          "hi": "कंप्यूटर आधारित परीक्षा"
+        },
+        "duration_minutes": 90,
+        "negative_marking": 0.3333,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "Mathematics",
+              "hi": "गणित"
+            },
+            "subjects": [
+              "maths"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "General Intelligence & Reasoning",
+              "hi": "सामान्य बुद्धि एवं तर्क"
+            },
+            "subjects": [
+              "reasoning"
+            ],
+            "questions": 30
+          },
+          {
+            "title": {
+              "en": "General Science",
+              "hi": "सामान्य विज्ञान"
+            },
+            "subjects": [
+              "science"
+            ],
+            "questions": 25
+          },
+          {
+            "title": {
+              "en": "General Awareness",
+              "hi": "सामान्य जागरूकता"
+            },
+            "subjects": [
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy"
+            ],
+            "questions": 20
+          }
+        ],
+        "scoring": {
+          "type": "min_marks",
+          "note": {
+            "en": "Minimum to be eligible: UR/EWS 40%, OBC 30%, SC 30%, ST 30%. Wrong answers cost 1/3 mark. Candidates are called for PET by normalised CBT merit.",
+            "hi": "पात्रता हेतु न्यूनतम: अनारक्षित/ईडब्ल्यूएस 40%, ओबीसी 30%, एससी 30%, एसटी 30%। गलत उत्तर पर 1/3 अंक कटता है। पीईटी हेतु सामान्यीकृत सीबीटी मेरिट से बुलाया जाता है।"
+          },
+          "min_percent": {
+            "UR": 40,
+            "EWS": 40,
+            "OBC": 30,
+            "SC": 30,
+            "ST": 30
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "Mathematics, reasoning, general science (Class 10), general awareness",
+        "hi": "गणित, तर्कशक्ति, सामान्य विज्ञान (कक्षा 10), सामान्य जागरूकता"
+      }
+    ],
+    "career": {
+      "en": "Level 1 (Track Maintainer / Assistant) → higher technical and station posts through departmental exams and seniority",
+      "hi": "लेवल 1 (ट्रैक मेंटेनर / सहायक) → विभागीय परीक्षा एवं वरिष्ठता से उच्च तकनीकी व स्टेशन पद"
+    }
+  },
+  {
+    "id": "ukpsc_ae",
+    "category": "state",
+    "icon": "engineering",
+    "name": {
+      "en": "UKPSC Assistant Engineer (Combined State Engineering Service Exam)",
+      "hi": "UKPSC सहायक अभियंता (सम्मिलित राज्य अभियंत्रण सेवा परीक्षा)"
+    },
+    "short_name": {
+      "en": "Assistant Engineer",
+      "hi": "सहायक अभियंता"
+    },
+    "body": {
+      "en": "Uttarakhand Public Service Commission (UKPSC), Haridwar",
+      "hi": "उत्तराखंड लोक सेवा आयोग (UKPSC), हरिद्वार"
+    },
+    "posts": {
+      "en": "Assistant Engineer (Civil, Electrical, Mechanical) in state departments such as PWD, Irrigation, Jal Sansthan and power companies",
+      "hi": "लोक निर्माण, सिंचाई, जल संस्थान एवं विद्युत कंपनियों जैसे राज्य विभागों में सहायक अभियंता (सिविल, विद्युत, यांत्रिक)"
+    },
+    "eligibility": {
+      "en": "Degree in the relevant engineering branch from a recognised university (check the notification for age limits)",
+      "hi": "संबंधित इंजीनियरी शाखा में मान्यता प्राप्त विश्वविद्यालय की डिग्री (आयु सीमा हेतु अधिसूचना देखें)"
+    },
+    "applicants": {
+      "en": "193 posts in the 2026 notice (sources differ)",
+      "hi": "2026 की विज्ञप्ति में 193 पद (स्रोतों में अंतर)"
+    },
+    "official_site": "https://psc.uk.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "Sources agree on General Studies, General English and General Hindi (100 questions each, 2 hours) plus two 180-question technical papers (3 hours, 2 marks each) in your branch, then an interview. One newer coaching page lists the general papers differently (Hindi + English together, and a separate Uttarakhand Studies paper). Each question that is wrong loses a quarter of its marks. Confirm in the official notification before you rely on any figure.",
+      "hi": "स्रोतों में सामान्य अध्ययन, सामान्य अंग्रेज़ी व सामान्य हिंदी (प्रत्येक 100 प्रश्न, 2 घंटे) तथा आपकी शाखा के दो तकनीकी प्रश्नपत्र (180 प्रश्न, 3 घंटे, प्रत्येक 2 अंक) और फिर साक्षात्कार पर सहमति है। एक नया कोचिंग पृष्ठ सामान्य प्रश्नपत्र अलग बताता है (हिंदी-अंग्रेज़ी साथ, और अलग उत्तराखंड अध्ययन)। प्रत्येक गलत उत्तर पर उस प्रश्न के अंकों का चौथाई भाग कटता है। किसी भी आँकड़े पर भरोसा करने से पहले आधिकारिक अधिसूचना देखें।"
+    },
+    "papers": [
+      {
+        "id": "general_studies",
+        "name": {
+          "en": "General Studies",
+          "hi": "सामान्य अध्ययन"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General Studies",
+              "hi": "सामान्य अध्ययन"
+            },
+            "subjects": [
+              "uk_gk",
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy",
+              "science",
+              "environment",
+              "computer"
+            ],
+            "questions": 100
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
+            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+          }
+        }
+      },
+      {
+        "id": "general_english",
+        "name": {
+          "en": "General English",
+          "hi": "सामान्य अंग्रेज़ी"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General English",
+              "hi": "सामान्य अंग्रेज़ी"
+            },
+            "subjects": [
+              "english"
+            ],
+            "questions": 100
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
+            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+          }
+        }
+      },
+      {
+        "id": "general_hindi",
+        "name": {
+          "en": "General Hindi",
+          "hi": "सामान्य हिंदी"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General Hindi",
+              "hi": "सामान्य हिंदी"
+            },
+            "subjects": [
+              "hindi"
+            ],
+            "questions": 100
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
+            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+          }
+        }
+      },
+      {
+        "id": "civil_p1",
+        "name": {
+          "en": "Civil Engineering – Paper I",
+          "hi": "सिविल इंजीनियरी – प्रश्नपत्र I"
+        },
+        "duration_minutes": 180,
+        "negative_marking": 0.25,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "Civil: structures, concrete and steel design, fluids, soils",
+              "hi": "सिविल: संरचना, कंक्रीट एवं इस्पात अभिकल्प, द्रव, मृदा"
+            },
+            "subjects": [
+              "civil_theory"
+            ],
+            "questions": 180
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
+            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+          }
+        }
+      },
+      {
+        "id": "civil_p2",
+        "name": {
+          "en": "Civil Engineering – Paper II",
+          "hi": "सिविल इंजीनियरी – प्रश्नपत्र II"
+        },
+        "duration_minutes": 180,
+        "negative_marking": 0.25,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "Civil: construction, surveying, roads, irrigation, water supply",
+              "hi": "सिविल: निर्माण, सर्वेक्षण, सड़क, सिंचाई, जल आपूर्ति"
+            },
+            "subjects": [
+              "civil_works"
+            ],
+            "questions": 180
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
+            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+          }
+        }
+      },
+      {
+        "id": "electrical_p1",
+        "name": {
+          "en": "Electrical Engineering – Paper I",
+          "hi": "विद्युत इंजीनियरी – प्रश्नपत्र I"
+        },
+        "duration_minutes": 180,
+        "negative_marking": 0.25,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "Electrical: circuits, machines, measurements, power systems",
+              "hi": "विद्युत: परिपथ, मशीनें, मापन, शक्ति प्रणाली"
+            },
+            "subjects": [
+              "elec_core"
+            ],
+            "questions": 180
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
+            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+          }
+        }
+      },
+      {
+        "id": "electrical_p2",
+        "name": {
+          "en": "Electrical Engineering – Paper II",
+          "hi": "विद्युत इंजीनियरी – प्रश्नपत्र II"
+        },
+        "duration_minutes": 180,
+        "negative_marking": 0.25,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "Electrical: electronics, control, protection, drives",
+              "hi": "विद्युत: इलेक्ट्रॉनिक्स, नियंत्रण, सुरक्षा, ड्राइव"
+            },
+            "subjects": [
+              "elec_systems"
+            ],
+            "questions": 180
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
+            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+          }
+        }
+      },
+      {
+        "id": "mechanical_p1",
+        "name": {
+          "en": "Mechanical Engineering – Paper I",
+          "hi": "यांत्रिक इंजीनियरी – प्रश्नपत्र I"
+        },
+        "duration_minutes": 180,
+        "negative_marking": 0.25,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "Mechanical: mechanics, machines, materials, production",
+              "hi": "यांत्रिक: यांत्रिकी, मशीनें, पदार्थ, उत्पादन"
+            },
+            "subjects": [
+              "mech_core"
+            ],
+            "questions": 180
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
+            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+          }
+        }
+      },
+      {
+        "id": "mechanical_p2",
+        "name": {
+          "en": "Mechanical Engineering – Paper II",
+          "hi": "यांत्रिक इंजीनियरी – प्रश्नपत्र II"
+        },
+        "duration_minutes": 180,
+        "negative_marking": 0.25,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "Mechanical: thermodynamics, fluid machines, heat transfer, engines",
+              "hi": "यांत्रिक: ऊष्मागतिकी, द्रव मशीनें, ऊष्मा अंतरण, इंजन"
+            },
+            "subjects": [
+              "mech_thermal"
+            ],
+            "questions": 180
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
+            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General Studies, General English and General Hindi",
+        "hi": "सामान्य अध्ययन, सामान्य अंग्रेज़ी एवं सामान्य हिंदी"
+      },
+      {
+        "en": "Civil: structures, RCC and steel design, fluids, soils, construction, surveying, highways, irrigation, water supply and environment",
+        "hi": "सिविल: संरचना, आरसीसी एवं इस्पात अभिकल्प, द्रव, मृदा, निर्माण, सर्वेक्षण, राजमार्ग, सिंचाई, जल आपूर्ति एवं पर्यावरण"
+      },
+      {
+        "en": "Electrical: circuits, machines, measurements, power systems, electronics, control, protection and drives",
+        "hi": "विद्युत: परिपथ, मशीनें, मापन, शक्ति प्रणाली, इलेक्ट्रॉनिक्स, नियंत्रण, सुरक्षा एवं ड्राइव"
+      },
+      {
+        "en": "Mechanical: mechanics, machines, materials, production, thermodynamics, fluid machines, heat transfer and engines",
+        "hi": "यांत्रिक: यांत्रिकी, मशीनें, पदार्थ, उत्पादन, ऊष्मागतिकी, द्रव मशीनें, ऊष्मा अंतरण एवं इंजन"
+      }
+    ],
+    "career": {
+      "en": "Assistant Engineer → Executive Engineer → Superintending Engineer → Chief Engineer",
+      "hi": "सहायक अभियंता → अधिशासी अभियंता → अधीक्षण अभियंता → मुख्य अभियंता"
+    }
+  },
+  {
+    "id": "ukpsc_je",
+    "category": "state",
+    "icon": "construction",
+    "name": {
+      "en": "UKPSC Combined Junior Engineer (Combined State JE Service Exam)",
+      "hi": "UKPSC सम्मिलित कनिष्ठ अभियंता (सम्मिलित राज्य कनिष्ठ अभियंता सेवा परीक्षा)"
+    },
+    "short_name": {
+      "en": "Junior Engineer",
+      "hi": "कनिष्ठ अभियंता"
+    },
+    "body": {
+      "en": "Uttarakhand Public Service Commission (UKPSC), Haridwar",
+      "hi": "उत्तराखंड लोक सेवा आयोग (UKPSC), हरिद्वार"
+    },
+    "posts": {
+      "en": "Junior Engineer (Civil, Electrical, Mechanical) in PWD, Irrigation, Rural Works, Panchayati Raj, PTCUL, UJVNL and other departments",
+      "hi": "लोक निर्माण, सिंचाई, ग्रामीण निर्माण, पंचायती राज, PTCUL, UJVNL आदि विभागों में कनिष्ठ अभियंता (सिविल, विद्युत, यांत्रिक)"
+    },
+    "eligibility": {
+      "en": "Diploma in the relevant engineering branch from a recognised institute (age about 21 to 42; check the notification)",
+      "hi": "संबंधित इंजीनियरी शाखा में मान्यता प्राप्त संस्थान का डिप्लोमा (आयु लगभग 21 से 42; अधिसूचना देखें)"
+    },
+    "applicants": {
+      "en": "1,097 posts in the 2023 notice (the last full notice I found)",
+      "hi": "2023 की विज्ञप्ति में 1,097 पद (मिली अंतिम पूर्ण विज्ञप्ति)"
+    },
+    "official_site": "https://psc.uk.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "Pattern from the 2023 notice: General Hindi and General English (100 questions each, 2 hours) plus two 180-question technical papers in your branch (3 hours, 2 marks each); a quarter of the marks is cut for each wrong answer. UKSSSC also runs a separate Junior Engineer exam (one 100-question paper) that this module does not cover. Confirm in the latest notification.",
+      "hi": "2023 की विज्ञप्ति का पैटर्न: सामान्य हिंदी एवं सामान्य अंग्रेज़ी (प्रत्येक 100 प्रश्न, 2 घंटे) तथा आपकी शाखा के दो तकनीकी प्रश्नपत्र (180 प्रश्न, 3 घंटे, प्रत्येक 2 अंक); प्रत्येक गलत उत्तर पर अंकों का चौथाई भाग कटता है। UKSSSC भी अलग कनिष्ठ अभियंता परीक्षा (100 प्रश्नों का एक पत्र) कराता है, जो इस मॉड्यूल में नहीं है। नवीनतम विज्ञप्ति देखें।"
+    },
+    "papers": [
+      {
+        "id": "general_hindi",
+        "name": {
+          "en": "General Hindi",
+          "hi": "सामान्य हिंदी"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General Hindi",
+              "hi": "सामान्य हिंदी"
+            },
+            "subjects": [
+              "hindi"
+            ],
+            "questions": 100
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: selection is on total written marks. I found no fixed pass mark in the sources.",
+            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है।"
+          }
+        }
+      },
+      {
+        "id": "general_english",
+        "name": {
+          "en": "General English",
+          "hi": "सामान्य अंग्रेज़ी"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General English",
+              "hi": "सामान्य अंग्रेज़ी"
+            },
+            "subjects": [
+              "english"
+            ],
+            "questions": 100
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: selection is on total written marks. I found no fixed pass mark in the sources.",
+            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है।"
+          }
+        }
+      },
+      {
+        "id": "civil_p1",
+        "name": {
+          "en": "Civil Engineering – Paper I",
+          "hi": "सिविल इंजीनियरी – प्रश्नपत्र I"
+        },
+        "duration_minutes": 180,
+        "negative_marking": 0.25,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "Civil: structures, concrete and steel design, fluids, soils",
+              "hi": "सिविल: संरचना, कंक्रीट एवं इस्पात अभिकल्प, द्रव, मृदा"
+            },
+            "subjects": [
+              "civil_theory"
+            ],
+            "questions": 180
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: selection is on total written marks. I found no fixed pass mark in the sources.",
+            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है।"
+          }
+        }
+      },
+      {
+        "id": "civil_p2",
+        "name": {
+          "en": "Civil Engineering – Paper II",
+          "hi": "सिविल इंजीनियरी – प्रश्नपत्र II"
+        },
+        "duration_minutes": 180,
+        "negative_marking": 0.25,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "Civil: construction, surveying, roads, irrigation, water supply",
+              "hi": "सिविल: निर्माण, सर्वेक्षण, सड़क, सिंचाई, जल आपूर्ति"
+            },
+            "subjects": [
+              "civil_works"
+            ],
+            "questions": 180
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: selection is on total written marks. I found no fixed pass mark in the sources.",
+            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है।"
+          }
+        }
+      },
+      {
+        "id": "electrical_p1",
+        "name": {
+          "en": "Electrical Engineering – Paper I",
+          "hi": "विद्युत इंजीनियरी – प्रश्नपत्र I"
+        },
+        "duration_minutes": 180,
+        "negative_marking": 0.25,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "Electrical: circuits, machines, measurements, power systems",
+              "hi": "विद्युत: परिपथ, मशीनें, मापन, शक्ति प्रणाली"
+            },
+            "subjects": [
+              "elec_core"
+            ],
+            "questions": 180
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: selection is on total written marks. I found no fixed pass mark in the sources.",
+            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है।"
+          }
+        }
+      },
+      {
+        "id": "electrical_p2",
+        "name": {
+          "en": "Electrical Engineering – Paper II",
+          "hi": "विद्युत इंजीनियरी – प्रश्नपत्र II"
+        },
+        "duration_minutes": 180,
+        "negative_marking": 0.25,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "Electrical: electronics, control, protection, drives",
+              "hi": "विद्युत: इलेक्ट्रॉनिक्स, नियंत्रण, सुरक्षा, ड्राइव"
+            },
+            "subjects": [
+              "elec_systems"
+            ],
+            "questions": 180
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: selection is on total written marks. I found no fixed pass mark in the sources.",
+            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है।"
+          }
+        }
+      },
+      {
+        "id": "mechanical_p1",
+        "name": {
+          "en": "Mechanical Engineering – Paper I",
+          "hi": "यांत्रिक इंजीनियरी – प्रश्नपत्र I"
+        },
+        "duration_minutes": 180,
+        "negative_marking": 0.25,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "Mechanical: mechanics, machines, materials, production",
+              "hi": "यांत्रिक: यांत्रिकी, मशीनें, पदार्थ, उत्पादन"
+            },
+            "subjects": [
+              "mech_core"
+            ],
+            "questions": 180
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: selection is on total written marks. I found no fixed pass mark in the sources.",
+            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है।"
+          }
+        }
+      },
+      {
+        "id": "mechanical_p2",
+        "name": {
+          "en": "Mechanical Engineering – Paper II",
+          "hi": "यांत्रिक इंजीनियरी – प्रश्नपत्र II"
+        },
+        "duration_minutes": 180,
+        "negative_marking": 0.25,
+        "marks_per_question": 2,
+        "sections": [
+          {
+            "title": {
+              "en": "Mechanical: thermodynamics, fluid machines, heat transfer, engines",
+              "hi": "यांत्रिक: ऊष्मागतिकी, द्रव मशीनें, ऊष्मा अंतरण, इंजन"
+            },
+            "subjects": [
+              "mech_thermal"
+            ],
+            "questions": 180
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Merit exam: selection is on total written marks. I found no fixed pass mark in the sources.",
+            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है।"
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General Hindi and General English",
+        "hi": "सामान्य हिंदी एवं सामान्य अंग्रेज़ी"
+      },
+      {
+        "en": "Civil: strength of materials, RCC and steel, soils, surveying, building materials, water supply, irrigation and fluid mechanics",
+        "hi": "सिविल: पदार्थ सामर्थ्य, आरसीसी एवं इस्पात, मृदा, सर्वेक्षण, भवन सामग्री, जल आपूर्ति, सिंचाई एवं द्रव यांत्रिकी"
+      },
+      {
+        "en": "Electrical: basic electrical, machines, measurements, power plants, transmission, electronics, switchgear, estimating and installation",
+        "hi": "विद्युत: मूल विद्युत, मशीनें, मापन, विद्युत संयंत्र, पारेषण, इलेक्ट्रॉनिक्स, स्विचगियर, आकलन एवं संस्थापन"
+      },
+      {
+        "en": "Mechanical: applied mechanics, theory of machines, materials, design, thermal engineering, hydraulics, manufacturing and workshop practice",
+        "hi": "यांत्रिक: अनुप्रयुक्त यांत्रिकी, मशीनों का सिद्धांत, पदार्थ, अभिकल्प, ऊष्मा इंजीनियरी, जल यांत्रिकी, विनिर्माण एवं कार्यशाला"
+      }
+    ],
+    "career": {
+      "en": "Junior Engineer → Assistant Engineer (by promotion or exam) → Executive Engineer",
+      "hi": "कनिष्ठ अभियंता → सहायक अभियंता (पदोन्नति या परीक्षा) → अधिशासी अभियंता"
+    }
+  },
+  {
+    "id": "ukpsc_fro",
+    "category": "state",
+    "icon": "park",
+    "name": {
+      "en": "UKPSC Forest Range Officer (Prelims)",
+      "hi": "UKPSC वन क्षेत्राधिकारी (प्रारंभिक)"
+    },
+    "short_name": {
+      "en": "Forest Range Officer",
+      "hi": "वन क्षेत्राधिकारी"
+    },
+    "body": {
+      "en": "Uttarakhand Public Service Commission (UKPSC), Haridwar",
+      "hi": "उत्तराखंड लोक सेवा आयोग (UKPSC), हरिद्वार"
+    },
+    "posts": {
+      "en": "Forest Range Officer, Uttarakhand Forest Department",
+      "hi": "वन क्षेत्राधिकारी, उत्तराखंड वन विभाग"
+    },
+    "eligibility": {
+      "en": "Bachelor's degree in a related discipline (science, forestry, agriculture, engineering and others); age about 21 to 42 (check the notification)",
+      "hi": "संबंधित विषय में स्नातक (विज्ञान, वानिकी, कृषि, इंजीनियरी आदि); आयु लगभग 21 से 42 (अधिसूचना देखें)"
+    },
+    "applicants": {
+      "en": "31 to 46 posts in the 2025 notice (sources differ)",
+      "hi": "2025 की विज्ञप्ति में 31 से 46 पद (स्रोतों में अंतर)"
+    },
+    "official_site": "https://psc.uk.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "Stages: Prelims (this module), then Mains (descriptive: General Knowledge, English, Hindi and two optional subjects), a physical standards test and an interview. Prelims: 150 questions in 2 hours with a quarter mark cut for each wrong answer. Sources differ on the split (100 General Studies + 50 General Aptitude here). Mains papers and optional subjects are not in the app.",
+      "hi": "चरण: प्रारंभिक (यह मॉड्यूल), फिर मुख्य (वर्णनात्मक: सामान्य ज्ञान, अंग्रेज़ी, हिंदी एवं दो वैकल्पिक विषय), शारीरिक मानक परीक्षण एवं साक्षात्कार। प्रारंभिक: 2 घंटे में 150 प्रश्न, प्रत्येक गलत उत्तर पर चौथाई अंक कटता है। विभाजन पर स्रोतों में अंतर है (यहाँ 100 सामान्य अध्ययन + 50 सामान्य अभिक्षमता)। मुख्य प्रश्नपत्र एवं वैकल्पिक विषय ऐप में नहीं हैं।"
+    },
+    "papers": [
+      {
+        "id": "prelims",
+        "name": {
+          "en": "Prelims (General Studies + General Aptitude)",
+          "hi": "प्रारंभिक (सामान्य अध्ययन + सामान्य अभिक्षमता)"
+        },
+        "duration_minutes": 120,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "General Studies",
+              "hi": "सामान्य अध्ययन"
+            },
+            "subjects": [
+              "uk_gk",
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy",
+              "science",
+              "environment",
+              "computer"
+            ],
+            "questions": 100
+          },
+          {
+            "title": {
+              "en": "General Aptitude",
+              "hi": "सामान्य अभिक्षमता"
+            },
+            "subjects": [
+              "reasoning",
+              "maths"
+            ],
+            "questions": 50
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Prelims is only a screening paper (its marks do not count in the final merit). The qualifying mark was not in the sources I found.",
+            "hi": "प्रारंभिक परीक्षा केवल छँटनी हेतु है (अंक अंतिम मेरिट में नहीं जुड़ते)। मिले स्रोतों में अर्हक अंक नहीं है।"
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "General science and computer knowledge; history of India and the national movement; Indian polity and economy; geography of India",
+        "hi": "सामान्य विज्ञान एवं कंप्यूटर ज्ञान; भारत का इतिहास एवं राष्ट्रीय आंदोलन; भारतीय राजव्यवस्था एवं अर्थव्यवस्था; भारत का भूगोल"
+      },
+      {
+        "en": "Uttarakhand: history, culture, geography, economy and current events",
+        "hi": "उत्तराखंड: इतिहास, संस्कृति, भूगोल, अर्थव्यवस्था एवं समसामयिक घटनाएँ"
+      },
+      {
+        "en": "General aptitude: reasoning and numerical ability",
+        "hi": "सामान्य अभिक्षमता: तार्किक क्षमता एवं संख्यात्मक योग्यता"
+      }
+    ],
+    "career": {
+      "en": "Forest Range Officer → Assistant Conservator of Forests → Deputy Conservator of Forests",
+      "hi": "वन क्षेत्राधिकारी → सहायक वन संरक्षक → उप वन संरक्षक"
+    }
+  },
+  {
+    "id": "ukpsc_asst_professor",
+    "category": "state",
+    "icon": "school",
+    "name": {
+      "en": "UKPSC Assistant Professor (Government Degree College)",
+      "hi": "UKPSC सहायक प्रोफ़ेसर (राजकीय महाविद्यालय)"
+    },
+    "short_name": {
+      "en": "Assistant Professor",
+      "hi": "सहायक प्रोफ़ेसर"
+    },
+    "body": {
+      "en": "Uttarakhand Public Service Commission (UKPSC), Haridwar",
+      "hi": "उत्तराखंड लोक सेवा आयोग (UKPSC), हरिद्वार"
+    },
+    "posts": {
+      "en": "Assistant Professor in government degree colleges (Higher Education Department)",
+      "hi": "राजकीय महाविद्यालयों (उच्च शिक्षा विभाग) में सहायक प्रोफ़ेसर"
+    },
+    "eligibility": {
+      "en": "Master's degree with the required marks in the subject, and NET/SET/PhD as per the notification",
+      "hi": "विषय में निर्धारित अंकों सहित स्नातकोत्तर तथा अधिसूचना अनुसार NET/SET/पीएचडी"
+    },
+    "applicants": {
+      "en": "Posts differ by subject and notice (check the notification)",
+      "hi": "पद विषय एवं विज्ञप्ति अनुसार भिन्न (अधिसूचना देखें)"
+    },
+    "official_site": "https://psc.uk.gov.in",
+    "verify": true,
+    "notes": {
+      "en": "The real written test is about your own subject only: sources describe 100 objective questions for 200 marks in 2 hours, followed by an interview, but they are not consistent. The app has no degree-level subject questions yet. The practice paper here covers general awareness (Uttarakhand, general studies, English, Hindi and aptitude) only, and is not the real paper. Tell us your subject if you want it added.",
+      "hi": "वास्तविक लिखित परीक्षा केवल आपके विषय पर होती है: स्रोतों के अनुसार 2 घंटे में 200 अंकों के 100 वस्तुनिष्ठ प्रश्न और फिर साक्षात्कार, पर स्रोत एकमत नहीं हैं। ऐप में अभी स्नातकोत्तर स्तर के विषय प्रश्न नहीं हैं। यहाँ का अभ्यास प्रश्नपत्र केवल सामान्य जागरूकता (उत्तराखंड, सामान्य अध्ययन, अंग्रेज़ी, हिंदी एवं अभिक्षमता) का है, वास्तविक प्रश्नपत्र नहीं। विषय जुड़वाने हेतु बताएँ।"
+    },
+    "papers": [
+      {
+        "id": "general_practice",
+        "name": {
+          "en": "General awareness practice (not the real paper)",
+          "hi": "सामान्य जागरूकता अभ्यास (वास्तविक प्रश्नपत्र नहीं)"
+        },
+        "duration_minutes": 60,
+        "negative_marking": 0.25,
+        "marks_per_question": 1,
+        "sections": [
+          {
+            "title": {
+              "en": "Uttarakhand and General Studies",
+              "hi": "उत्तराखंड एवं सामान्य अध्ययन"
+            },
+            "subjects": [
+              "uk_gk",
+              "gs_history",
+              "gs_polity",
+              "gs_geography",
+              "gs_economy",
+              "science",
+              "environment",
+              "computer"
+            ],
+            "questions": 30
+          },
+          {
+            "title": {
+              "en": "English",
+              "hi": "अंग्रेज़ी"
+            },
+            "subjects": [
+              "english"
+            ],
+            "questions": 10
+          },
+          {
+            "title": {
+              "en": "Hindi",
+              "hi": "हिंदी"
+            },
+            "subjects": [
+              "hindi"
+            ],
+            "questions": 10
+          }
+        ],
+        "scoring": {
+          "type": "merit",
+          "note": {
+            "en": "Practice paper only. There is no fixed pass mark.",
+            "hi": "केवल अभ्यास प्रश्नपत्र। कोई निश्चित उत्तीर्णांक नहीं।"
+          }
+        }
+      }
+    ],
+    "syllabus": [
+      {
+        "en": "Your own subject at Master's level (not yet in the app)",
+        "hi": "आपका अपना स्नातकोत्तर स्तर का विषय (अभी ऐप में नहीं)"
+      },
+      {
+        "en": "Teaching and research aptitude, general awareness (practice paper here)",
+        "hi": "शिक्षण एवं शोध अभिक्षमता, सामान्य जागरूकता (यहाँ अभ्यास पत्र)"
+      }
+    ],
+    "career": {
+      "en": "Assistant Professor → Associate Professor → Professor / Principal",
+      "hi": "सहायक प्रोफ़ेसर → एसोसिएट प्रोफ़ेसर → प्रोफ़ेसर / प्राचार्य"
+    }
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "ukcompetitiveexam",
+          "appId": "1:445446970675:android:6e3cb684870fa806647246",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "ukcompetitiveexam",
+          "configurations": {
+            "android": "1:445446970675:android:6e3cb684870fa806647246",
+            "web": "1:445446970675:web:ed7c624b8dea6065647246"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "site": "uttarakhand-exam-news",
+    "public": "news_site",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "/capsule.json",
+        "headers": [
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=900"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ]
+      }
+    ]
+  }
+}

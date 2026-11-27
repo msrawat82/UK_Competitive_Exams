@@ -1,0 +1,388 @@
+{
+ "checked": {
+  "en": "November 2026",
+  "hi": "नवंबर 2026"
+ },
+ "bodies": [
+  {
+   "id": "uksssc",
+   "name": {
+    "en": "UKSSSC – Uttarakhand Subordinate Service Selection Commission",
+    "hi": "यूकेएसएसएससी – उत्तराखंड अधीनस्थ सेवा चयन आयोग"
+   },
+   "exams": [
+    "uksssc_graduate",
+    "uksssc_forest_guard",
+    "uksssc_lt_teacher",
+    "uksssc_inter_group_c",
+    "uk_police_constable",
+    "uk_police_si"
+   ],
+   "links": [
+    {
+     "label": {
+      "en": "Recruitment notifications",
+      "hi": "भर्ती विज्ञप्तियाँ"
+     },
+     "kind": "notices",
+     "url": "https://sssc.uk.gov.in/recruitment-notification/"
+    },
+    {
+     "label": {
+      "en": "Old question papers",
+      "hi": "पुराने प्रश्न पत्र"
+     },
+     "kind": "papers",
+     "url": "https://sssc.uk.gov.in/document-category/old-question-papers/"
+    },
+    {
+     "label": {
+      "en": "Answer keys & objections",
+      "hi": "उत्तर कुंजी एवं आपत्ति"
+     },
+     "kind": "keys",
+     "url": "https://sssc.uk.gov.in/document-category/answer-keys-online-objection-link/"
+    },
+    {
+     "label": {
+      "en": "Syllabus",
+      "hi": "पाठ्यक्रम"
+     },
+     "kind": "syllabus",
+     "url": "https://sssc.uk.gov.in/document-category/syllabus/"
+    },
+    {
+     "label": {
+      "en": "Results",
+      "hi": "परिणाम"
+     },
+     "kind": "results",
+     "url": "https://sssc.uk.gov.in/document-category/result-answer-keys/"
+    },
+    {
+     "label": {
+      "en": "Exam calendar",
+      "hi": "परीक्षा कैलेंडर"
+     },
+     "kind": "calendar",
+     "url": "https://sssc.uk.gov.in/exam-calender/"
+    },
+    {
+     "label": {
+      "en": "Admit cards",
+      "hi": "प्रवेश पत्र"
+     },
+     "kind": "admit",
+     "url": "https://sssc.uk.gov.in/admit-card/"
+    }
+   ]
+  },
+  {
+   "id": "ukpsc",
+   "name": {
+    "en": "UKPSC – Uttarakhand Public Service Commission, Haridwar",
+    "hi": "यूकेपीएससी – उत्तराखंड लोक सेवा आयोग, हरिद्वार"
+   },
+   "exams": [
+    "ukpsc_upper_pcs",
+    "ukpsc_lower_pcs",
+    "ukpsc_ae",
+    "ukpsc_je",
+    "ukpsc_fro",
+    "ukpsc_asst_professor"
+   ],
+   "links": [
+    {
+     "label": {
+      "en": "Recruitment notifications",
+      "hi": "भर्ती विज्ञप्तियाँ"
+     },
+     "kind": "notices",
+     "url": "https://psc.uk.gov.in/candidate-corner/recruitment"
+    },
+    {
+     "label": {
+      "en": "Old question papers",
+      "hi": "पुराने प्रश्न पत्र"
+     },
+     "kind": "papers",
+     "url": "https://psc.uk.gov.in/candidate-corner/oldquestionpaper"
+    },
+    {
+     "label": {
+      "en": "Answer keys & objections",
+      "hi": "उत्तर कुंजी एवं आपत्ति"
+     },
+     "kind": "keys",
+     "url": "https://psc.uk.gov.in/candidate-corner/answerkey"
+    },
+    {
+     "label": {
+      "en": "Syllabus",
+      "hi": "पाठ्यक्रम"
+     },
+     "kind": "syllabus",
+     "url": "https://psc.uk.gov.in/candidate-corner/syllabus"
+    },
+    {
+     "label": {
+      "en": "Results",
+      "hi": "परिणाम"
+     },
+     "kind": "results",
+     "url": "https://psc.uk.gov.in/candidate-corner/results"
+    },
+    {
+     "label": {
+      "en": "Admit cards",
+      "hi": "प्रवेश पत्र"
+     },
+     "kind": "admit",
+     "url": "https://psc.uk.gov.in/candidate-corner/admitcards"
+    }
+   ]
+  },
+  {
+   "id": "ubse",
+   "name": {
+    "en": "UBSE – Uttarakhand Board of School Education (UTET)",
+    "hi": "उत्तराखंड विद्यालयी शिक्षा परिषद (यूटीईटी)"
+   },
+   "exams": [
+    "utet"
+   ],
+   "links": [
+    {
+     "label": {
+      "en": "UTET notices",
+      "hi": "यूटीईटी सूचनाएँ"
+     },
+     "kind": "utet",
+     "url": "https://ubse.uk.gov.in/document-category/utet/"
+    },
+    {
+     "label": {
+      "en": "Recruitment notifications",
+      "hi": "भर्ती विज्ञप्तियाँ"
+     },
+     "kind": "notices",
+     "url": "https://ubse.uk.gov.in/document-category/notification-and-notices-en/"
+    },
+    {
+     "label": {
+      "en": "Official website",
+      "hi": "आधिकारिक वेबसाइट"
+     },
+     "kind": "home",
+     "url": "https://ubse.uk.gov.in/"
+    }
+   ]
+  },
+  {
+   "id": "ssc",
+   "name": {
+    "en": "SSC – Staff Selection Commission",
+    "hi": "एसएससी – कर्मचारी चयन आयोग"
+   },
+   "exams": [
+    "ssc_cpo",
+    "ssc_gd",
+    "ssc_cgl",
+    "ssc_chsl"
+   ],
+   "links": [
+    {
+     "label": {
+      "en": "Official website",
+      "hi": "आधिकारिक वेबसाइट"
+     },
+     "kind": "home",
+     "url": "https://ssc.gov.in/"
+    }
+   ]
+  },
+  {
+   "id": "upsc",
+   "name": {
+    "en": "UPSC – Union Public Service Commission",
+    "hi": "यूपीएससी – संघ लोक सेवा आयोग"
+   },
+   "exams": [
+    "upsc_capf_ac"
+   ],
+   "links": [
+    {
+     "label": {
+      "en": "Official website",
+      "hi": "आधिकारिक वेबसाइट"
+     },
+     "kind": "home",
+     "url": "https://upsc.gov.in/"
+    },
+    {
+     "label": {
+      "en": "Old question papers",
+      "hi": "पुराने प्रश्न पत्र"
+     },
+     "kind": "papers",
+     "url": "https://upsc.gov.in/examinations/previous-question-papers"
+    }
+   ]
+  },
+  {
+   "id": "rrb",
+   "name": {
+    "en": "RRB – Railway Recruitment Boards",
+    "hi": "आरआरबी – रेलवे भर्ती बोर्ड"
+   },
+   "exams": [
+    "rrb_ntpc",
+    "rrb_group_d"
+   ],
+   "links": [
+    {
+     "label": {
+      "en": "All RRB websites",
+      "hi": "सभी आरआरबी वेबसाइटें"
+     },
+     "kind": "rrbs",
+     "url": "https://rrb.indianrailways.gov.in/"
+    },
+    {
+     "label": {
+      "en": "Apply online",
+      "hi": "ऑनलाइन आवेदन"
+     },
+     "kind": "apply",
+     "url": "https://www.rrbapply.gov.in/"
+    }
+   ]
+  },
+  {
+   "id": "army",
+   "name": {
+    "en": "Indian Army – Join Indian Army (Agniveer)",
+    "hi": "भारतीय सेना – अग्निवीर भर्ती"
+   },
+   "exams": [
+    "agniveer_gd"
+   ],
+   "links": [
+    {
+     "label": {
+      "en": "Official website",
+      "hi": "आधिकारिक वेबसाइट"
+     },
+     "kind": "home",
+     "url": "https://joinindianarmy.nic.in/"
+    }
+   ]
+  },
+  {
+   "id": "crpf",
+   "name": {
+    "en": "CRPF – Central Reserve Police Force",
+    "hi": "सीआरपीएफ – केंद्रीय रिज़र्व पुलिस बल"
+   },
+   "exams": [
+    "crpf_constable"
+   ],
+   "links": [
+    {
+     "label": {
+      "en": "Recruitment notifications",
+      "hi": "भर्ती विज्ञप्तियाँ"
+     },
+     "kind": "notices",
+     "url": "https://rect.crpf.gov.in/"
+    },
+    {
+     "label": {
+      "en": "Archived notices",
+      "hi": "पुरानी सूचनाएँ"
+     },
+     "kind": "archive",
+     "url": "https://rect.crpf.gov.in/Archived"
+    }
+   ]
+  },
+  {
+   "id": "bsf",
+   "name": {
+    "en": "BSF – Border Security Force",
+    "hi": "बीएसएफ – सीमा सुरक्षा बल"
+   },
+   "exams": [
+    "bsf_constable"
+   ],
+   "links": [
+    {
+     "label": {
+      "en": "Recruitment notifications",
+      "hi": "भर्ती विज्ञप्तियाँ"
+     },
+     "kind": "notices",
+     "url": "https://rectt.bsf.gov.in/"
+    }
+   ]
+  },
+  {
+   "id": "itbp",
+   "name": {
+    "en": "ITBP – Indo-Tibetan Border Police",
+    "hi": "आईटीबीपी – भारत-तिब्बत सीमा पुलिस"
+   },
+   "exams": [
+    "itbp_constable"
+   ],
+   "links": [
+    {
+     "label": {
+      "en": "Recruitment notifications",
+      "hi": "भर्ती विज्ञप्तियाँ"
+     },
+     "kind": "notices",
+     "url": "https://recruitment.itbpolice.nic.in/"
+    }
+   ]
+  },
+  {
+   "id": "ssb",
+   "name": {
+    "en": "SSB – Sashastra Seema Bal",
+    "hi": "एसएसबी – सशस्त्र सीमा बल"
+   },
+   "exams": [
+    "ssb_constable"
+   ],
+   "links": [
+    {
+     "label": {
+      "en": "Recruitment notifications",
+      "hi": "भर्ती विज्ञप्तियाँ"
+     },
+     "kind": "notices",
+     "url": "https://ssbrectt.gov.in/"
+    }
+   ]
+  },
+  {
+   "id": "news",
+   "name": {
+    "en": "Employment News (Government of India weekly)",
+    "hi": "रोज़गार समाचार (भारत सरकार साप्ताहिक)"
+   },
+   "exams": [],
+   "links": [
+    {
+     "label": {
+      "en": "Recruitment notifications",
+      "hi": "भर्ती विज्ञप्तियाँ"
+     },
+     "kind": "notices",
+     "url": "https://employmentnews.gov.in/"
+    }
+   ]
+  }
+ ]
+}

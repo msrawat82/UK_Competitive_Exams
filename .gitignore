@@ -1,0 +1,32 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+pubspec.lock.bak
+
+# Android
+android/.gradle/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Python
+__pycache__/
+tool/news/.state.json
+news_site/
+dist/
+
+# Past-paper source PDFs (large; extracted questions live in assets/content/pyq)
+Previous_Year_Papers/
+Commands.textClipping

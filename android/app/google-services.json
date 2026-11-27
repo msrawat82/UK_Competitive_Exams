@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "445446970675",
+    "project_id": "ukcompetitiveexam",
+    "storage_bucket": "ukcompetitiveexam.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:445446970675:android:6e3cb684870fa806647246",
+        "android_client_info": {
+          "package_name": "in.ukexamprep.uk_learning_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBE1jtmJ0KADHWuUOVa5CGeHfDsDt8UI04"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

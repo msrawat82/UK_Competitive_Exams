@@ -1,0 +1,487 @@
+{
+ "m_percentage": {
+  "en": "Percentage",
+  "hi": "प्रतिशत",
+  "topic": "maths/percentage"
+ },
+ "m_profit": {
+  "en": "Profit & Loss",
+  "hi": "लाभ एवं हानि",
+  "topic": "maths/profit_loss"
+ },
+ "m_interest": {
+  "en": "Simple & Compound Interest",
+  "hi": "साधारण एवं चक्रवृद्धि ब्याज",
+  "topic": "maths/interest"
+ },
+ "m_ratio": {
+  "en": "Ratio, Mixture & Partnership",
+  "hi": "अनुपात, मिश्रण एवं साझेदारी",
+  "topic": "maths/ratio_average"
+ },
+ "m_average": {
+  "en": "Averages & Ages",
+  "hi": "औसत एवं आयु",
+  "topic": "maths/ratio_average"
+ },
+ "m_work": {
+  "en": "Time & Work",
+  "hi": "समय एवं कार्य",
+  "topic": "maths/time_work_speed"
+ },
+ "m_speed": {
+  "en": "Speed, Time & Distance",
+  "hi": "चाल, समय एवं दूरी",
+  "topic": "maths/time_work_speed"
+ },
+ "m_hcf": {
+  "en": "HCF & LCM",
+  "hi": "ल.स. एवं म.स.",
+  "topic": "maths/hcf_lcm"
+ },
+ "m_number": {
+  "en": "Number System",
+  "hi": "संख्या पद्धति",
+  "topic": "maths/number_system"
+ },
+ "m_simplify": {
+  "en": "Simplification & Squares",
+  "hi": "सरलीकरण एवं वर्ग",
+  "topic": "maths/shortcuts"
+ },
+ "m_algebra": {
+  "en": "Algebra",
+  "hi": "बीजगणित",
+  "topic": "maths/shortcuts"
+ },
+ "m_series": {
+  "en": "Progressions",
+  "hi": "श्रेणियाँ",
+  "topic": "maths/number_system"
+ },
+ "m_mensuration": {
+  "en": "Mensuration",
+  "hi": "क्षेत्रमिति",
+  "topic": "maths/mensuration"
+ },
+ "m_geometry": {
+  "en": "Geometry",
+  "hi": "ज्यामिति",
+  "topic": "maths/geometry_trig"
+ },
+ "m_trig": {
+  "en": "Trigonometry",
+  "hi": "त्रिकोणमिति",
+  "topic": "maths/geometry_trig"
+ },
+ "m_di": {
+  "en": "Data Interpretation",
+  "hi": "आँकड़ा निर्वचन",
+  "topic": "maths/data_interpretation"
+ },
+ "r_series": {
+  "en": "Number & Letter Series",
+  "hi": "संख्या एवं अक्षर श्रेणी",
+  "topic": "reasoning/series"
+ },
+ "r_coding": {
+  "en": "Coding–Decoding",
+  "hi": "कूटलेखन",
+  "topic": "reasoning/coding"
+ },
+ "r_odd": {
+  "en": "Odd One Out",
+  "hi": "विषम चुनिए",
+  "topic": "reasoning/analogy"
+ },
+ "r_analogy": {
+  "en": "Analogy",
+  "hi": "सादृश्यता",
+  "topic": "reasoning/analogy"
+ },
+ "r_direction": {
+  "en": "Direction Sense",
+  "hi": "दिशा ज्ञान",
+  "topic": "reasoning/direction_ranking"
+ },
+ "r_rank": {
+  "en": "Ranking & Order",
+  "hi": "क्रम एवं स्थान",
+  "topic": "reasoning/direction_ranking"
+ },
+ "r_clock": {
+  "en": "Clocks",
+  "hi": "घड़ी",
+  "topic": "reasoning/calendar_clock"
+ },
+ "r_calendar": {
+  "en": "Calendar",
+  "hi": "कैलेंडर",
+  "topic": "reasoning/calendar_clock"
+ },
+ "r_alphabet": {
+  "en": "Alphabet & Words",
+  "hi": "वर्णमाला एवं शब्द",
+  "topic": "reasoning/series"
+ },
+ "r_blood": {
+  "en": "Blood Relations",
+  "hi": "रक्त संबंध",
+  "topic": "reasoning/blood_relations"
+ },
+ "r_puzzle": {
+  "en": "Arithmetic Reasoning",
+  "hi": "अंकगणितीय तर्क",
+  "topic": "reasoning/syllogism_puzzles"
+ },
+ "r_venn": {
+  "en": "Venn & Counting",
+  "hi": "वेन आरेख एवं गणना",
+  "topic": "reasoning/syllogism_puzzles"
+ },
+ "r_cube": {
+  "en": "Cubes & Matrix",
+  "hi": "घन एवं मैट्रिक्स",
+  "topic": "reasoning/statements_nonverbal"
+ },
+ "r_operator": {
+  "en": "Mathematical Operations",
+  "hi": "गणितीय संक्रियाएँ",
+  "topic": "reasoning/methods"
+ },
+ "r_seating": {
+  "en": "Seating Arrangement",
+  "hi": "बैठक व्यवस्था",
+  "topic": "reasoning/seating_puzzles"
+ },
+ "r_syllogism": {
+  "en": "Syllogism",
+  "hi": "न्याय निगमन",
+  "topic": "reasoning/syllogism_puzzles"
+ },
+ "u_district": {
+  "en": "Districts & Places",
+  "hi": "ज़िले एवं स्थान",
+  "topic": "uk_gk/districts"
+ },
+ "u_institutes": {
+  "en": "Institutions & Offices",
+  "hi": "संस्थान एवं कार्यालय",
+  "topic": "uk_gk/facts_uk_institutes"
+ },
+ "u_rivers": {
+  "en": "Rivers & Prayag",
+  "hi": "नदियाँ एवं प्रयाग",
+  "topic": "uk_gk/rivers"
+ },
+ "u_parks": {
+  "en": "National Parks & Wildlife",
+  "hi": "राष्ट्रीय उद्यान एवं वन्यजीव",
+  "topic": "uk_gk/wildlife_detail"
+ },
+ "u_glacier": {
+  "en": "Glaciers & Peaks",
+  "hi": "हिमनद एवं शिखर",
+  "topic": "uk_gk/himalaya_detail"
+ },
+ "u_culture": {
+  "en": "Fairs, Festivals & Culture",
+  "hi": "मेले, त्योहार एवं संस्कृति",
+  "topic": "uk_gk/culture"
+ },
+ "u_people": {
+  "en": "Personalities",
+  "hi": "व्यक्तित्व",
+  "topic": "uk_gk/personalities"
+ },
+ "u_history": {
+  "en": "History & Events",
+  "hi": "इतिहास एवं घटनाएँ",
+  "topic": "uk_gk/movements"
+ },
+ "u_other": {
+  "en": "General Uttarakhand facts",
+  "hi": "सामान्य उत्तराखंड तथ्य",
+  "topic": "uk_gk/facts_uk_quick"
+ },
+ "u_current": {
+  "en": "Current Affairs",
+  "hi": "समसामयिकी",
+  "topic": "uk_gk/facts_uk_current"
+ },
+ "h_events": {
+  "en": "Dates & Events",
+  "hi": "तिथियाँ एवं घटनाएँ",
+  "topic": "gs_history/freedom_timeline"
+ },
+ "h_people": {
+  "en": "Historical Personalities",
+  "hi": "ऐतिहासिक व्यक्तित्व",
+  "topic": "gs_history/facts_history_people"
+ },
+ "h_ancient": {
+  "en": "Ancient India",
+  "hi": "प्राचीन भारत",
+  "topic": "gs_history/ancient_medieval_detail"
+ },
+ "p_articles": {
+  "en": "Articles of the Constitution",
+  "hi": "संविधान के अनुच्छेद",
+  "topic": "gs_polity/articles_schedules"
+ },
+ "p_amend": {
+  "en": "Amendments",
+  "hi": "संशोधन",
+  "topic": "gs_polity/amendments_bodies"
+ },
+ "p_sched": {
+  "en": "Schedules",
+  "hi": "अनुसूचियाँ",
+  "topic": "gs_polity/articles_schedules"
+ },
+ "p_sources": {
+  "en": "Sources of the Constitution",
+  "hi": "संविधान के स्रोत",
+  "topic": "gs_polity/making"
+ },
+ "p_facts": {
+  "en": "Constitution & Government facts",
+  "hi": "संविधान एवं शासन तथ्य",
+  "topic": "gs_polity/union"
+ },
+ "p_bodies": {
+  "en": "Bodies & Offices",
+  "hi": "निकाय एवं पद",
+  "topic": "gs_polity/amendments_bodies"
+ },
+ "g_capitals": {
+  "en": "Capitals",
+  "hi": "राजधानियाँ",
+  "topic": "gs_geography/facts_geo_world"
+ },
+ "g_parks": {
+  "en": "Parks & Sanctuaries",
+  "hi": "उद्यान एवं अभयारण्य",
+  "topic": "gs_geography/facts_geo_india"
+ },
+ "g_rivers": {
+  "en": "Rivers, Dams & Lakes",
+  "hi": "नदियाँ, बाँध एवं झीलें",
+  "topic": "gs_geography/drainage"
+ },
+ "g_agri": {
+  "en": "Soils & Crops",
+  "hi": "मृदा एवं फ़सलें",
+  "topic": "gs_geography/monsoon_agriculture"
+ },
+ "g_minerals": {
+  "en": "Minerals",
+  "hi": "खनिज",
+  "topic": "gs_geography/minerals_transport"
+ },
+ "g_world": {
+  "en": "World Geography",
+  "hi": "विश्व भूगोल",
+  "topic": "gs_geography/world_physical"
+ },
+ "g_atmos": {
+  "en": "Atmosphere",
+  "hi": "वायुमंडल",
+  "topic": "gs_geography/earth"
+ },
+ "e_terms": {
+  "en": "Economic Terms",
+  "hi": "आर्थिक शब्दावली",
+  "topic": "gs_economy/concepts"
+ },
+ "e_inst": {
+  "en": "Institutions & Banks",
+  "hi": "संस्थान एवं बैंक",
+  "topic": "gs_economy/banking"
+ },
+ "e_schemes": {
+  "en": "Government Schemes",
+  "hi": "सरकारी योजनाएँ",
+  "topic": "gs_economy/schemes_more"
+ },
+ "e_plans": {
+  "en": "Plans & Revolutions",
+  "hi": "योजनाएँ एवं क्रांतियाँ",
+  "topic": "gs_economy/planning"
+ },
+ "s_units": {
+  "en": "Units & Instruments",
+  "hi": "मात्रक एवं यंत्र",
+  "topic": "science/units_motion"
+ },
+ "s_health": {
+  "en": "Human Body & Health",
+  "hi": "मानव शरीर एवं स्वास्थ्य",
+  "topic": "science/nutrition_disease"
+ },
+ "s_chem": {
+  "en": "Chemistry",
+  "hi": "रसायन विज्ञान",
+  "topic": "science/chemistry"
+ },
+ "s_people": {
+  "en": "Inventions, Space & Scientists",
+  "hi": "आविष्कार, अंतरिक्ष एवं वैज्ञानिक",
+  "topic": "science/space_isro"
+ },
+ "v_laws": {
+  "en": "Environmental Laws",
+  "hi": "पर्यावरणीय क़ानून",
+  "topic": "environment/laws_disasters"
+ },
+ "v_days": {
+  "en": "Environment Days",
+  "hi": "पर्यावरण दिवस",
+  "topic": "environment/env_detail"
+ },
+ "v_treaties": {
+  "en": "Treaties & Agreements",
+  "hi": "संधियाँ एवं समझौते",
+  "topic": "environment/climate_treaties"
+ },
+ "v_projects": {
+  "en": "Projects & Missions",
+  "hi": "परियोजनाएँ एवं मिशन",
+  "topic": "environment/conservation_energy"
+ },
+ "v_pollution": {
+  "en": "Pollution & Terms",
+  "hi": "प्रदूषण एवं शब्दावली",
+  "topic": "environment/pollution"
+ },
+ "v_uk": {
+  "en": "Uttarakhand Environment",
+  "hi": "उत्तराखंड का पर्यावरण",
+  "topic": "uk_gk/forests"
+ },
+ "v_disasters": {
+  "en": "Disasters",
+  "hi": "आपदाएँ",
+  "topic": "environment/laws_disasters"
+ },
+ "c_abbrev": {
+  "en": "Abbreviations",
+  "hi": "संक्षिप्ताक्षर",
+  "topic": "computer/facts_comp_tables"
+ },
+ "c_shortcuts": {
+  "en": "Keyboard Shortcuts",
+  "hi": "कीबोर्ड शॉर्टकट",
+  "topic": "computer/office"
+ },
+ "c_files": {
+  "en": "Files, Units & Generations",
+  "hi": "फ़ाइलें, इकाइयाँ एवं पीढ़ियाँ",
+  "topic": "computer/fundamentals"
+ },
+ "c_devices": {
+  "en": "Devices",
+  "hi": "उपकरण",
+  "topic": "computer/hardware"
+ },
+ "c_people": {
+  "en": "Computer Pioneers",
+  "hi": "कंप्यूटर के अग्रदूत",
+  "topic": "computer/fundamentals"
+ },
+ "d_forces": {
+  "en": "Forces & Roles",
+  "hi": "बल एवं भूमिकाएँ",
+  "topic": "defence/capf"
+ },
+ "d_regiments": {
+  "en": "Regiments & Academies",
+  "hi": "रेजिमेंट एवं अकादमियाँ",
+  "topic": "defence/army"
+ },
+ "d_awards": {
+  "en": "Gallantry Awards",
+  "hi": "वीरता पुरस्कार",
+  "topic": "defence/awards_heroes"
+ },
+ "d_days": {
+  "en": "Days & Operations",
+  "hi": "दिवस एवं अभियान",
+  "topic": "defence/wars_ops"
+ },
+ "d_weapons": {
+  "en": "Weapons & Ranks",
+  "hi": "हथियार एवं रैंक",
+  "topic": "defence/defence_detail"
+ },
+ "pe_theorists": {
+  "en": "Theorists & Stages",
+  "hi": "मनोवैज्ञानिक एवं अवस्थाएँ",
+  "topic": "pedagogy/theorists"
+ },
+ "pe_methods": {
+  "en": "Teaching Methods",
+  "hi": "शिक्षण विधियाँ",
+  "topic": "pedagogy/teaching_methods"
+ },
+ "pe_diff": {
+  "en": "Learning Difficulties",
+  "hi": "अधिगम कठिनाइयाँ",
+  "topic": "pedagogy/inclusive"
+ },
+ "pe_policy": {
+  "en": "Policies & Assessment",
+  "hi": "नीतियाँ एवं मूल्यांकन",
+  "topic": "pedagogy/assessment_policy"
+ },
+ "hi_vocab": {
+  "en": "Hindi Vocabulary",
+  "hi": "हिंदी शब्द भंडार",
+  "topic": "hindi/paryay"
+ },
+ "hi_words": {
+  "en": "Muhavare & Lokokti",
+  "hi": "मुहावरे एवं लोकोक्तियाँ",
+  "topic": "hindi/muhavare"
+ },
+ "hi_grammar": {
+  "en": "Hindi Grammar",
+  "hi": "हिंदी व्याकरण",
+  "topic": "hindi/vyakaran_detail"
+ },
+ "hi_lit": {
+  "en": "Hindi Literature",
+  "hi": "हिंदी साहित्य",
+  "topic": "hindi/sahitya"
+ },
+ "hi_ras": {
+  "en": "Ras & Poetry",
+  "hi": "रस एवं काव्य",
+  "topic": "hindi/ras"
+ },
+ "en_vocab": {
+  "en": "English Vocabulary",
+  "hi": "अंग्रेज़ी शब्द भंडार",
+  "topic": "english/vocabulary"
+ },
+ "en_grammar": {
+  "en": "English Grammar",
+  "hi": "अंग्रेज़ी व्याकरण",
+  "topic": "english/tenses"
+ },
+ "en_comp": {
+  "en": "Comprehension",
+  "hi": "बोध",
+  "topic": "english/comprehension"
+ },
+ "en_voice": {
+  "en": "Voice & Narration",
+  "hi": "वाच्य एवं कथन",
+  "topic": "english/voice_narration"
+ },
+ "en_error": {
+  "en": "Error Spotting",
+  "hi": "त्रुटि पहचान",
+  "topic": "english/error_rules"
+ }
+}

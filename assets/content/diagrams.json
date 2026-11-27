@@ -1,0 +1,1743 @@
+[
+ {
+  "id": "panch_prayag",
+  "topic": "uk_gk/rivers",
+  "type": "flow",
+  "title": {
+   "en": "Panch Prayag: the Alaknanda's journey to the Ganga",
+   "hi": "पंच प्रयाग: अलकनंदा की गंगा तक यात्रा"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Vishnuprayag",
+     "hi": "विष्णुप्रयाग"
+    },
+    "note": {
+     "en": "Alaknanda + Dhauliganga (Chamoli)",
+     "hi": "अलकनंदा + धौलीगंगा (चमोली)"
+    }
+   },
+   {
+    "label": {
+     "en": "Nandprayag",
+     "hi": "नंदप्रयाग"
+    },
+    "note": {
+     "en": "Alaknanda + Nandakini (Chamoli)",
+     "hi": "अलकनंदा + नंदाकिनी (चमोली)"
+    }
+   },
+   {
+    "label": {
+     "en": "Karnaprayag",
+     "hi": "कर्णप्रयाग"
+    },
+    "note": {
+     "en": "Alaknanda + Pindar (Chamoli)",
+     "hi": "अलकनंदा + पिंडर (चमोली)"
+    }
+   },
+   {
+    "label": {
+     "en": "Rudraprayag",
+     "hi": "रुद्रप्रयाग"
+    },
+    "note": {
+     "en": "Alaknanda + Mandakini (Rudraprayag)",
+     "hi": "अलकनंदा + मंदाकिनी (रुद्रप्रयाग)"
+    }
+   },
+   {
+    "label": {
+     "en": "Devprayag",
+     "hi": "देवप्रयाग"
+    },
+    "note": {
+     "en": "Alaknanda + Bhagirathi = Ganga (Tehri)",
+     "hi": "अलकनंदा + भागीरथी = गंगा (टिहरी)"
+    }
+   }
+  ],
+  "caption": {
+   "en": "Order from upstream to downstream – a favourite exam question.",
+   "hi": "ऊपर से नीचे का क्रम – परीक्षा का प्रिय प्रश्न।"
+  }
+ },
+ {
+  "id": "divisions",
+  "topic": "uk_gk/districts",
+  "type": "tree",
+  "title": {
+   "en": "Two divisions, 13 districts",
+   "hi": "दो मंडल, 13 ज़िले"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Garhwal division (HQ Pauri)",
+     "hi": "गढ़वाल मंडल (मुख्यालय पौड़ी)"
+    },
+    "children": [
+     {
+      "label": {
+       "en": "Dehradun",
+       "hi": "देहरादून"
+      }
+     },
+     {
+      "label": {
+       "en": "Haridwar",
+       "hi": "हरिद्वार"
+      }
+     },
+     {
+      "label": {
+       "en": "Tehri Garhwal",
+       "hi": "टिहरी गढ़वाल"
+      }
+     },
+     {
+      "label": {
+       "en": "Uttarkashi",
+       "hi": "उत्तरकाशी"
+      }
+     },
+     {
+      "label": {
+       "en": "Chamoli",
+       "hi": "चमोली"
+      }
+     },
+     {
+      "label": {
+       "en": "Rudraprayag",
+       "hi": "रुद्रप्रयाग"
+      }
+     },
+     {
+      "label": {
+       "en": "Pauri Garhwal",
+       "hi": "पौड़ी गढ़वाल"
+      }
+     }
+    ]
+   },
+   {
+    "label": {
+     "en": "Kumaon division (HQ Nainital)",
+     "hi": "कुमाऊँ मंडल (मुख्यालय नैनीताल)"
+    },
+    "children": [
+     {
+      "label": {
+       "en": "Nainital",
+       "hi": "नैनीताल"
+      }
+     },
+     {
+      "label": {
+       "en": "Almora",
+       "hi": "अल्मोड़ा"
+      }
+     },
+     {
+      "label": {
+       "en": "Pithoragarh",
+       "hi": "पिथौरागढ़"
+      }
+     },
+     {
+      "label": {
+       "en": "Bageshwar",
+       "hi": "बागेश्वर"
+      }
+     },
+     {
+      "label": {
+       "en": "Champawat",
+       "hi": "चंपावत"
+      }
+     },
+     {
+      "label": {
+       "en": "Udham Singh Nagar",
+       "hi": "ऊधमसिंह नगर"
+      }
+     }
+    ]
+   }
+  ],
+  "root": {
+   "en": "Uttarakhand",
+   "hi": "उत्तराखंड"
+  }
+ },
+ {
+  "id": "statehood_timeline",
+  "topic": "uk_gk/statehood",
+  "type": "timeline",
+  "title": {
+   "en": "Road to statehood",
+   "hi": "राज्य निर्माण की राह"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "1 Sep 1994",
+     "hi": "1 सित. 1994"
+    },
+    "note": {
+     "en": "Khatima firing",
+     "hi": "खटीमा गोलीकांड"
+    }
+   },
+   {
+    "label": {
+     "en": "2 Sep 1994",
+     "hi": "2 सित. 1994"
+    },
+    "note": {
+     "en": "Mussoorie firing",
+     "hi": "मसूरी गोलीकांड"
+    }
+   },
+   {
+    "label": {
+     "en": "2 Oct 1994",
+     "hi": "2 अक्टू. 1994"
+    },
+    "note": {
+     "en": "Rampur Tiraha (Muzaffarnagar) incident",
+     "hi": "रामपुर तिराहा (मुज़फ़्फ़रनगर) कांड"
+    }
+   },
+   {
+    "label": {
+     "en": "9 Nov 2000",
+     "hi": "9 नव. 2000"
+    },
+    "note": {
+     "en": "State formed as Uttaranchal – 27th state of India",
+     "hi": "उत्तरांचल के रूप में राज्य गठन – भारत का 27वाँ राज्य"
+    }
+   },
+   {
+    "label": {
+     "en": "1 Jan 2007",
+     "hi": "1 जन. 2007"
+    },
+    "note": {
+     "en": "Renamed Uttarakhand",
+     "hi": "नाम बदलकर उत्तराखंड"
+    }
+   },
+   {
+    "label": {
+     "en": "4 Mar 2020",
+     "hi": "4 मार्च 2020"
+    },
+    "note": {
+     "en": "Gairsain (Bhararisain) declared summer capital",
+     "hi": "गैरसैंण (भराड़ीसैंण) ग्रीष्मकालीन राजधानी घोषित"
+    }
+   }
+  ]
+ },
+ {
+  "id": "dynasties",
+  "topic": "uk_gk/ancient",
+  "type": "flow",
+  "title": {
+   "en": "Rulers of Uttarakhand through time",
+   "hi": "समय के साथ उत्तराखंड के शासक"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Katyuri dynasty",
+     "hi": "कत्यूरी वंश"
+    },
+    "note": {
+     "en": "Capital Kartikeyapura (Baijnath)",
+     "hi": "राजधानी कार्तिकेयपुर (बैजनाथ)"
+    }
+   },
+   {
+    "label": {
+     "en": "Chand (Kumaon) & Panwar/Parmar (Garhwal)",
+     "hi": "चंद (कुमाऊँ) एवं पंवार/परमार (गढ़वाल)"
+    },
+    "note": {
+     "en": "Champawat → Almora; Chandpur Garhi → Srinagar",
+     "hi": "चंपावत → अल्मोड़ा; चाँदपुर गढ़ी → श्रीनगर"
+    }
+   },
+   {
+    "label": {
+     "en": "Gorkha rule",
+     "hi": "गोरखा शासन"
+    },
+    "note": {
+     "en": "Kumaon 1790, Garhwal 1804",
+     "hi": "कुमाऊँ 1790, गढ़वाल 1804"
+    }
+   },
+   {
+    "label": {
+     "en": "British rule",
+     "hi": "ब्रिटिश शासन"
+    },
+    "note": {
+     "en": "After the Anglo-Gorkha war; Treaty of Sugauli (1816)",
+     "hi": "आंग्ल-गोरखा युद्ध के बाद; सुगौली संधि (1816)"
+    }
+   },
+   {
+    "label": {
+     "en": "Tehri princely state",
+     "hi": "टिहरी रियासत"
+    },
+    "note": {
+     "en": "Merged with India on 1 August 1949",
+     "hi": "1 अगस्त 1949 को भारत में विलय"
+    }
+   }
+  ]
+ },
+ {
+  "id": "uk_relief",
+  "topic": "uk_gk/physical",
+  "type": "layers",
+  "title": {
+   "en": "Physical divisions from north to south",
+   "hi": "उत्तर से दक्षिण भौतिक विभाग"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Trans-Himalaya",
+     "hi": "ट्रांस हिमालय"
+    },
+    "note": {
+     "en": "Beyond the main range, near Tibet",
+     "hi": "मुख्य श्रेणी के पार, तिब्बत के निकट"
+    }
+   },
+   {
+    "label": {
+     "en": "Greater Himalaya (Himadri)",
+     "hi": "वृहत् हिमालय (हिमाद्रि)"
+    },
+    "note": {
+     "en": "Highest peaks, glaciers – Nanda Devi",
+     "hi": "सर्वोच्च शिखर, हिमनद – नंदा देवी"
+    }
+   },
+   {
+    "label": {
+     "en": "Lesser Himalaya (Himachal)",
+     "hi": "लघु हिमालय (हिमाचल)"
+    },
+    "note": {
+     "en": "Hill towns – Mussoorie, Nainital",
+     "hi": "पर्वतीय नगर – मसूरी, नैनीताल"
+    }
+   },
+   {
+    "label": {
+     "en": "Shivalik & Doon valleys",
+     "hi": "शिवालिक एवं दून घाटियाँ"
+    },
+    "note": {
+     "en": "Outer hills; Dehradun valley",
+     "hi": "बाहरी पहाड़ियाँ; देहरादून घाटी"
+    }
+   },
+   {
+    "label": {
+     "en": "Bhabar",
+     "hi": "भाबर"
+    },
+    "note": {
+     "en": "Porous gravel belt at the foot of the hills",
+     "hi": "पहाड़ों की तलहटी की कंकरीली पट्टी"
+    }
+   },
+   {
+    "label": {
+     "en": "Terai",
+     "hi": "तराई"
+    },
+    "note": {
+     "en": "Marshy, fertile plain – Udham Singh Nagar",
+     "hi": "दलदली उपजाऊ मैदान – ऊधमसिंह नगर"
+    }
+   }
+  ],
+  "caption": {
+   "en": "Top of the figure = north (Tibet side); bottom = south (plains).",
+   "hi": "चित्र का ऊपरी भाग = उत्तर (तिब्बत की ओर); निचला = दक्षिण (मैदान)।"
+  }
+ },
+ {
+  "id": "atmosphere",
+  "topic": "gs_geography/earth",
+  "type": "layers",
+  "title": {
+   "en": "Layers of the atmosphere",
+   "hi": "वायुमंडल की परतें"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Exosphere",
+     "hi": "बहिर्मंडल"
+    },
+    "note": {
+     "en": "Outermost; merges into space",
+     "hi": "सबसे बाहरी; अंतरिक्ष में विलीन"
+    }
+   },
+   {
+    "label": {
+     "en": "Thermosphere",
+     "hi": "तापमंडल"
+    },
+    "note": {
+     "en": "Ionosphere – reflects radio waves; auroras",
+     "hi": "आयनमंडल – रेडियो तरंगें परावर्तित; ध्रुवीय ज्योति"
+    }
+   },
+   {
+    "label": {
+     "en": "Mesosphere",
+     "hi": "मध्यमंडल"
+    },
+    "note": {
+     "en": "Coldest layer; meteors burn up",
+     "hi": "सबसे ठंडी परत; उल्काएँ जल जाती हैं"
+    }
+   },
+   {
+    "label": {
+     "en": "Stratosphere",
+     "hi": "समतापमंडल"
+    },
+    "note": {
+     "en": "Ozone layer; jet aircraft",
+     "hi": "ओज़ोन परत; जेट विमान"
+    }
+   },
+   {
+    "label": {
+     "en": "Troposphere",
+     "hi": "क्षोभमंडल"
+    },
+    "note": {
+     "en": "Weather happens here; temperature falls with height",
+     "hi": "मौसम की घटनाएँ; ऊँचाई के साथ तापमान घटता है"
+    }
+   }
+  ],
+  "caption": {
+   "en": "Lowest layer at the bottom.",
+   "hi": "सबसे निचली परत नीचे।"
+  }
+ },
+ {
+  "id": "earth_interior",
+  "topic": "gs_geography/earth",
+  "type": "nested",
+  "title": {
+   "en": "Interior of the Earth",
+   "hi": "पृथ्वी की आंतरिक संरचना"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Crust",
+     "hi": "भूपर्पटी"
+    },
+    "note": {
+     "en": "Thinnest; SiAl (continents), SiMa (ocean floor)",
+     "hi": "सबसे पतली; सियाल (महाद्वीप), सीमा (महासागर तल)"
+    }
+   },
+   {
+    "label": {
+     "en": "Mantle",
+     "hi": "मैंटल"
+    },
+    "note": {
+     "en": "Largest by volume; magma source",
+     "hi": "आयतन में सबसे बड़ी; मैग्मा का स्रोत"
+    }
+   },
+   {
+    "label": {
+     "en": "Outer core",
+     "hi": "बाह्य क्रोड"
+    },
+    "note": {
+     "en": "Liquid iron–nickel",
+     "hi": "तरल लोहा–निकल"
+    }
+   },
+   {
+    "label": {
+     "en": "Inner core",
+     "hi": "आंतरिक क्रोड"
+    },
+    "note": {
+     "en": "Solid iron–nickel (NiFe)",
+     "hi": "ठोस लोहा–निकल (निफ़े)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "water_cycle",
+  "topic": "environment/ecology",
+  "type": "cycle",
+  "title": {
+   "en": "The water cycle",
+   "hi": "जल चक्र"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Evaporation",
+     "hi": "वाष्पीकरण"
+    },
+    "note": {
+     "en": "Sun heats water bodies",
+     "hi": "सूर्य जल को गर्म करता है"
+    }
+   },
+   {
+    "label": {
+     "en": "Condensation",
+     "hi": "संघनन"
+    },
+    "note": {
+     "en": "Vapour cools into clouds",
+     "hi": "वाष्प ठंडी होकर बादल बनती है"
+    }
+   },
+   {
+    "label": {
+     "en": "Precipitation",
+     "hi": "वर्षण"
+    },
+    "note": {
+     "en": "Rain, snow, hail",
+     "hi": "वर्षा, हिम, ओले"
+    }
+   },
+   {
+    "label": {
+     "en": "Collection",
+     "hi": "संग्रहण"
+    },
+    "note": {
+     "en": "Rivers, lakes, ground water",
+     "hi": "नदियाँ, झीलें, भूजल"
+    }
+   }
+  ]
+ },
+ {
+  "id": "food_chain",
+  "topic": "environment/ecology",
+  "type": "flow",
+  "title": {
+   "en": "A food chain",
+   "hi": "एक खाद्य शृंखला"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Grass – producer",
+     "hi": "घास – उत्पादक"
+    },
+    "note": {
+     "en": "Makes food by photosynthesis",
+     "hi": "प्रकाश संश्लेषण से भोजन बनाती है"
+    }
+   },
+   {
+    "label": {
+     "en": "Grasshopper – primary consumer",
+     "hi": "टिड्डा – प्राथमिक उपभोक्ता"
+    },
+    "note": {
+     "en": "Herbivore",
+     "hi": "शाकाहारी"
+    }
+   },
+   {
+    "label": {
+     "en": "Frog – secondary consumer",
+     "hi": "मेंढक – द्वितीयक उपभोक्ता"
+    },
+    "note": {
+     "en": "Eats insects",
+     "hi": "कीट खाता है"
+    }
+   },
+   {
+    "label": {
+     "en": "Snake – tertiary consumer",
+     "hi": "साँप – तृतीयक उपभोक्ता"
+    },
+    "note": {
+     "en": "Eats frogs",
+     "hi": "मेंढक खाता है"
+    }
+   },
+   {
+    "label": {
+     "en": "Eagle – top consumer",
+     "hi": "बाज़ – शीर्ष उपभोक्ता"
+    },
+    "note": {
+     "en": "No natural predator",
+     "hi": "कोई प्राकृतिक शिकारी नहीं"
+    }
+   }
+  ],
+  "caption": {
+   "en": "Only about 10% of energy passes to the next level (Lindeman's 10% law).",
+   "hi": "अगले स्तर तक लगभग 10% ऊर्जा ही पहुँचती है (लिंडमैन का 10% नियम)।"
+  }
+ },
+ {
+  "id": "energy_pyramid",
+  "topic": "environment/ecology",
+  "type": "layers",
+  "title": {
+   "en": "Pyramid of energy",
+   "hi": "ऊर्जा का पिरामिड"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Top carnivores",
+     "hi": "शीर्ष मांसाहारी"
+    },
+    "note": {
+     "en": "≈ 10 units",
+     "hi": "≈ 10 इकाई"
+    }
+   },
+   {
+    "label": {
+     "en": "Secondary consumers",
+     "hi": "द्वितीयक उपभोक्ता"
+    },
+    "note": {
+     "en": "≈ 100 units",
+     "hi": "≈ 100 इकाई"
+    }
+   },
+   {
+    "label": {
+     "en": "Primary consumers",
+     "hi": "प्राथमिक उपभोक्ता"
+    },
+    "note": {
+     "en": "≈ 1,000 units",
+     "hi": "≈ 1,000 इकाई"
+    }
+   },
+   {
+    "label": {
+     "en": "Producers",
+     "hi": "उत्पादक"
+    },
+    "note": {
+     "en": "≈ 10,000 units",
+     "hi": "≈ 10,000 इकाई"
+    }
+   }
+  ],
+  "pyramid": true,
+  "caption": {
+   "en": "The pyramid of energy is always upright.",
+   "hi": "ऊर्जा का पिरामिड सदैव सीधा होता है।"
+  }
+ },
+ {
+  "id": "parliament",
+  "topic": "gs_polity/union",
+  "type": "tree",
+  "title": {
+   "en": "Parliament of India (Article 79)",
+   "hi": "भारत की संसद (अनुच्छेद 79)"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "President",
+     "hi": "राष्ट्रपति"
+    },
+    "children": [
+     {
+      "label": {
+       "en": "Summons and prorogues the Houses",
+       "hi": "सदनों को आहूत एवं सत्रावसान करते हैं"
+      }
+     },
+     {
+      "label": {
+       "en": "Assent makes a bill a law",
+       "hi": "स्वीकृति से विधेयक क़ानून बनता है"
+      }
+     }
+    ]
+   },
+   {
+    "label": {
+     "en": "Lok Sabha",
+     "hi": "लोक सभा"
+    },
+    "children": [
+     {
+      "label": {
+       "en": "543 elected seats",
+       "hi": "543 निर्वाचित सीटें"
+      }
+     },
+     {
+      "label": {
+       "en": "Term 5 years; minimum age 25",
+       "hi": "कार्यकाल 5 वर्ष; न्यूनतम आयु 25"
+      }
+     },
+     {
+      "label": {
+       "en": "Presided over by the Speaker",
+       "hi": "अध्यक्षता: अध्यक्ष (स्पीकर)"
+      }
+     }
+    ]
+   },
+   {
+    "label": {
+     "en": "Rajya Sabha",
+     "hi": "राज्य सभा"
+    },
+    "children": [
+     {
+      "label": {
+       "en": "Maximum 250; 12 nominated",
+       "hi": "अधिकतम 250; 12 मनोनीत"
+      }
+     },
+     {
+      "label": {
+       "en": "Permanent house; 1/3 retire every 2 years",
+       "hi": "स्थायी सदन; हर 2 वर्ष में 1/3 सदस्य सेवानिवृत्त"
+      }
+     },
+     {
+      "label": {
+       "en": "Chairman: Vice-President",
+       "hi": "सभापति: उपराष्ट्रपति"
+      }
+     }
+    ]
+   }
+  ],
+  "root": {
+   "en": "Parliament",
+   "hi": "संसद"
+  }
+ },
+ {
+  "id": "bill_to_law",
+  "topic": "gs_polity/parliament_procedure",
+  "type": "flow",
+  "title": {
+   "en": "How an ordinary bill becomes a law",
+   "hi": "साधारण विधेयक क़ानून कैसे बनता है"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Introduction & first reading",
+     "hi": "पुरःस्थापन एवं प्रथम वाचन"
+    },
+    "note": {
+     "en": "In either House",
+     "hi": "किसी भी सदन में"
+    }
+   },
+   {
+    "label": {
+     "en": "Second reading",
+     "hi": "द्वितीय वाचन"
+    },
+    "note": {
+     "en": "Clause-by-clause; may go to a committee",
+     "hi": "खंडवार विचार; समिति को भेजा जा सकता है"
+    }
+   },
+   {
+    "label": {
+     "en": "Third reading",
+     "hi": "तृतीय वाचन"
+    },
+    "note": {
+     "en": "Passed or rejected as a whole",
+     "hi": "पूर्ण रूप से पारित या अस्वीकृत"
+    }
+   },
+   {
+    "label": {
+     "en": "Other House",
+     "hi": "दूसरा सदन"
+    },
+    "note": {
+     "en": "Same three stages; deadlock → joint sitting (Art. 108)",
+     "hi": "यही तीन चरण; गतिरोध → संयुक्त बैठक (अनु. 108)"
+    }
+   },
+   {
+    "label": {
+     "en": "President's assent (Art. 111)",
+     "hi": "राष्ट्रपति की स्वीकृति (अनु. 111)"
+    },
+    "note": {
+     "en": "Assent, withhold, or return once",
+     "hi": "स्वीकृति, रोकना या एक बार लौटाना"
+    }
+   },
+   {
+    "label": {
+     "en": "Act",
+     "hi": "अधिनियम"
+    },
+    "note": {
+     "en": "Published in the Gazette",
+     "hi": "राजपत्र में प्रकाशित"
+    }
+   }
+  ]
+ },
+ {
+  "id": "panchayati_raj",
+  "topic": "gs_polity/local_bodies",
+  "type": "flow",
+  "title": {
+   "en": "Three tiers of Panchayati Raj (73rd Amendment, 1992)",
+   "hi": "पंचायती राज के तीन स्तर (73वाँ संशोधन, 1992)"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Zila Panchayat",
+     "hi": "ज़िला पंचायत"
+    },
+    "note": {
+     "en": "District level",
+     "hi": "ज़िला स्तर"
+    }
+   },
+   {
+    "label": {
+     "en": "Kshetra Panchayat",
+     "hi": "क्षेत्र पंचायत"
+    },
+    "note": {
+     "en": "Block level",
+     "hi": "विकासखंड स्तर"
+    }
+   },
+   {
+    "label": {
+     "en": "Gram Panchayat",
+     "hi": "ग्राम पंचायत"
+    },
+    "note": {
+     "en": "Village level; Gram Sabha = all adult voters",
+     "hi": "ग्राम स्तर; ग्राम सभा = सभी वयस्क मतदाता"
+    }
+   }
+  ],
+  "caption": {
+   "en": "States with population under 20 lakh may skip the middle tier.",
+   "hi": "20 लाख से कम जनसंख्या वाले राज्य मध्य स्तर छोड़ सकते हैं।"
+  }
+ },
+ {
+  "id": "courts",
+  "topic": "gs_polity/judiciary_states",
+  "type": "flow",
+  "title": {
+   "en": "Hierarchy of courts",
+   "hi": "न्यायालयों का पदानुक्रम"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Supreme Court",
+     "hi": "सर्वोच्च न्यायालय"
+    },
+    "note": {
+     "en": "Article 124; New Delhi",
+     "hi": "अनुच्छेद 124; नई दिल्ली"
+    }
+   },
+   {
+    "label": {
+     "en": "High Courts",
+     "hi": "उच्च न्यायालय"
+    },
+    "note": {
+     "en": "Article 214; Uttarakhand HC at Nainital",
+     "hi": "अनुच्छेद 214; उत्तराखंड उच्च न्यायालय नैनीताल में"
+    }
+   },
+   {
+    "label": {
+     "en": "District & Sessions Courts",
+     "hi": "ज़िला एवं सत्र न्यायालय"
+    },
+    "note": {
+     "en": "Civil (District Judge) and criminal (Sessions Judge)",
+     "hi": "दीवानी (ज़िला न्यायाधीश) एवं फ़ौजदारी (सत्र न्यायाधीश)"
+    }
+   },
+   {
+    "label": {
+     "en": "Subordinate courts",
+     "hi": "अधीनस्थ न्यायालय"
+    },
+    "note": {
+     "en": "Civil Judge, Judicial Magistrate",
+     "hi": "सिविल जज, न्यायिक मजिस्ट्रेट"
+    }
+   }
+  ]
+ },
+ {
+  "id": "banking",
+  "topic": "gs_economy/banking",
+  "type": "tree",
+  "title": {
+   "en": "Structure of banking in India",
+   "hi": "भारत में बैंकिंग की संरचना"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Scheduled commercial banks",
+     "hi": "अनुसूचित वाणिज्यिक बैंक"
+    },
+    "children": [
+     {
+      "label": {
+       "en": "Public sector (SBI, PNB …)",
+       "hi": "सार्वजनिक क्षेत्र (एसबीआई, पीएनबी …)"
+      }
+     },
+     {
+      "label": {
+       "en": "Private sector",
+       "hi": "निजी क्षेत्र"
+      }
+     },
+     {
+      "label": {
+       "en": "Foreign banks",
+       "hi": "विदेशी बैंक"
+      }
+     },
+     {
+      "label": {
+       "en": "Regional Rural Banks",
+       "hi": "क्षेत्रीय ग्रामीण बैंक"
+      }
+     }
+    ]
+   },
+   {
+    "label": {
+     "en": "Cooperative banks",
+     "hi": "सहकारी बैंक"
+    },
+    "children": [
+     {
+      "label": {
+       "en": "Urban cooperative banks",
+       "hi": "शहरी सहकारी बैंक"
+      }
+     },
+     {
+      "label": {
+       "en": "State & district cooperative banks",
+       "hi": "राज्य एवं ज़िला सहकारी बैंक"
+      }
+     }
+    ]
+   },
+   {
+    "label": {
+     "en": "Differentiated banks",
+     "hi": "विभेदित बैंक"
+    },
+    "children": [
+     {
+      "label": {
+       "en": "Small finance banks",
+       "hi": "लघु वित्त बैंक"
+      }
+     },
+     {
+      "label": {
+       "en": "Payments banks",
+       "hi": "भुगतान बैंक"
+      }
+     }
+    ]
+   }
+  ],
+  "root": {
+   "en": "Reserve Bank of India (1935)",
+   "hi": "भारतीय रिज़र्व बैंक (1935)"
+  }
+ },
+ {
+  "id": "sectors",
+  "topic": "gs_economy/concepts",
+  "type": "tree",
+  "title": {
+   "en": "Sectors of the economy",
+   "hi": "अर्थव्यवस्था के क्षेत्र"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Primary",
+     "hi": "प्राथमिक"
+    },
+    "children": [
+     {
+      "label": {
+       "en": "Agriculture, forestry, fishing, mining",
+       "hi": "कृषि, वानिकी, मत्स्य, खनन"
+      }
+     }
+    ]
+   },
+   {
+    "label": {
+     "en": "Secondary",
+     "hi": "द्वितीयक"
+    },
+    "children": [
+     {
+      "label": {
+       "en": "Manufacturing, construction, electricity",
+       "hi": "विनिर्माण, निर्माण, विद्युत"
+      }
+     }
+    ]
+   },
+   {
+    "label": {
+     "en": "Tertiary",
+     "hi": "तृतीयक"
+    },
+    "children": [
+     {
+      "label": {
+       "en": "Services: trade, transport, banking, tourism",
+       "hi": "सेवाएँ: व्यापार, परिवहन, बैंकिंग, पर्यटन"
+      }
+     }
+    ]
+   }
+  ],
+  "root": {
+   "en": "Economy",
+   "hi": "अर्थव्यवस्था"
+  }
+ },
+ {
+  "id": "heart",
+  "topic": "science/human_body",
+  "type": "cycle",
+  "title": {
+   "en": "Path of blood through the heart",
+   "hi": "हृदय में रक्त का मार्ग"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Right atrium",
+     "hi": "दायाँ आलिंद"
+    },
+    "note": {
+     "en": "Receives impure blood (vena cava)",
+     "hi": "अशुद्ध रक्त प्राप्त (महाशिरा)"
+    }
+   },
+   {
+    "label": {
+     "en": "Right ventricle",
+     "hi": "दायाँ निलय"
+    },
+    "note": {
+     "en": "Pumps to lungs (pulmonary artery)",
+     "hi": "फेफड़ों को (फुफ्फुसीय धमनी)"
+    }
+   },
+   {
+    "label": {
+     "en": "Lungs",
+     "hi": "फेफड़े"
+    },
+    "note": {
+     "en": "Blood gets oxygen",
+     "hi": "रक्त ऑक्सीजन लेता है"
+    }
+   },
+   {
+    "label": {
+     "en": "Left atrium",
+     "hi": "बायाँ आलिंद"
+    },
+    "note": {
+     "en": "Receives pure blood (pulmonary vein)",
+     "hi": "शुद्ध रक्त प्राप्त (फुफ्फुसीय शिरा)"
+    }
+   },
+   {
+    "label": {
+     "en": "Left ventricle",
+     "hi": "बायाँ निलय"
+    },
+    "note": {
+     "en": "Pumps to body (aorta)",
+     "hi": "शरीर को (महाधमनी)"
+    }
+   },
+   {
+    "label": {
+     "en": "Body",
+     "hi": "शरीर"
+    },
+    "note": {
+     "en": "Oxygen used; blood returns",
+     "hi": "ऑक्सीजन उपयोग; रक्त लौटता है"
+    }
+   }
+  ],
+  "caption": {
+   "en": "Double circulation: blood passes through the heart twice per round.",
+   "hi": "दोहरा परिसंचरण: एक चक्र में रक्त दो बार हृदय से गुज़रता है।"
+  }
+ },
+ {
+  "id": "photosynthesis",
+  "topic": "science/plants_space",
+  "type": "flow",
+  "title": {
+   "en": "Photosynthesis",
+   "hi": "प्रकाश संश्लेषण"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Carbon dioxide + water",
+     "hi": "कार्बन डाइऑक्साइड + जल"
+    },
+    "note": {
+     "en": "CO₂ from air, water from roots",
+     "hi": "CO₂ वायु से, जल जड़ों से"
+    }
+   },
+   {
+    "label": {
+     "en": "Sunlight + chlorophyll",
+     "hi": "सूर्य प्रकाश + पर्णहरित"
+    },
+    "note": {
+     "en": "In chloroplasts of leaves",
+     "hi": "पत्तियों के हरितलवक में"
+    }
+   },
+   {
+    "label": {
+     "en": "Glucose + oxygen",
+     "hi": "ग्लूकोज़ + ऑक्सीजन"
+    },
+    "note": {
+     "en": "Food is stored; oxygen released",
+     "hi": "भोजन संचित; ऑक्सीजन मुक्त"
+    }
+   }
+  ],
+  "caption": {
+   "en": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
+   "hi": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂"
+  }
+ },
+ {
+  "id": "em_spectrum",
+  "topic": "science/light_electricity",
+  "type": "layers",
+  "title": {
+   "en": "Electromagnetic spectrum (longest wavelength at top)",
+   "hi": "विद्युत चुंबकीय स्पेक्ट्रम (सबसे लंबी तरंगदैर्ध्य ऊपर)"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Radio waves",
+     "hi": "रेडियो तरंगें"
+    },
+    "note": {
+     "en": "Radio, TV broadcast",
+     "hi": "रेडियो, टीवी प्रसारण"
+    }
+   },
+   {
+    "label": {
+     "en": "Microwaves",
+     "hi": "सूक्ष्म तरंगें"
+    },
+    "note": {
+     "en": "Radar, mobile, oven",
+     "hi": "रडार, मोबाइल, ओवन"
+    }
+   },
+   {
+    "label": {
+     "en": "Infrared",
+     "hi": "अवरक्त"
+    },
+    "note": {
+     "en": "Heat, remote controls",
+     "hi": "ऊष्मा, रिमोट कंट्रोल"
+    }
+   },
+   {
+    "label": {
+     "en": "Visible light",
+     "hi": "दृश्य प्रकाश"
+    },
+    "note": {
+     "en": "VIBGYOR",
+     "hi": "बैनीआहपीनाला"
+    }
+   },
+   {
+    "label": {
+     "en": "Ultraviolet",
+     "hi": "पराबैंगनी"
+    },
+    "note": {
+     "en": "Vitamin D; absorbed by ozone",
+     "hi": "विटामिन D; ओज़ोन द्वारा अवशोषित"
+    }
+   },
+   {
+    "label": {
+     "en": "X-rays",
+     "hi": "एक्स-किरणें"
+    },
+    "note": {
+     "en": "Medical imaging",
+     "hi": "चिकित्सा इमेजिंग"
+    }
+   },
+   {
+    "label": {
+     "en": "Gamma rays",
+     "hi": "गामा किरणें"
+    },
+    "note": {
+     "en": "Highest energy; cancer therapy",
+     "hi": "सर्वाधिक ऊर्जा; कैंसर उपचार"
+    }
+   }
+  ],
+  "caption": {
+   "en": "Going down: wavelength decreases, frequency and energy increase.",
+   "hi": "नीचे जाने पर: तरंगदैर्ध्य घटती, आवृत्ति एवं ऊर्जा बढ़ती है।"
+  }
+ },
+ {
+  "id": "number_sets",
+  "topic": "maths/number_system",
+  "type": "nested",
+  "title": {
+   "en": "Number sets inside one another",
+   "hi": "संख्या समुच्चय एक-दूसरे के भीतर"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Real numbers",
+     "hi": "वास्तविक संख्याएँ"
+    },
+    "note": {
+     "en": "Rational + irrational (√2, π)",
+     "hi": "परिमेय + अपरिमेय (√2, π)"
+    }
+   },
+   {
+    "label": {
+     "en": "Rational numbers",
+     "hi": "परिमेय संख्याएँ"
+    },
+    "note": {
+     "en": "p/q, q ≠ 0",
+     "hi": "p/q, q ≠ 0"
+    }
+   },
+   {
+    "label": {
+     "en": "Integers",
+     "hi": "पूर्णांक"
+    },
+    "note": {
+     "en": "… −2, −1, 0, 1, 2 …",
+     "hi": "… −2, −1, 0, 1, 2 …"
+    }
+   },
+   {
+    "label": {
+     "en": "Whole numbers",
+     "hi": "पूर्ण संख्याएँ"
+    },
+    "note": {
+     "en": "0, 1, 2, 3 …",
+     "hi": "0, 1, 2, 3 …"
+    }
+   },
+   {
+    "label": {
+     "en": "Natural numbers",
+     "hi": "प्राकृत संख्याएँ"
+    },
+    "note": {
+     "en": "1, 2, 3 …",
+     "hi": "1, 2, 3 …"
+    }
+   }
+  ]
+ },
+ {
+  "id": "syllogism_venn",
+  "topic": "reasoning/syllogism_puzzles",
+  "type": "venn",
+  "title": {
+   "en": "Syllogism statements as Venn diagrams",
+   "hi": "न्याय निगमन कथन वेन आरेख में"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "All A are B",
+     "hi": "सभी A, B हैं"
+    },
+    "note": {
+     "en": "inside",
+     "hi": "inside"
+    }
+   },
+   {
+    "label": {
+     "en": "Some A are B",
+     "hi": "कुछ A, B हैं"
+    },
+    "note": {
+     "en": "overlap",
+     "hi": "overlap"
+    }
+   },
+   {
+    "label": {
+     "en": "No A is B",
+     "hi": "कोई A, B नहीं है"
+    },
+    "note": {
+     "en": "apart",
+     "hi": "apart"
+    }
+   }
+  ],
+  "caption": {
+   "en": "Draw the smallest possible diagram for each statement, then test every conclusion.",
+   "hi": "प्रत्येक कथन का न्यूनतम आरेख बनाएँ, फिर हर निष्कर्ष की जाँच करें।"
+  }
+ },
+ {
+  "id": "compass",
+  "topic": "reasoning/direction_ranking",
+  "type": "compass",
+  "title": {
+   "en": "Directions and turns",
+   "hi": "दिशाएँ एवं मोड़"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Right turn = clockwise 90°",
+     "hi": "दायाँ मोड़ = दक्षिणावर्त 90°"
+    }
+   },
+   {
+    "label": {
+     "en": "Left turn = anticlockwise 90°",
+     "hi": "बायाँ मोड़ = वामावर्त 90°"
+    }
+   },
+   {
+    "label": {
+     "en": "Sun rises in the east: in the morning your shadow falls to the west",
+     "hi": "सूर्य पूर्व में उगता है: सुबह छाया पश्चिम की ओर"
+    }
+   }
+  ]
+ },
+ {
+  "id": "freedom_timeline",
+  "topic": "gs_history/national_movement",
+  "type": "timeline",
+  "title": {
+   "en": "Milestones of the freedom struggle",
+   "hi": "स्वतंत्रता संग्राम के पड़ाव"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "1857",
+     "hi": "1857"
+    },
+    "note": {
+     "en": "First War of Independence",
+     "hi": "प्रथम स्वतंत्रता संग्राम"
+    }
+   },
+   {
+    "label": {
+     "en": "1885",
+     "hi": "1885"
+    },
+    "note": {
+     "en": "Indian National Congress founded",
+     "hi": "भारतीय राष्ट्रीय कांग्रेस की स्थापना"
+    }
+   },
+   {
+    "label": {
+     "en": "1905",
+     "hi": "1905"
+    },
+    "note": {
+     "en": "Partition of Bengal; Swadeshi movement",
+     "hi": "बंगाल विभाजन; स्वदेशी आंदोलन"
+    }
+   },
+   {
+    "label": {
+     "en": "1919",
+     "hi": "1919"
+    },
+    "note": {
+     "en": "Jallianwala Bagh massacre",
+     "hi": "जलियाँवाला बाग़ हत्याकांड"
+    }
+   },
+   {
+    "label": {
+     "en": "1920",
+     "hi": "1920"
+    },
+    "note": {
+     "en": "Non-Cooperation Movement",
+     "hi": "असहयोग आंदोलन"
+    }
+   },
+   {
+    "label": {
+     "en": "1930",
+     "hi": "1930"
+    },
+    "note": {
+     "en": "Dandi March – Civil Disobedience",
+     "hi": "दांडी मार्च – सविनय अवज्ञा"
+    }
+   },
+   {
+    "label": {
+     "en": "1942",
+     "hi": "1942"
+    },
+    "note": {
+     "en": "Quit India Movement",
+     "hi": "भारत छोड़ो आंदोलन"
+    }
+   },
+   {
+    "label": {
+     "en": "1947",
+     "hi": "1947"
+    },
+    "note": {
+     "en": "Independence – 15 August",
+     "hi": "स्वतंत्रता – 15 अगस्त"
+    }
+   }
+  ]
+ },
+ {
+  "id": "mughals",
+  "topic": "gs_history/mughals",
+  "type": "flow",
+  "title": {
+   "en": "Great Mughals in order",
+   "hi": "महान मुग़ल क्रम से"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Babur (1526–30)",
+     "hi": "बाबर (1526–30)"
+    },
+    "note": {
+     "en": "First Battle of Panipat, 1526",
+     "hi": "पानीपत का प्रथम युद्ध, 1526"
+    }
+   },
+   {
+    "label": {
+     "en": "Humayun",
+     "hi": "हुमायूँ"
+    },
+    "note": {
+     "en": "Lost to Sher Shah; returned 1555",
+     "hi": "शेरशाह से हारा; 1555 में वापसी"
+    }
+   },
+   {
+    "label": {
+     "en": "Akbar (1556–1605)",
+     "hi": "अकबर (1556–1605)"
+    },
+    "note": {
+     "en": "Second Battle of Panipat; Din-i-Ilahi",
+     "hi": "पानीपत का द्वितीय युद्ध; दीन-ए-इलाही"
+    }
+   },
+   {
+    "label": {
+     "en": "Jahangir",
+     "hi": "जहाँगीर"
+    },
+    "note": {
+     "en": "Chain of justice",
+     "hi": "न्याय की ज़ंजीर"
+    }
+   },
+   {
+    "label": {
+     "en": "Shah Jahan",
+     "hi": "शाहजहाँ"
+    },
+    "note": {
+     "en": "Taj Mahal",
+     "hi": "ताजमहल"
+    }
+   },
+   {
+    "label": {
+     "en": "Aurangzeb (1658–1707)",
+     "hi": "औरंगज़ेब (1658–1707)"
+    },
+    "note": {
+     "en": "Largest extent of the empire",
+     "hi": "साम्राज्य का अधिकतम विस्तार"
+    }
+   }
+  ]
+ },
+ {
+  "id": "piaget",
+  "topic": "pedagogy/cognitive",
+  "type": "flow",
+  "title": {
+   "en": "Piaget's stages of cognitive development",
+   "hi": "पियाजे की संज्ञानात्मक विकास अवस्थाएँ"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Sensorimotor (0–2 years)",
+     "hi": "संवेदी-गामक (0–2 वर्ष)"
+    },
+    "note": {
+     "en": "Object permanence",
+     "hi": "वस्तु स्थायित्व"
+    }
+   },
+   {
+    "label": {
+     "en": "Pre-operational (2–7 years)",
+     "hi": "पूर्व-संक्रियात्मक (2–7 वर्ष)"
+    },
+    "note": {
+     "en": "Egocentrism, symbolic play",
+     "hi": "आत्मकेंद्रितता, प्रतीकात्मक खेल"
+    }
+   },
+   {
+    "label": {
+     "en": "Concrete operational (7–11 years)",
+     "hi": "मूर्त संक्रियात्मक (7–11 वर्ष)"
+    },
+    "note": {
+     "en": "Conservation, reversibility",
+     "hi": "संरक्षण, उत्क्रमणीयता"
+    }
+   },
+   {
+    "label": {
+     "en": "Formal operational (11+ years)",
+     "hi": "औपचारिक संक्रियात्मक (11+ वर्ष)"
+    },
+    "note": {
+     "en": "Abstract, hypothetical thinking",
+     "hi": "अमूर्त, परिकल्पनात्मक चिंतन"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bloom",
+  "topic": "pedagogy/assessment_policy",
+  "type": "layers",
+  "title": {
+   "en": "Bloom's taxonomy – cognitive domain (revised)",
+   "hi": "ब्लूम का वर्गीकरण – संज्ञानात्मक पक्ष (संशोधित)"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Create",
+     "hi": "सृजन करना"
+    }
+   },
+   {
+    "label": {
+     "en": "Evaluate",
+     "hi": "मूल्यांकन करना"
+    }
+   },
+   {
+    "label": {
+     "en": "Analyse",
+     "hi": "विश्लेषण करना"
+    }
+   },
+   {
+    "label": {
+     "en": "Apply",
+     "hi": "अनुप्रयोग करना"
+    }
+   },
+   {
+    "label": {
+     "en": "Understand",
+     "hi": "समझना"
+    }
+   },
+   {
+    "label": {
+     "en": "Remember",
+     "hi": "स्मरण करना"
+    }
+   }
+  ],
+  "pyramid": true,
+  "caption": {
+   "en": "Lower-order thinking at the base, higher-order at the top.",
+   "hi": "निम्न स्तरीय चिंतन आधार पर, उच्च स्तरीय शीर्ष पर।"
+  }
+ },
+ {
+  "id": "computer_blocks",
+  "topic": "computer/fundamentals",
+  "type": "tree",
+  "title": {
+   "en": "Block diagram of a computer",
+   "hi": "कंप्यूटर का ब्लॉक आरेख"
+  },
+  "items": [
+   {
+    "label": {
+     "en": "Input unit",
+     "hi": "इनपुट इकाई"
+    },
+    "children": [
+     {
+      "label": {
+       "en": "Keyboard, mouse, scanner",
+       "hi": "कीबोर्ड, माउस, स्कैनर"
+      }
+     }
+    ]
+   },
+   {
+    "label": {
+     "en": "CPU",
+     "hi": "सीपीयू"
+    },
+    "children": [
+     {
+      "label": {
+       "en": "Control Unit (CU)",
+       "hi": "नियंत्रण इकाई (CU)"
+      }
+     },
+     {
+      "label": {
+       "en": "Arithmetic Logic Unit (ALU)",
+       "hi": "अंकगणितीय तार्किक इकाई (ALU)"
+      }
+     },
+     {
+      "label": {
+       "en": "Memory: registers, RAM, ROM",
+       "hi": "मेमोरी: रजिस्टर, RAM, ROM"
+      }
+     }
+    ]
+   },
+   {
+    "label": {
+     "en": "Output unit",
+     "hi": "आउटपुट इकाई"
+    },
+    "children": [
+     {
+      "label": {
+       "en": "Monitor, printer, speaker",
+       "hi": "मॉनिटर, प्रिंटर, स्पीकर"
+      }
+     }
+    ]
+   }
+  ],
+  "root": {
+   "en": "Computer system",
+   "hi": "कंप्यूटर प्रणाली"
+  }
+ }
+]
