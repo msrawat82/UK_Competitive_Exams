@@ -60,7 +60,8 @@ class PyqInfo {
 /// A question as printed in the paper. [answer] is the index (0-3) of the
 /// official correct option; it is null in papers that have no answer key.
 class PyqQuestion {
-  const PyqQuestion(this.number, this.text, this.options, {this.answer});
+  const PyqQuestion(this.number, this.text, this.options,
+      {this.answer, this.translated = const {}});
 
   /// The question number in the original paper.
   final int number;
@@ -69,6 +70,14 @@ class PyqQuestion {
 
   /// Index of the correct option, or null when the paper has no key.
   final int? answer;
+
+  /// Languages ('en' / 'hi') whose text was translated by the app because the
+  /// printed paper has the question in the other language only.
+  final Set<String> translated;
+
+  /// True when the text shown in [lang] is a translation.
+  bool isTranslatedFor(AppLang lang) =>
+      translated.contains(lang == AppLang.hi ? 'hi' : 'en');
 
   static PyqQuestion? fromJson(Object? json) {
     if (json is! Map) return null;
@@ -79,7 +88,12 @@ class PyqQuestion {
     final a = json['a'];
     return PyqQuestion(
         n.toInt(), text, [for (final o in opts) LText.fromJson(o)],
-        answer: a is int && a >= 0 && a < 4 ? a : null);
+        answer: a is int && a >= 0 && a < 4 ? a : null,
+        translated: {
+          if (json['t'] is List)
+            for (final l in json['t'] as List)
+              if (l == 'en' || l == 'hi') l as String
+        });
   }
 
   /// True when this question was cancelled or has no key (see [PyqStore.load]).

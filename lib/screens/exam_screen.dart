@@ -19,60 +19,34 @@ import 'category_screen.dart';
 import 'online_screens.dart';
 import 'subject_screen.dart';
 import 'open_test.dart';
-import '../data/pyq.dart';
 import 'pyq_screens.dart';
 import 'uttarakhand_corner.dart';
 
-/// One exam module: overview, study material, mock tests and, for exams whose
-/// past papers have answer keys, the previous year papers.
-class ExamScreen extends StatefulWidget {
+/// One exam module: four tabs, Overview, Study, Mock Tests and Past Papers
+/// (the previous year papers of the exam, scored where an answer key exists).
+class ExamScreen extends StatelessWidget {
   const ExamScreen({super.key, required this.exam});
 
   final Exam exam;
 
   @override
-  State<ExamScreen> createState() => _ExamScreenState();
-}
-
-class _ExamScreenState extends State<ExamScreen> {
-  late bool _hasPyqTab = _scored(PyqStore.instance.loadedIndex);
-
-  bool _scored(List<PyqInfo>? index) =>
-      index != null && index.any((p) => p.exam == widget.exam.id && p.keyed);
-
-  @override
-  void initState() {
-    super.initState();
-    if (PyqStore.instance.loadedIndex == null) {
-      PyqStore.instance.index().then((index) {
-        if (mounted && _scored(index) != _hasPyqTab) {
-          setState(() => _hasPyqTab = _scored(index));
-        }
-      });
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final exam = widget.exam;
     return DefaultTabController(
-      key: ValueKey(_hasPyqTab),
-      length: _hasPyqTab ? 4 : 3,
+      length: 4,
       child: Scaffold(
         appBar: AppBar(
           flexibleSpace: const AppBarGradient(),
           title: Text(context.l(exam.shortName)),
           actions: const [PageLangToggle(), HomeButton()],
           bottom: TabBar(
-            isScrollable: _hasPyqTab,
-            tabAlignment: _hasPyqTab ? TabAlignment.start : null,
-            labelPadding:
-                _hasPyqTab ? const EdgeInsets.symmetric(horizontal: 12) : null,
+            // The four tabs share the full width, Past Papers at the right
+            // end; a long label wraps to two lines instead of being cut off.
+            labelPadding: const EdgeInsets.symmetric(horizontal: 4),
             tabs: [
               Tab(text: context.t('tab_overview')),
               Tab(text: context.t('tab_study')),
               Tab(text: context.t('tab_tests')),
-              if (_hasPyqTab) Tab(text: context.t('tab_pyq')),
+              Tab(text: context.t('tab_pyq')),
             ],
           ),
         ),
@@ -80,8 +54,8 @@ class _ExamScreenState extends State<ExamScreen> {
           children: [
             _OverviewTab(exam: exam),
             _StudyTab(exam: exam),
-            _TestsTab(exam: exam, showPyqCard: !_hasPyqTab),
-            if (_hasPyqTab) PyqTab(exam: exam),
+            _TestsTab(exam: exam),
+            PyqTab(exam: exam),
           ],
         ),
       ),
@@ -350,12 +324,9 @@ class _StudyTab extends StatelessWidget {
 }
 
 class _TestsTab extends StatelessWidget {
-  const _TestsTab({required this.exam, this.showPyqCard = true});
+  const _TestsTab({required this.exam});
 
   final Exam exam;
-
-  /// False when the exam has its own Previous Year Papers tab.
-  final bool showPyqCard;
 
   @override
   Widget build(BuildContext context) {
@@ -371,7 +342,6 @@ class _TestsTab extends StatelessWidget {
         ],
         for (final paper in exam.papers)
           _PaperTestsCard(exam: exam, paper: paper),
-        if (showPyqCard) PyqEntryCard(exam: exam),
         SectionHeader(context.t('previous_attempts')),
         if (attempts.isEmpty) Text(context.t('no_attempts')),
         for (final a in attempts.take(20))

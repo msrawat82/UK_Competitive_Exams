@@ -47,7 +47,7 @@ class _LetterGeometry {
     letterW = min(letterH * 0.86, w * 0.42);
     center = Offset(w / 2, artTop + artHeight / 2 + 4);
     stampSize = Size(letterW * 0.80, letterH * 0.30);
-    stampCenter = center + Offset(letterW * 0.08, letterH * 0.20);
+    stampCenter = center; // the stamp sits in the middle of the letter
   }
 
   final Size size;

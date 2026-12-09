@@ -23,7 +23,7 @@ void main() {
   const plainId = 'ukpsc_ae_2013_plain1';
 
   Map<String, Object> question(int n, String en, List<String> options,
-          {int? a, String? x}) =>
+          {int? a, String? x, List<String>? t}) =>
       {
         'n': n,
         'q': {'en': en, 'hi': 'हिंदी $en'},
@@ -32,6 +32,7 @@ void main() {
         ],
         if (a != null) 'a': a,
         if (x != null) 'x': x,
+        if (t != null) 't': t,
       };
 
   final files = {
@@ -69,7 +70,7 @@ void main() {
       'questions': [
         question(1, 'Capital of Uttarakhand',
             ['Nainital', 'Dehradun', 'Haldwani', 'Almora'],
-            a: 1),
+            a: 1, t: ['hi']),
         question(2, 'Longest river', ['Ganga', 'Yamuna', 'Kosi', 'Ramganga'],
             a: 0),
         question(
@@ -182,6 +183,26 @@ void main() {
         expect(info['nokey'] ?? 0, noKey, reason: '${info['id']}');
         expect(scorable, greaterThan(40), reason: '${info['id']} is too small');
       }
+    });
+
+    test('most questions are available in both languages', () {
+      var total = 0, both = 0;
+      for (final info in keyed) {
+        final paper = jsonDecode(
+                File('${dir.path}/${info['id']}.json').readAsStringSync())
+            as Map<String, dynamic>;
+        for (final q
+            in (paper['questions'] as List).cast<Map<String, dynamic>>()) {
+          if (q['a'] == null) continue;
+          total++;
+          if (q['q']['en'] != q['q']['hi']) both++;
+          for (final l in (q['t'] as List? ?? const [])) {
+            expect(l, anyOf('en', 'hi'), reason: '${info['id']} Q${q['n']}');
+          }
+        }
+      }
+      expect(both / total, greaterThan(0.85),
+          reason: '$both of $total questions have both languages');
     });
 
     test('there are no figure-only or placeholder papers titled by scan noise',
@@ -300,16 +321,83 @@ void main() {
     });
 
     testWidgets(
-        'an exam whose papers have no key keeps three tabs and the '
-        'old card', (tester) async {
+        'an exam whose papers have no key has the tab too, with its papers '
+        'and no scoring note, and no card on the Mock Tests tab',
+        (tester) async {
       await openExam(tester, 'ukpsc_ae');
-      expect(find.byType(Tab), findsNWidgets(3));
+      expect(find.byType(Tab), findsNWidgets(4));
       await tester.tap(find.byType(Tab).at(2));
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(find.text('Previous year papers'), 200,
+      await tester.scrollUntilVisible(find.text('Previous attempts'), 200,
           scrollable: find.byType(Scrollable).last);
-      expect(find.text('Previous year papers'), findsOneWidget);
+      expect(find.text('Previous year papers'), findsNothing);
+      await tester.ensureVisible(find.byType(Tab).at(3));
+      await tester.tap(find.byType(Tab).at(3));
+      await tester.pumpAndSettle();
+      expect(find.text('AE 2013'), findsOneWidget);
+      expect(find.textContaining('Marking:'), findsNothing);
     });
+
+    testWidgets('an exam with no past papers still has the tab, with a message',
+        (tester) async {
+      await openExam(tester, 'ukpsc_je');
+      expect(find.byType(Tab), findsNWidgets(4));
+      await tester.ensureVisible(find.byType(Tab).at(3));
+      await tester.tap(find.byType(Tab).at(3));
+      await tester.pumpAndSettle();
+      expect(find.text('No previous year papers for this exam yet.'),
+          findsOneWidget);
+    });
+
+    testWidgets(
+        'the four tabs share the full width, Past Papers at the right '
+        'end', (tester) async {
+      await openExam(tester, 'uksssc_graduate');
+      final width =
+          tester.view.physicalSize.width / tester.view.devicePixelRatio;
+      final last = tester.getRect(find.byType(Tab).at(3));
+      expect(last.right, closeTo(width, 8)); // the right end of the bar
+      expect(last.left, greaterThan(width / 2));
+      for (var i = 0; i < 4; i++) {
+        final r = tester.getRect(find.byType(Tab).at(i));
+        expect(r.left, greaterThanOrEqualTo(0));
+        expect(r.right, lessThanOrEqualTo(width + 1));
+      }
+    });
+
+    for (final lang in [AppLang.en, AppLang.hi]) {
+      for (final scale in [1.0, 1.3]) {
+        testWidgets('four tabs fit a small phone: $lang at text size $scale',
+            (tester) async {
+          await PyqStore.instance.index();
+          tester.view.physicalSize = const Size(320 * 3, 568 * 3);
+          tester.view.devicePixelRatio = 3;
+          addTearDown(tester.view.reset);
+          tester.platformDispatcher.textScaleFactorTestValue = scale;
+          addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+          final state = AppState();
+          await state.load();
+          state.setLang(lang);
+          final purchases = PurchaseState(NoBilling());
+          await purchases.load();
+          await tester.pumpWidget(
+              UkLearningApp(repo: repo, state: state, purchases: purchases));
+          await tester.pumpAndSettle();
+          await push(
+              tester,
+              ExamScreen(
+                  exam:
+                      repo.exams.firstWhere((e) => e.id == 'uksssc_graduate')));
+          expect(find.byType(Tab), findsNWidgets(4));
+          expect(tester.takeException(), isNull);
+          for (var i = 0; i < 4; i++) {
+            await tester.tap(find.byType(Tab).at(i));
+            await tester.pumpAndSettle();
+            expect(tester.takeException(), isNull);
+          }
+        });
+      }
+    }
 
     testWidgets('the tab label is in Hindi when the app is in Hindi',
         (tester) async {
@@ -323,7 +411,7 @@ void main() {
     });
 
     testWidgets(
-        'the tab appears even if the papers load after the screen opens',
+        'the tab is there on the very first frame, before anything is read',
         (tester) async {
       await open(tester);
       PyqStore.instance = PyqStore.fromData(files); // nothing read yet
@@ -331,8 +419,9 @@ void main() {
           tester,
           ExamScreen(
               exam: repo.exams.firstWhere((e) => e.id == 'uksssc_graduate')));
-      await tester.pumpAndSettle();
       expect(find.byType(Tab), findsNWidgets(4));
+      await tester.pumpAndSettle();
+      expect(find.text('Patwari 2022'), findsNothing); // not opened yet
     });
   });
 
@@ -415,6 +504,39 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Highest peak'), findsOneWidget);
       expect(find.text('Longest river'), findsNothing);
+    });
+
+    testWidgets(
+        'a translated question shows a note in that language only, and '
+        'the language toggle switches the text', (tester) async {
+      await startPaper(tester);
+      expect(find.text('Capital of Uttarakhand'), findsOneWidget);
+      expect(find.byIcon(Icons.translate), findsNothing);
+
+      await tester.tap(find.byType(PageLangToggle));
+      await tester.pumpAndSettle();
+      expect(find.text('हिंदी Capital of Uttarakhand'), findsOneWidget);
+      expect(find.text('Capital of Uttarakhand'), findsNothing);
+      expect(find.byIcon(Icons.translate), findsOneWidget);
+      expect(find.textContaining('यह हिन्दी पाठ अनुवाद है'), findsOneWidget);
+
+      await tester.tap(find.byType(PageLangToggle));
+      await tester.pumpAndSettle();
+      expect(find.text('Capital of Uttarakhand'), findsOneWidget);
+      expect(find.byIcon(Icons.translate), findsNothing);
+    });
+
+    testWidgets('the same note is shown in the review of a translated question',
+        (tester) async {
+      await startPaper(tester, height: 3000);
+      await tester.tap(find.byTooltip('Finish and see score'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Finish and see score').last);
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.translate), findsNothing);
+      await tester.tap(find.byType(PageLangToggle));
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.translate), findsOneWidget);
     });
 
     testWidgets('try again clears the answers and starts at question 1',

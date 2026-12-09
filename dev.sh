@@ -45,7 +45,7 @@ case "${1:-help}" in
     # --pwa-strategy=none: no offline cache for the local preview, so a rebuild always shows up on reload
     flutter build web --release --pwa-strategy=none --dart-define=DEV_TOOLS=true
     mkdir -p .dart_tool
-    nohup python3 -m http.server "$PORT" --bind 127.0.0.1 --directory build/web >/dev/null 2>&1 &
+    nohup python3 tool/serve_nocache.py "$PORT" build/web >/dev/null 2>&1 &
     echo $! >"$PID_FILE"
     sleep 1
     echo "Serving at http://localhost:$PORT  (stop with ./dev.sh stop)"

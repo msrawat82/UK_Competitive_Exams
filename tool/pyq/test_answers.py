@@ -100,6 +100,78 @@ class Apply(unittest.TestCase):
         self.assertEqual(idx, [])
 
 
+class Translations(unittest.TestCase):
+    def test_a_hindi_translation_fills_the_missing_hindi_and_marks_the_question(self):
+        qq = {"q": {"en": "Which river ?", "hi": "Which river ?"},
+              "options": [{"en": "Ganga", "hi": "Ganga"} for _ in range(4)]}
+        answers.apply_translation(qq, {"q": "कौन-सी नदी ?", "o": {"0": "गंगा"}})
+        self.assertEqual(qq["q"], {"en": "Which river ?", "hi": "कौन-सी नदी ?"})
+        self.assertEqual(qq["options"][0], {"en": "Ganga", "hi": "गंगा"})
+        self.assertEqual(qq["options"][1], {"en": "Ganga", "hi": "Ganga"})
+        self.assertEqual(qq["t"], ["hi"])
+
+    def test_an_english_translation_fills_the_missing_english(self):
+        qq = {"q": {"en": "कौन-सी नदी ?", "hi": "कौन-सी नदी ?"}, "options": [{"en": "गंगा", "hi": "गंगा"} for _ in range(4)]}
+        answers.apply_translation(qq, {"q": "Which river ?", "o": {"0": "Ganga"}})
+        self.assertEqual(qq["q"]["en"], "Which river ?")
+        self.assertEqual(qq["q"]["hi"], "कौन-सी नदी ?")
+        self.assertEqual(qq["t"], ["en"])
+
+    def test_text_that_already_has_both_languages_is_never_overwritten(self):
+        qq = {"q": {"en": "English", "hi": "हिन्दी"}, "options": [{"en": "a", "hi": "अ"} for _ in range(4)]}
+        answers.apply_translation(qq, {"q": "दूसरा अनुवाद", "o": {"0": "ब"}})
+        self.assertEqual(qq["q"], {"en": "English", "hi": "हिन्दी"})
+        self.assertEqual(qq["options"][0], {"en": "a", "hi": "अ"})
+        self.assertNotIn("t", qq)
+
+    def test_an_empty_entry_changes_nothing(self):
+        qq = {"q": {"en": "x", "hi": "x"}, "options": [{"en": "a", "hi": "a"} for _ in range(4)]}
+        answers.apply_translation(qq, {})
+        self.assertNotIn("t", qq)
+        self.assertEqual(qq["q"], {"en": "x", "hi": "x"})
+
+    def test_applying_keys_and_translations_twice_gives_the_same_result(self):
+        fixed = {"en": "Which river ?", "hi": "Which river ?"}
+        papers = {"p1": {"id": "p1", "title": {"en": "T", "hi": "T"}, "minutes": 120, "questions": [q(1)]}}
+        index = [{"id": "p1", "exam": "e", "year": "2020", "title": {"en": "T", "hi": "T"}, "minutes": 120,
+                  "skipped": 0, "count": 1}]
+        keys = {"p1": {"1": {"q": fixed, "o": [{"en": "a", "hi": "a"}] * 4, "a": 0}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp) / "translations"
+            tdir.mkdir()
+            (tdir / "part.json").write_text(json.dumps({"p1|1": {"q": "कौन-सी नदी ?"}, "ghost|9": {"q": "x"}}),
+                                            encoding="utf-8")
+            old = answers.TRANSLATIONS
+            answers.TRANSLATIONS = tdir
+            try:
+                out, _ = Apply().run_apply(keys, papers, index)
+            finally:
+                answers.TRANSLATIONS = old
+        self.assertEqual(out["p1"]["questions"][0]["q"]["hi"], "कौन-सी नदी ?")
+        self.assertEqual(out["p1"]["questions"][0]["t"], ["hi"])
+
+
+class RealTranslations(unittest.TestCase):
+    def test_every_bundled_translation_points_to_a_real_question_and_is_in_the_right_script(self):
+        pyq = HERE.parent.parent / "assets" / "content" / "pyq"
+        files = sorted((HERE / "translations").glob("*.json"))
+        self.assertTrue(files)
+        seen = {}
+        for f in files:
+            for qid, t in json.loads(f.read_text(encoding="utf-8")).items():
+                self.assertNotIn(qid, seen, f"{qid} is in {seen.get(qid)} and {f.name}")
+                seen[qid] = f.name
+                pid, n = qid.rsplit("|", 1)
+                paper = json.loads((pyq / f"{pid}.json").read_text(encoding="utf-8"))
+                qs = {str(x["n"]): x for x in paper["questions"]}
+                self.assertIn(n, qs, qid)
+                for text in [t.get("q")] + list((t.get("o") or {}).values()):
+                    if text:
+                        self.assertTrue(text.strip(), qid)
+                for k in (t.get("o") or {}):
+                    self.assertIn(int(k), range(4), qid)
+
+
 class RealData(unittest.TestCase):
     def test_the_bundled_keys_match_the_bundled_papers(self):
         keys = json.loads((HERE / "answer_keys.json").read_text(encoding="utf-8"))["papers"]

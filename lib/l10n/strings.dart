@@ -115,8 +115,16 @@ class Strings {
     'pyq_restart': ['Clear my answers', 'मेरे उत्तर हटाएँ'],
     'tab_pyq': ['Past Papers', 'पिछले प्रश्नपत्र'],
     'pyq_keyed_note': [
-      'Real papers with the official answers. Answer each question, then tap Finish to see your marks and every right answer. Questions the commission cancelled, or that have no answer key, are left out. Some words may be misread from the printed paper; check the official paper if something looks wrong.',
-      'आधिकारिक उत्तरों के साथ वास्तविक प्रश्नपत्र। हर प्रश्न हल करें, फिर समाप्त दबाकर अपने अंक और सही उत्तर देखें। आयोग द्वारा रद्द किए गए या बिना उत्तर कुंजी वाले प्रश्न छोड़ दिए गए हैं। मुद्रित प्रश्नपत्र से कुछ शब्द गलत पढ़े जा सकते हैं; कुछ गलत लगे तो आधिकारिक प्रश्नपत्र देखें।'
+      'Real papers with the official answers. Answer each question, then tap Finish to see your marks and every right answer. Questions the commission cancelled, or that have no answer key, are left out. Where the printed paper has a question in one language only, the other language is a translation (marked on the question). Some words may be misread from the printed paper; check the official paper if something looks wrong.',
+      'आधिकारिक उत्तरों के साथ वास्तविक प्रश्नपत्र। हर प्रश्न हल करें, फिर समाप्त दबाकर अपने अंक और सही उत्तर देखें। आयोग द्वारा रद्द किए गए या बिना उत्तर कुंजी वाले प्रश्न छोड़ दिए गए हैं। जहाँ मुद्रित प्रश्नपत्र में प्रश्न केवल एक भाषा में है, वहाँ दूसरी भाषा अनुवाद है (प्रश्न पर अंकित)। मुद्रित प्रश्नपत्र से कुछ शब्द गलत पढ़े जा सकते हैं; कुछ गलत लगे तो आधिकारिक प्रश्नपत्र देखें।'
+    ],
+    'pyq_translated_en': [
+      'This English version is a translation; the printed paper has this question in Hindi only.',
+      'यह अंग्रेज़ी पाठ अनुवाद है; मुद्रित प्रश्नपत्र में यह प्रश्न केवल हिन्दी में है।'
+    ],
+    'pyq_translated_hi': [
+      'This Hindi version is a translation; the printed paper has this question in English only.',
+      'यह हिन्दी पाठ अनुवाद है; मुद्रित प्रश्नपत्र में यह प्रश्न केवल अंग्रेज़ी में है।'
     ],
     'pyq_marking': [
       'Marking: +{c} for a right answer, −{w} for a wrong answer.',

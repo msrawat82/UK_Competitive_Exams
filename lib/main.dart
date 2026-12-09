@@ -6,6 +6,7 @@ import 'cloud/firebase_cloud.dart';
 import 'cloud/notice_alerts.dart';
 import 'data/content_repository.dart';
 import 'data/news_service.dart';
+import 'data/pyq.dart';
 import 'screens/home_screen.dart';
 import 'state/app_scope.dart';
 import 'state/app_state.dart';
@@ -15,6 +16,11 @@ import 'theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final repo = await ContentRepository.load(rootBundle);
+  // Read the list of past papers now, so an exam screen knows at once whether
+  // it has a Past Papers tab (it is a small file).
+  try {
+    await PyqStore.instance.index();
+  } catch (_) {}
   final state = AppState();
   await state.load();
   final purchases = PurchaseState(defaultBilling());

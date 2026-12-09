@@ -28,41 +28,8 @@ String fmtMarks(double v) {
       : rounded.toString();
 }
 
-/// Entry card on an exam's Tests tab for exams whose papers have no answer key;
-/// hidden when the exam has no past papers.
-class PyqEntryCard extends StatelessWidget {
-  const PyqEntryCard({super.key, required this.exam});
-
-  final Exam exam;
-
-  @override
-  Widget build(BuildContext context) {
-    return FutureBuilder<List<PyqInfo>>(
-      future: PyqStore.instance.forExam(exam.id),
-      builder: (context, snap) {
-        final papers = snap.data ?? const <PyqInfo>[];
-        if (papers.isEmpty) return const SizedBox.shrink();
-        return Card(
-          margin: const EdgeInsets.symmetric(vertical: 8),
-          clipBehavior: Clip.antiAlias,
-          elevation: 3,
-          child: InkWell(
-            onTap: () => Navigator.of(context)
-                .push(appRoute(PyqListScreen(exam: exam, papers: papers))),
-            child: HighlightBanner(
-              title: context.t('pyq_title'),
-              subtitle: '${context.t('pyq_subtitle')} · ${papers.length}',
-              icon: Icons.history_edu,
-              trailing: const Icon(Icons.chevron_right, color: Colors.white),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-/// The "Previous Year Papers" tab of an exam that has papers with answer keys.
+/// The Past Papers tab of an exam: its previous year papers by year, newest
+/// first, or a short message when the app has none yet.
 class PyqTab extends StatelessWidget {
   const PyqTab({super.key, required this.exam});
 
@@ -195,33 +162,6 @@ class _PaperTile extends StatelessWidget {
   }
 }
 
-class PyqListScreen extends StatelessWidget {
-  const PyqListScreen({super.key, required this.exam, required this.papers});
-
-  final Exam exam;
-  final List<PyqInfo> papers;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(
-        flexibleSpace: const AppBarGradient(),
-        title: Text(context.t('pyq_title')),
-        actions: const [PageLangToggle(), HomeButton()],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
-        children: [
-          Text(context.l(exam.shortName), style: theme.textTheme.titleLarge),
-          const SizedBox(height: 8),
-          ...pyqListChildren(context, exam, papers),
-        ],
-      ),
-    );
-  }
-}
-
 class PyqPaperScreen extends StatefulWidget {
   const PyqPaperScreen({super.key, required this.info, this.exam});
 
@@ -315,6 +255,7 @@ class _PyqPaperScreenState extends State<PyqPaperScreen> {
               ),
               const SizedBox(height: 10),
               Text(context.l(q.text), style: theme.textTheme.titleMedium),
+              if (q.isTranslatedFor(context.lang)) _translatedNote(context),
               const SizedBox(height: 12),
               for (var k = 0; k < 4; k++)
                 Card(
@@ -674,6 +615,29 @@ class _PyqResultScreenState extends State<PyqResultScreen> {
       );
 }
 
+/// A small note under a question whose text in the shown language was translated.
+Widget _translatedNote(BuildContext context) {
+  final theme = Theme.of(context);
+  final key =
+      context.lang == AppLang.hi ? 'pyq_translated_hi' : 'pyq_translated_en';
+  return Padding(
+    padding: const EdgeInsets.only(top: 6),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(Icons.translate, size: 14, color: theme.colorScheme.outline),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(context.t(key),
+              style: theme.textTheme.bodySmall?.copyWith(
+                  fontStyle: FontStyle.italic,
+                  color: theme.colorScheme.outline)),
+        ),
+      ],
+    ),
+  );
+}
+
 class _ReviewTile extends StatelessWidget {
   const _ReviewTile({required this.q, required this.chosen});
 
@@ -707,6 +671,7 @@ class _ReviewTile extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(context.l(q.text), style: theme.textTheme.titleSmall),
+            if (q.isTranslatedFor(context.lang)) _translatedNote(context),
             const SizedBox(height: 8),
             for (var k = 0; k < 4; k++) _option(context, k),
           ],

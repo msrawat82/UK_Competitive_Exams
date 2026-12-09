@@ -106,22 +106,19 @@ void main() {
     expect(await PyqStore.instance.index(), isEmpty);
   });
 
-  testWidgets('the exam Tests tab links to the papers of that exam',
+  testWidgets('the exam Past Papers tab lists the papers of that exam',
       (tester) async {
     await open(tester);
     await push(
         tester,
         ExamScreen(
             exam: repo.exams.firstWhere((e) => e.id == 'uksssc_graduate')));
-    await tester.tap(find.byType(Tab).at(2));
+    await tester.tap(find.byType(Tab).at(3));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Previous year papers'), 200,
-        scrollable: find.byType(Scrollable).last);
-    await tester.tap(find.text('Previous year papers'));
-    await tester.pumpAndSettle();
-    expect(find.byType(PyqListScreen), findsOneWidget);
     expect(find.text('Patwari/Lekhpal 2022'), findsOneWidget);
     expect(find.textContaining('0 of 2 answered'), findsOneWidget);
+    // This paper has no answer key: it says so and is not scored.
+    expect(find.textContaining('not scored'), findsOneWidget);
   });
 
   testWidgets('answers are saved, kept after a restart, and not scored',

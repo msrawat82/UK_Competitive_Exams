@@ -169,14 +169,21 @@ multi-statement ("Which of the statements given above is/are correct?"), match L
   on each exam's Tests tab, grouped by year.
 - One question at a time with options a–d, Previous / Next and a jump grid.
 - **Exams with official answer keys** (UKSSSC Graduate Level, UKPSC Upper PCS, UKPSC Lower PCS, UKSSSC Forest Guard,
-  UKSSSC Intermediate Level, UKPSC Forest Range Officer: 19 papers, 1,805 questions) have a fourth exam tab, **Past
-  Papers**, after Overview, Study and Mock Tests, with the papers grouped by year (newest first). Finishing a paper
+  UKSSSC Intermediate Level, UKPSC Forest Range Officer: 19 papers, 1,805 questions) have scored papers in the fourth exam tab, **Past
+  Papers**, after Overview, Study and Mock Tests (the four tabs share the full width, Past Papers at the right end), with the papers grouped by year (newest first). Finishing a paper
   scores it with the exam's own marking (+1 for a right answer, −0.25 for a wrong one) and shows marks, right / wrong /
   not attempted, accuracy, and a review of every question with the correct answer. The best and the latest score are
   saved on the device and the best is shown in the list. Questions the commission cancelled or that have no key are left
   out of the paper (the list says how many); "Try again" clears the answers.
-- Exams whose papers have no key (Assistant Engineer, Junior Engineer, Assistant Professor, Police) keep the earlier
-  behaviour: a "Previous year papers" card on the Mock Tests tab, answers saved but not scored.
+- **Both languages.** Many printed papers could be read in one language only. The other language was translated (814
+  questions looked at; 654 questions carry a translated text; the rest, such as Hindi grammar and English comprehension, are
+  left in their own language). A translated question shows a small note, "This Hindi / English version is a translation", and
+  the page language toggle switches the question, the options and the review. The translations live in
+  `tool/pyq/translations/*.json` and are applied by `tool/pyq/answers.py`; they are not official wording and should be
+  checked by a subject expert.
+- Every exam has the Past Papers tab. Exams whose papers have no key (Assistant Engineer, Junior Engineer, Assistant
+  Professor, Police) list their papers there for practice: answers are saved but not scored. Exams with no past papers
+  yet (for example LT Grade and UTET) show a short message. Nothing is placed on the Mock Tests tab any more.
 - The answers and the hand-corrected question text come from `tool/pyq/answer_keys.json`, made from the completed
   answer sheet by `tool/pyq/import_answers.py` and applied by `tool/pyq/answers.py` on every `./dev.sh pyq`.
 - Only exams the app covers are included. Questions that need a figure, did not parse cleanly, or could not be read are

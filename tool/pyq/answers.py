@@ -9,12 +9,15 @@ Safe to run again and again.  tool/pyq/extract.py runs it after the spelling fix
 `./dev.sh pyq` never loses the answers.  Create the key file with import_answers.py.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PYQ = HERE.parent.parent / "assets" / "content" / "pyq"
 KEYS = HERE / "answer_keys.json"
+TRANSLATIONS = HERE / "translations"
+DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 
 # Titles the scan read badly or only as "Question paper", fixed by hand from the paper itself
 # (the question numbers and subjects show which paper each is).  value = id of a paper whose
@@ -24,6 +27,40 @@ TITLE_FROM = {
     "ukpsc_upper_pcs_2012_508c0c_p2": ("ukpsc_upper_pcs_2024_dba786", 120),  # 99 questions: General Aptitude
     "ukpsc_lower_pcs_2010_befd66": ("ukpsc_lower_pcs_2024_1b886d_p1", 120),  # title was read as "General Aptitt'De Test"
 }
+
+
+def load_translations():
+    """qid ("<paper id>|<question number>") -> {"q": text, "o": {"0": text, ...}} from translations/*.json.
+    Each text fills the language that question text is missing: Hindi text fills "hi", otherwise "en"."""
+    out = {}
+    for f in sorted(TRANSLATIONS.glob("*.json")):
+        out.update(json.loads(f.read_text(encoding="utf-8")))
+    return out
+
+
+def fill_missing(field, text):
+    """Puts a translation into the language `field` lacks. Returns that language, or None if the
+    field already has both languages (or the translation's language is already there)."""
+    lang = "hi" if DEVANAGARI.search(text) else "en"
+    other = "en" if lang == "hi" else "hi"
+    if field[lang] == field[other]:
+        field[lang] = text
+        return lang
+    return None
+
+
+def apply_translation(q, t):
+    """Fills the missing language of a question and its options; marks the question as translated."""
+    langs = set()
+    if t.get("q"):
+        langs.add(fill_missing(q["q"], t["q"]))
+    for k, text in (t.get("o") or {}).items():
+        k = int(k)
+        if 0 <= k < len(q["options"]) and text:
+            langs.add(fill_missing(q["options"][k], text))
+    langs.discard(None)
+    if langs:
+        q["t"] = sorted(langs)
 
 
 def main():
@@ -38,6 +75,7 @@ def main():
     for src_id, _ in TITLE_FROM.values():
         titles[src_id] = by_id.get(src_id, {}).get("title")
 
+    translations = load_translations()
     applied = 0
     for pid, qkeys in keys.items():
         f = PYQ / f"{pid}.json"
@@ -53,10 +91,14 @@ def main():
             q["options"] = k["o"]
             q.pop("a", None)
             q.pop("x", None)
+            q.pop("t", None)
             if "a" in k:
                 q["a"] = k["a"]
             else:
                 q["x"] = k["x"]
+            t = translations.get(f"{pid}|{q['n']}")
+            if t:
+                apply_translation(q, t)
         if pid in TITLE_FROM:
             src, minutes = TITLE_FROM[pid]
             if titles.get(src):
@@ -72,7 +114,7 @@ def main():
                    keyed=paper["keyed"], cancelled=cancelled, nokey=nokey)
         applied += 1
     index_path.write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"answers: applied to {applied} papers")
+    print(f"answers: applied to {applied} papers, {sum(1 for _ in translations)} translation entries")
     return 0
 
 
