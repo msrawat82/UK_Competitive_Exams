@@ -77,7 +77,7 @@ It runs on Android (the main target) and in a web browser, both built from one F
 | `lib/data/` | Models, content loading, `MockTestBuilder` (picks questions for each set), scoring, past papers (`pyq.dart`) |
 | `lib/state/` | `app_state.dart` (progress, saved tests, streaks, badges, past-paper answers), `purchases.dart`, language scope |
 | `lib/l10n/strings.dart` | Every piece of app text in English and Hindi |
-| `lib/screens/` | Home, category, exam (Overview / Study / Mock Tests, plus Past Papers for exams with answer keys), subject notes, practice, mock test, result, writing (CAPF Paper II), past papers, districts, Uttarakhand corner, news, progress, saved, unlock, about |
+| `lib/screens/` | Home, category, exam (Overview / Study / Mock Tests, plus Previous Years Questions for exams with answer keys), subject notes, practice, mock test, result, writing (CAPF Paper II), past papers, districts, Uttarakhand corner, news, progress, saved, unlock, about |
 | `lib/widgets/` | Notes renderer, option tiles, diagrams, highlight banner, scoring widgets, helpers |
 | `lib/cloud/` | Optional Firebase services and notice alerts |
 | `assets/content/exams.json` | The 25 exam modules: papers, sections, marks, timing, syllabus, career path |
@@ -170,7 +170,7 @@ multi-statement ("Which of the statements given above is/are correct?"), match L
 - One question at a time with options a–d, Previous / Next and a jump grid.
 - **Exams with official answer keys** (UKSSSC Graduate Level, UKPSC Upper PCS, UKPSC Lower PCS, UKSSSC Forest Guard,
   UKSSSC Intermediate Level, UKPSC Forest Range Officer: 19 papers, 1,805 questions) have scored papers in the fourth exam tab, **Past
-  Papers**, after Overview, Study and Mock Tests (the four tabs share the full width, Past Papers at the right end), with the papers grouped by year (newest first). Finishing a paper
+  Papers**, after Overview, Study and Mock Tests (the four tabs share the full width, Previous Years Questions at the right end), with the papers grouped by year (newest first). Finishing a paper
   scores it with the exam's own marking (+1 for a right answer, −0.25 for a wrong one) and shows marks, right / wrong /
   not attempted, accuracy, and a review of every question with the correct answer. The best and the latest score are
   saved on the device and the best is shown in the list. Questions the commission cancelled or that have no key are left
@@ -187,7 +187,7 @@ multi-statement ("Which of the statements given above is/are correct?"), match L
   the page language toggle switches the question, the options and the review. The translations live in
   `tool/pyq/translations/*.json` and are applied by `tool/pyq/answers.py`; they are not official wording and should be
   checked by a subject expert.
-- Every exam has the Past Papers tab. Exams whose papers have no key (Assistant Engineer, Junior Engineer, Assistant
+- Every exam has the Previous Years Questions tab. Exams whose papers have no key (Assistant Engineer, Junior Engineer, Assistant
   Professor, Police) list their papers there for practice: answers are saved but not scored. Exams with no past papers
   yet (for example LT Grade and UTET) show a short message. Nothing is placed on the Mock Tests tab any more.
 - The answers and the hand-corrected question text come from `tool/pyq/answer_keys.json`, made from the completed
@@ -264,7 +264,7 @@ about 190 study topics, 27 diagrams, 13 districts. Past papers add about 7 MB to
 
 ### 5.2 Honesty and safety
 - Patterns, vacancies and dates are marked as from public notices; the app tells candidates to confirm officially.
-- Only keyed papers and keyed, complete, not-cancelled questions are shipped (tool/pyq/publish.py); exams without keys show a "coming soon" message on the Past Papers tab. No notice about misread words or missing keys is shown.
+- Only keyed papers and keyed, complete, not-cancelled questions are shipped (tool/pyq/publish.py); exams without keys show a "coming soon" message on the Previous Years Questions tab. No notice about misread words or missing keys is shown.
 - Facts must be right. The Census 2011 district figures were written from memory and need checking against the official tables.
 
 ### 5.3 Privacy and security

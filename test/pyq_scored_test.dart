@@ -311,7 +311,8 @@ void main() {
       await openExam(tester, 'uksssc_graduate');
       final labels =
           tester.widgetList<Tab>(find.byType(Tab)).map((t) => t.text).toList();
-      expect(labels, ['Overview', 'Study', 'Mock Tests', 'Past Papers']);
+      expect(labels,
+          ['Overview', 'Study', 'Mock Tests', 'Previous Years Questions']);
     });
 
     testWidgets(
@@ -423,7 +424,7 @@ void main() {
           tester,
           ExamScreen(
               exam: repo.exams.firstWhere((e) => e.id == 'uksssc_graduate')));
-      expect(find.text('पिछले प्रश्नपत्र'), findsOneWidget);
+      expect(find.text('पिछले वर्षों के प्रश्न'), findsOneWidget);
     });
 
     testWidgets(

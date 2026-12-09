@@ -46,11 +46,11 @@ class _LetterGeometry {
     letterH = artHeight - 28;
     letterW = min(letterH * 0.86, w * 0.42);
     center = Offset(w / 2, artTop + artHeight / 2 + 4);
-    stampSize = Size(letterW * 0.80, letterH * 0.30);
+    stampSize = Size(letterW * 0.72, letterH * 0.24);
     // The stamp sits at the bottom centre of the letter. The letter is turned 4 degrees about its
     // centre, so the point below the centre is turned with it.
     const turn = 4 * pi / 180;
-    final down = letterH * 0.30;
+    final down = letterH * 0.24;
     stampCenter = center + Offset(-down * sin(turn), down * cos(turn));
   }
 

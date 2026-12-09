@@ -109,7 +109,7 @@ class Strings {
       'आपने {n} में से {a} प्रश्न हल किए। आधिकारिक उत्तर कुंजी अभी ऐप में नहीं है, इसलिए अंक नहीं दिए गए। आपके उत्तर सहेजे रहेंगे; कुंजी जुड़ने पर परिणाम दिखेगा।'
     ],
     'pyq_restart': ['Clear my answers', 'मेरे उत्तर हटाएँ'],
-    'tab_pyq': ['Past Papers', 'पिछले प्रश्नपत्र'],
+    'tab_pyq': ['Previous Years Questions', 'पिछले वर्षों के प्रश्न'],
     'pyq_keyed_note': [
       'Real papers with the official answers. Answer each question, then tap Finish to see your marks and every right answer. Where the printed paper has a question in one language only, the other language is a translation (marked on the question).',
       'आधिकारिक उत्तरों के साथ वास्तविक प्रश्नपत्र। हर प्रश्न हल करें, फिर समाप्त दबाकर अपने अंक और सही उत्तर देखें। जहाँ मुद्रित प्रश्नपत्र में प्रश्न केवल एक भाषा में है, वहाँ दूसरी भाषा अनुवाद है (प्रश्न पर अंकित)।'

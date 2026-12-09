@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/pyq.dart';
 import '../data/models.dart';
 import '../data/news_service.dart';
 
@@ -64,7 +65,11 @@ class HomeScreen extends StatelessWidget {
         children: [
           _HeroBanner(
             exams: repo.exams.length,
-            questions: repo.questions.length,
+            // practice questions plus the previous years questions in the app
+            questions: repo.questions.length +
+                (PyqStore.instance.loadedIndex
+                        ?.fold<int>(0, (n, p) => n + p.count) ??
+                    0),
             topics:
                 repo.subjects.values.fold(0, (sum, s) => sum + s.topics.length),
           ),
