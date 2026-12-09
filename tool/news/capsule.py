@@ -453,6 +453,12 @@ def already_published_today():
     return load_state().get("published_for") == today_ist()
 
 
+def keep_todays_sections(previous):
+    """True when the rolling sections were already updated today and the last capsule still has them."""
+    return (load_state().get("sections_for") == today_ist() and isinstance(previous, dict)
+            and "sections" in previous and "whos_who" in previous)
+
+
 def previous_capsule():
     """Yesterday's capsule: the local copy, else the published one, else None."""
     try:
@@ -498,11 +504,19 @@ def main(argv=None):
         log("too few good headlines; keeping the previous capsule")
         return 2
     try:
-        import digest  # the rolling sections: who's who, landmark events ...
-        notes = digest.add_daily_sections(capsule, ranked, now, None if args.reset_sections else previous_capsule(),
-                                          load_state())
-        for n in notes:
-            log(n)
+        previous = None if args.reset_sections else previous_capsule()
+        if keep_todays_sections(previous):
+            # The headlines refresh on every run, but the rolling sections move once a day,
+            # so an hourly schedule cannot flush them (at most 3 new items per section a day).
+            capsule["sections"] = previous["sections"]
+            capsule["whos_who"] = previous["whos_who"]
+            log("daily sections already updated today; kept as they are")
+        else:
+            import digest  # the rolling sections: who's who, landmark events ...
+            notes = digest.add_daily_sections(capsule, ranked, now, previous, load_state())
+            for n in notes:
+                log(n)
+            save_state(sections_for=today_ist())
     except Exception as e:  # never lose the headlines because of the extra sections
         log(f"daily sections skipped: {e}")
     write_site(capsule)

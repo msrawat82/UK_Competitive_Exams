@@ -1,14 +1,14 @@
 # Daily news capsule
 
-The Current affairs page updates by itself every night at 12:01 AM. Nobody has to do anything. It has two parts:
+The Current affairs page updates by itself every hour, from 8:01 AM to 11:01 PM (16 times a day). Nobody has to do anything. It has two parts:
 
 1. **Today's headlines**: the important Uttarakhand news of the day, plus a few key national stories.
-2. **Daily sections**: *Who's who*, *Landmark events*, *Economy & schemes*, and *Events, pilgrimage & governance*. Every night the job checks the news again and adds anything new at the top. **When there is nothing new, the last items stay.** Each section keeps its newest items (12 landmark events, 8 in the other two). The page shows when it was last checked.
+2. **Daily sections**: *Who's who*, *Landmark events*, *Economy & schemes*, and *Events, pilgrimage & governance*. Headlines refresh every hour. Once a day, on the first run of the day, the job checks the news again and adds anything new at the top; later runs the same day leave these sections as they are. **When there is nothing new, the last items stay.** Each section keeps its newest items (12 landmark events, 8 in the other two). The page shows when it was last checked.
 
 ## How it works
 
 ```
-12:01 AM, this Mac   →   tool/news/capsule.py   →   Firebase Hosting (free)   →   the app
+hourly, this Mac    →   tool/news/capsule.py   →   Firebase Hosting (free)   →   the app
  (scheduled job)         reads news feeds,           capsule.json                 downloads it,
                          ranks, removes noise        https://uttarakhand-         saves a copy for
                                                      exam-news.web.app            offline use
@@ -41,9 +41,9 @@ The Current affairs page updates by itself every night at 12:01 AM. Nobody has t
 
 ```bash
 ./dev.sh news                       # build and publish today's capsule now
-./dev.sh news-schedule status       # is the nightly job installed? last log lines
-./dev.sh news-schedule install      # (re)install the nightly job
-./dev.sh news-schedule remove       # stop the nightly job
+./dev.sh news-schedule status       # is the hourly job installed? last log lines
+./dev.sh news-schedule install      # (re)install the hourly job
+./dev.sh news-schedule remove       # stop the hourly job
 python3 tool/news/capsule.py        # build only; look at news_site/capsule.json
 python3 -m unittest discover -s tool/news -v    # tests for the builder and the daily sections
 ```
@@ -52,7 +52,7 @@ The log is `~/Library/Logs/exam-saathi-news.log`.
 
 ## Good to know
 
-- **The Mac must be on.** The job runs on this Mac. If it is asleep at 12:01 AM, macOS runs the job when it wakes (it also tries at 3, 6, 9 AM and so on, and does nothing once today's capsule is published). If the Mac is off for days, the app keeps showing the last capsule and says how old it is.
+- **The Mac must be on.** The job runs on this Mac. If it is asleep at a slot, macOS runs the job when it wakes. Overnight (11:01 PM to 8:01 AM) nothing runs, so the app shows the 11:01 PM capsule until 8:01 AM. If the Mac is off for days, the app keeps showing the last capsule and says how old it is.
 - **If you rename or move the project folder**, run `./dev.sh news-schedule install` again.
 - **Sign-in:** publishing uses the Firebase sign-in already on this Mac. If Google ever asks you to sign in again, run `XDG_CONFIG_HOME=~/development/.config firebase login` once.
 - **If the job stops**, the device test `./dev.sh integration` fails after the capsule is 3 days old.

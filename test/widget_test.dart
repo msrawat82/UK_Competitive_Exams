@@ -35,12 +35,12 @@ void main() {
       'home shows groups; exams are on the second level; app language switches',
       (tester) async {
     await pumpApp(tester);
-    expect(find.text('उत्तराखंड की हर परीक्षा के लिए एक ऐप'), findsOneWidget);
+    expect(find.text('आपका चयन यहीं से शुरू होता है'), findsOneWidget);
     expect(find.text('UKSSSC स्नातक स्तरीय परीक्षा (समूह ग)'), findsNothing);
 
     await tester.tap(find.text('English')); // app-level switch
     await tester.pumpAndSettle();
-    expect(find.text('One app for every Uttarakhand exam'), findsOneWidget);
+    expect(find.text('Your selection starts here'), findsOneWidget);
 
     await openGroup(tester, 'Uttarakhand State Exams');
     expect(find.text('UKSSSC Graduate Level (Group C)'), findsOneWidget);

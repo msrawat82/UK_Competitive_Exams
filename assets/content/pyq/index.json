@@ -933,7 +933,10 @@
   },
   "minutes": 120,
   "skipped": 10,
-  "count": 125
+  "count": 121,
+  "keyed": true,
+  "cancelled": 4,
+  "nokey": 0
  },
  {
   "id": "ukpsc_fro_2021_5711a2",
@@ -945,7 +948,10 @@
   },
   "minutes": 120,
   "skipped": 16,
-  "count": 121
+  "count": 121,
+  "keyed": true,
+  "cancelled": 0,
+  "nokey": 0
  },
  {
   "id": "ukpsc_fro_2012_6e6eeb_p1",
@@ -957,7 +963,10 @@
   },
   "minutes": 120,
   "skipped": 19,
-  "count": 102
+  "count": 101,
+  "keyed": true,
+  "cancelled": 0,
+  "nokey": 1
  },
  {
   "id": "ukpsc_je_2023_b5de17",
@@ -1209,7 +1218,10 @@
   },
   "minutes": 120,
   "skipped": 24,
-  "count": 116
+  "count": 116,
+  "keyed": true,
+  "cancelled": 0,
+  "nokey": 0
  },
  {
   "id": "ukpsc_lower_pcs_2021_383370",
@@ -1221,19 +1233,25 @@
   },
   "minutes": 120,
   "skipped": 17,
-  "count": 108
+  "count": 100,
+  "keyed": true,
+  "cancelled": 8,
+  "nokey": 0
  },
  {
   "id": "ukpsc_lower_pcs_2010_befd66",
   "exam": "ukpsc_lower_pcs",
   "year": "2010",
   "title": {
-   "en": "General Aptitt'De Test",
-   "hi": "General Aptitt'De Test"
+   "en": "General Studies & General Aptitude Test",
+   "hi": "सामान्य अध्ययन एवं सामान्य अभिक्षमता परीक्षण"
   },
   "minutes": 120,
   "skipped": 32,
-  "count": 92
+  "count": 90,
+  "keyed": true,
+  "cancelled": 0,
+  "nokey": 2
  },
  {
   "id": "ukpsc_upper_pcs_2025_128d9c",
@@ -1245,7 +1263,10 @@
   },
   "minutes": 120,
   "skipped": 14,
-  "count": 76
+  "count": 75,
+  "keyed": true,
+  "cancelled": 1,
+  "nokey": 0
  },
  {
   "id": "ukpsc_upper_pcs_2025_e3b5bb",
@@ -1257,19 +1278,25 @@
   },
   "minutes": 120,
   "skipped": 10,
-  "count": 72
+  "count": 72,
+  "keyed": true,
+  "cancelled": 0,
+  "nokey": 0
  },
  {
   "id": "ukpsc_upper_pcs_2025_cbbf8c_p2",
   "exam": "ukpsc_upper_pcs",
   "year": "2025",
   "title": {
-   "en": "Question paper",
-   "hi": "प्रश्नपत्र"
+   "en": "General Studies",
+   "hi": "सामान्य अध्ययन"
   },
-  "minutes": null,
+  "minutes": 120,
   "skipped": 4,
-  "count": 91
+  "count": 87,
+  "keyed": true,
+  "cancelled": 2,
+  "nokey": 2
  },
  {
   "id": "ukpsc_upper_pcs_2024_dba786",
@@ -1281,7 +1308,10 @@
   },
   "minutes": 120,
   "skipped": 19,
-  "count": 66
+  "count": 65,
+  "keyed": true,
+  "cancelled": 1,
+  "nokey": 0
  },
  {
   "id": "ukpsc_upper_pcs_2024_b2a801",
@@ -1293,7 +1323,10 @@
   },
   "minutes": 120,
   "skipped": 10,
-  "count": 132
+  "count": 126,
+  "keyed": true,
+  "cancelled": 6,
+  "nokey": 0
  },
  {
   "id": "ukpsc_upper_pcs_2021_dbc29b",
@@ -1305,7 +1338,10 @@
   },
   "minutes": 120,
   "skipped": 27,
-  "count": 54
+  "count": 45,
+  "keyed": true,
+  "cancelled": 0,
+  "nokey": 9
  },
  {
   "id": "ukpsc_upper_pcs_2021_6aa03c",
@@ -1317,7 +1353,10 @@
   },
   "minutes": 120,
   "skipped": 12,
-  "count": 122
+  "count": 118,
+  "keyed": true,
+  "cancelled": 4,
+  "nokey": 0
  },
  {
   "id": "ukpsc_upper_pcs_2012_508c0c_p1",
@@ -1329,19 +1368,25 @@
   },
   "minutes": 120,
   "skipped": 10,
-  "count": 113
+  "count": 110,
+  "keyed": true,
+  "cancelled": 0,
+  "nokey": 3
  },
  {
   "id": "ukpsc_upper_pcs_2012_508c0c_p2",
   "exam": "ukpsc_upper_pcs",
   "year": "2012",
   "title": {
-   "en": "Question paper",
-   "hi": "प्रश्नपत्र"
+   "en": "General Aptitude Test (Paper II)",
+   "hi": "सामान्य अभिक्षमता परीक्षण (प्रश्नपत्र II)"
   },
-  "minutes": null,
+  "minutes": 120,
   "skipped": 19,
-  "count": 51
+  "count": 47,
+  "keyed": true,
+  "cancelled": 0,
+  "nokey": 4
  },
  {
   "id": "ukpsc_upper_pcs_2010_da720c_p1",
@@ -1353,7 +1398,10 @@
   },
   "minutes": 120,
   "skipped": 19,
-  "count": 85
+  "count": 78,
+  "keyed": true,
+  "cancelled": 0,
+  "nokey": 7
  },
  {
   "id": "uksssc_forest_guard_2022_1146ed",
@@ -1365,7 +1413,10 @@
   },
   "minutes": 120,
   "skipped": 2,
-  "count": 91
+  "count": 89,
+  "keyed": true,
+  "cancelled": 2,
+  "nokey": 0
  },
  {
   "id": "uksssc_graduate_2022_feef05",
@@ -1377,7 +1428,10 @@
   },
   "minutes": 120,
   "skipped": 3,
-  "count": 92
+  "count": 88,
+  "keyed": true,
+  "cancelled": 4,
+  "nokey": 0
  },
  {
   "id": "uksssc_inter_group_c_2022_d12c25",
@@ -1389,6 +1443,9 @@
   },
   "minutes": 120,
   "skipped": 3,
-  "count": 96
+  "count": 90,
+  "keyed": true,
+  "cancelled": 0,
+  "nokey": 6
  }
 ]

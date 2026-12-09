@@ -85,7 +85,7 @@ Installs matter most. Each install is worth about **₹6**. Paid promotion on Go
 
 - Google Play account: one-time $25.
 - Firebase free tier covers sign-in, rankings, notices and hosting for the news capsule at this size.
-- No server bills. The nightly capsule runs on your Mac.
+- No server bills. The hourly news capsule runs on your Mac.
 - Your time for content updates, support and promotion.
 - Before launch: a proper signing key and an app bundle for Play Store, privacy policy, and the Data Safety form (it must mention ads once they are added).
 

@@ -267,6 +267,47 @@ class Running(unittest.TestCase):
         self.assertEqual(code, 0)
         pub.assert_not_called()
 
+    def run_main_with_previous(self, items, previous, state, argv):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(c, "SITE_DIR", Path(tmp)), mock.patch.object(c, "OUT", Path(tmp) / "capsule.json"), \
+                mock.patch.object(c, "STATE", Path(tmp) / "state.json"), \
+                mock.patch.object(c, "gather", return_value=(items, [])), \
+                mock.patch.object(c, "previous_capsule", return_value=previous), \
+                mock.patch("digest.gather_office_evidence", return_value={}), \
+                mock.patch("digest.add_daily_sections", return_value=[]) as daily, \
+                mock.patch.object(c, "publish"):
+            (Path(tmp) / "state.json").write_text(json.dumps(state))
+            code = c.main(argv)
+            written = json.loads((Path(tmp) / "capsule.json").read_text(encoding="utf-8"))
+            saved = json.loads((Path(tmp) / "state.json").read_text())
+            return code, written, daily, saved
+
+    def test_later_runs_the_same_day_keep_the_rolling_sections(self):
+        fresh = [dict(i, published=datetime.now(c.IST) - timedelta(hours=2)) for i in self.good_items()]
+        previous = {"sections": {"landmark": {"title": {}, "items": [{"id": "x"}]}}, "whos_who": [{"key": "cm"}]}
+        code, written, daily, _ = self.run_main_with_previous(
+            fresh, previous, {"sections_for": c.today_ist()}, ["--publish"])
+        self.assertEqual(code, 0)
+        daily.assert_not_called()
+        self.assertEqual(written["sections"], previous["sections"])
+        self.assertEqual(written["whos_who"], previous["whos_who"])
+
+    def test_the_first_run_of_a_day_updates_the_rolling_sections(self):
+        fresh = [dict(i, published=datetime.now(c.IST) - timedelta(hours=2)) for i in self.good_items()]
+        previous = {"sections": {}, "whos_who": []}
+        code, _, daily, saved = self.run_main_with_previous(
+            fresh, previous, {"sections_for": "2000-01-01"}, ["--publish"])
+        self.assertEqual(code, 0)
+        daily.assert_called_once()
+        self.assertEqual(saved["sections_for"], c.today_ist())
+
+    def test_reset_sections_always_rebuilds_them(self):
+        fresh = [dict(i, published=datetime.now(c.IST) - timedelta(hours=2)) for i in self.good_items()]
+        previous = {"sections": {"a": {}}, "whos_who": [{"key": "cm"}]}
+        _, _, daily, _ = self.run_main_with_previous(
+            fresh, previous, {"sections_for": c.today_ist()}, ["--reset-sections"])
+        daily.assert_called_once()
+
     def test_if_stale_skips_when_already_published_today(self):
         with tempfile.TemporaryDirectory() as tmp:
             state = Path(tmp) / "state.json"

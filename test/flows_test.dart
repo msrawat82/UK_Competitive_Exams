@@ -574,7 +574,7 @@ void main() {
         (tester) async {
       await pumpApp(tester, lang: AppLang.hi);
       expect(find.text('उत्तराखंड परीक्षा साथी'), findsWidgets);
-      expect(find.text('One app for every Uttarakhand exam'), findsNothing);
+      expect(find.text('Your selection starts here'), findsNothing);
     });
 
     testWidgets('a mock test in Hindi uses Hindi buttons and labels',

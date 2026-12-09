@@ -113,6 +113,46 @@ class Strings {
       'आपने {n} में से {a} प्रश्न हल किए। आधिकारिक उत्तर कुंजी अभी ऐप में नहीं है, इसलिए अंक नहीं दिए गए। आपके उत्तर सहेजे रहेंगे; कुंजी जुड़ने पर परिणाम दिखेगा।'
     ],
     'pyq_restart': ['Clear my answers', 'मेरे उत्तर हटाएँ'],
+    'tab_pyq': ['Past Papers', 'पिछले प्रश्नपत्र'],
+    'pyq_keyed_note': [
+      'Real papers with the official answers. Answer each question, then tap Finish to see your marks and every right answer. Questions the commission cancelled, or that have no answer key, are left out. Some words may be misread from the printed paper; check the official paper if something looks wrong.',
+      'आधिकारिक उत्तरों के साथ वास्तविक प्रश्नपत्र। हर प्रश्न हल करें, फिर समाप्त दबाकर अपने अंक और सही उत्तर देखें। आयोग द्वारा रद्द किए गए या बिना उत्तर कुंजी वाले प्रश्न छोड़ दिए गए हैं। मुद्रित प्रश्नपत्र से कुछ शब्द गलत पढ़े जा सकते हैं; कुछ गलत लगे तो आधिकारिक प्रश्नपत्र देखें।'
+    ],
+    'pyq_marking': [
+      'Marking: +{c} for a right answer, −{w} for a wrong answer.',
+      'अंकन: सही उत्तर पर +{c}, गलत उत्तर पर −{w}।'
+    ],
+    'pyq_left_out': [
+      '{n} questions left out (cancelled or no key)',
+      '{n} प्रश्न शामिल नहीं (रद्द या कुंजी नहीं)'
+    ],
+    'pyq_best': ['Best: {m} / {t}', 'सर्वश्रेष्ठ: {m} / {t}'],
+    'pyq_see_score': ['Finish and see score', 'समाप्त करें और अंक देखें'],
+    'pyq_confirm_title': ['Finish this paper?', 'यह प्रश्नपत्र समाप्त करें?'],
+    'pyq_confirm_body': [
+      'You have answered {a} of {n} questions. Finish and see your score?',
+      'आपने {n} में से {a} प्रश्न हल किए हैं। समाप्त करके अंक देखें?'
+    ],
+    'pyq_keep_going': ['Keep going', 'जारी रखें'],
+    'pyq_result_title': ['Your result', 'आपका परिणाम'],
+    'pyq_marks': ['Marks', 'अंक'],
+    'pyq_marks_of': ['{m} out of {t}', '{t} में से {m}'],
+    'pyq_correct': ['Right', 'सही'],
+    'pyq_wrong': ['Wrong', 'गलत'],
+    'pyq_unattempted': ['Not attempted', 'हल नहीं किए'],
+    'pyq_accuracy': ['Accuracy {p}%', 'सटीकता {p}%'],
+    'pyq_review': ['Review every question', 'हर प्रश्न देखें'],
+    'pyq_filter_all': ['All', 'सभी'],
+    'pyq_filter_wrong': ['Wrong', 'गलत'],
+    'pyq_filter_skipped': ['Not attempted', 'हल नहीं किए'],
+    'pyq_your_answer': ['Your answer', 'आपका उत्तर'],
+    'pyq_right_answer': ['Correct answer', 'सही उत्तर'],
+    'pyq_try_again': ['Try again', 'फिर से हल करें'],
+    'pyq_all_papers': ['All papers', 'सभी प्रश्नपत्र'],
+    'pyq_nothing_here': [
+      'No questions in this view.',
+      'इस सूची में कोई प्रश्न नहीं।'
+    ],
     'pyq_load_error': [
       'This paper could not be opened.',
       'यह प्रश्नपत्र खुल नहीं सका।'
@@ -214,8 +254,8 @@ class Strings {
     ],
     'news_head': ['Today\'s headlines', 'आज की सुर्खियाँ'],
     'news_updated': [
-      'Updated {t}. Collected automatically from news publishers every night.',
-      '{t} को अद्यतन। समाचार प्रकाशकों से हर रात अपने-आप संकलित।'
+      'Updated {t}. Collected automatically from news publishers every hour (8 AM to 11 PM).',
+      '{t} को अद्यतन। समाचार प्रकाशकों से हर घंटे (सुबह 8 से रात 11 बजे तक) अपने-आप संकलित।'
     ],
     'news_state': ['Uttarakhand', 'उत्तराखंड'],
     'news_india': ['India: key national news', 'भारत: प्रमुख राष्ट्रीय समाचार'],
@@ -252,8 +292,8 @@ class Strings {
     'news_curated': ['Curated notes and quiz', 'चुने हुए नोट्स व क्विज़'],
     'news_read': ['Read at the publisher', 'प्रकाशक के पेज पर पढ़ें'],
     'ca_live_intro': [
-      'These sections are checked against the news every night. When there is nothing new, the last items stay. Last checked {t}. Confirm important facts in an official source.',
-      'ये खंड हर रात समाचारों से जाँचे जाते हैं। कुछ नया न हो तो पिछली प्रविष्टियाँ बनी रहती हैं। अंतिम जाँच: {t}। ज़रूरी तथ्य आधिकारिक स्रोत से अवश्य मिलाएँ।'
+      'These sections are checked against the news every day. When there is nothing new, the last items stay. Last checked {t}. Confirm important facts in an official source.',
+      'ये खंड हर दिन समाचारों से जाँचे जाते हैं। कुछ नया न हो तो पिछली प्रविष्टियाँ बनी रहती हैं। अंतिम जाँच: {t}। ज़रूरी तथ्य आधिकारिक स्रोत से अवश्य मिलाएँ।'
     ],
     'ca_who': ['Who\'s who', 'कौन क्या है'],
     'ca_checked': ['checked {d}', '{d} को जाँचा'],
@@ -407,9 +447,10 @@ class Strings {
       'तैयारी + अंतिम समय का रिवीज़न'
     ],
     'hero_title': [
-      'One app for every Uttarakhand exam',
-      'उत्तराखंड की हर परीक्षा के लिए एक ऐप'
+      'Your selection starts here',
+      'आपका चयन यहीं से शुरू होता है'
     ],
+    'banner_stamp': ['ALWAYS READY!', 'हमेशा तैयार!'],
     'hero_subtitle': [
       'Hindi-first, made only for Uttarakhand, and works offline. Notes, real-pattern mock tests, district GK and current affairs – from day one to the night before the exam.',
       'हिंदी-प्रथम, केवल उत्तराखंड के लिए, और बिना इंटरनेट के भी। नोट्स, परीक्षा पैटर्न मॉक टेस्ट, ज़िलेवार सामान्य ज्ञान और समसामयिकी – पहले दिन से परीक्षा की पिछली रात तक।',

@@ -1,6 +1,6 @@
 #!/bin/bash
-# Run by the scheduler (see schedule.sh). Builds today's news capsule and
-# publishes it, unless today's is already published. Safe to run any time.
+# Run by the scheduler (see schedule.sh), once an hour from 8:01 AM to 11:01 PM.
+# Builds the news capsule and publishes it. Safe to run any time.
 set -u
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 LOG="$HOME/Library/Logs/exam-saathi-news.log"
@@ -14,7 +14,7 @@ export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/development/.config}"
 cd "$ROOT" || exit 1
 {
   echo "---- $(date '+%Y-%m-%d %H:%M:%S') start"
-  python3 tool/news/capsule.py --publish --if-stale "$@"
+  python3 tool/news/capsule.py --publish "$@"
   code=$?
   echo "---- $(date '+%Y-%m-%d %H:%M:%S') finished with code $code"
   exit $code

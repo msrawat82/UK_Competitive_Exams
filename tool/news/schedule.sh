@@ -1,14 +1,14 @@
 #!/bin/bash
-# Installs or removes the scheduled job that updates the news capsule every
-# night at 12:01 AM on this Mac.
+# Installs or removes the scheduled job that refreshes the news capsule every
+# hour from 8:01 AM to 11:01 PM (16 times a day) on this Mac.
 #
 #   tool/news/schedule.sh install     set it up (and run once now)
 #   tool/news/schedule.sh remove      stop and delete it
 #   tool/news/schedule.sh status      show whether it is installed and the last log lines
 #
-# The job also tries at 3, 6, 9 ... hours past midnight. Those extra tries do
-# nothing once today's capsule is published; they only matter when the Mac was
-# asleep at 12:01 AM (macOS then runs the job as soon as it wakes).
+# Every run rebuilds the headlines and publishes them. The rolling sections
+# (Who's who, Landmark events ...) still move only once a day, on the first run
+# of the day. If the Mac is asleep at a slot, macOS runs the job when it wakes.
 set -eu
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 LABEL="in.ukexamprep.newscapsule"
@@ -21,7 +21,7 @@ case "${1:-status}" in
     mkdir -p "$HOME/Library/LaunchAgents" "$(dirname "$LOG")"
     chmod +x "$ROOT/tool/news/run_nightly.sh"
     times=""
-    for h in 0 3 6 9 12 15 18 21; do
+    for h in 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23; do
       times="$times
         <dict><key>Hour</key><integer>$h</integer><key>Minute</key><integer>1</integer></dict>"
     done
@@ -44,7 +44,7 @@ case "${1:-status}" in
 PLIST_EOF
     launchctl bootout "$DOMAIN/$LABEL" 2>/dev/null || true
     launchctl bootstrap "$DOMAIN" "$PLIST"
-    echo "Installed. The news capsule now updates every night at 12:01 AM."
+    echo "Installed. The news capsule now refreshes every hour from 8:01 AM to 11:01 PM."
     echo "Log: $LOG"
     ;;
   remove)
@@ -54,7 +54,7 @@ PLIST_EOF
     ;;
   status)
     if launchctl print "$DOMAIN/$LABEL" >/dev/null 2>&1; then
-      echo "Installed: updates every night at 12:01 AM (and retries when the Mac wakes)."
+      echo "Installed: refreshes every hour from 8:01 AM to 11:01 PM (and runs when the Mac wakes)."
     else
       echo "Not installed. Run: tool/news/schedule.sh install"
     fi

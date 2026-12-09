@@ -1,0 +1,80 @@
+"""Applies tool/pyq/answer_keys.json to assets/content/pyq/ (standard library only).
+
+For every paper in the key file it replaces each question's text and options with the
+corrected text, adds the official answer ("a": 0-3), marks questions the commission
+cancelled ("x": "cancelled") or that have no key ("x": "nokey"), and updates
+index.json (count = questions that can be scored, plus "keyed", "cancelled", "nokey").
+
+Safe to run again and again.  tool/pyq/extract.py runs it after the spelling fixes, so
+`./dev.sh pyq` never loses the answers.  Create the key file with import_answers.py.
+"""
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PYQ = HERE.parent.parent / "assets" / "content" / "pyq"
+KEYS = HERE / "answer_keys.json"
+
+# Titles the scan read badly or only as "Question paper", fixed by hand from the paper itself
+# (the question numbers and subjects show which paper each is).  value = id of a paper whose
+# title is reused, minutes.
+TITLE_FROM = {
+    "ukpsc_upper_pcs_2025_cbbf8c_p2": ("ukpsc_upper_pcs_2024_b2a801", 120),  # 149 questions: General Studies
+    "ukpsc_upper_pcs_2012_508c0c_p2": ("ukpsc_upper_pcs_2024_dba786", 120),  # 99 questions: General Aptitude
+    "ukpsc_lower_pcs_2010_befd66": ("ukpsc_lower_pcs_2024_1b886d_p1", 120),  # title was read as "General Aptitt'De Test"
+}
+
+
+def main():
+    if not KEYS.exists():
+        print("answers: no answer_keys.json, nothing to apply")
+        return 0
+    keys = json.loads(KEYS.read_text(encoding="utf-8"))["papers"]
+    index_path = PYQ / "index.json"
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    by_id = {p["id"]: p for p in index}
+    titles = {}
+    for src_id, _ in TITLE_FROM.values():
+        titles[src_id] = by_id.get(src_id, {}).get("title")
+
+    applied = 0
+    for pid, qkeys in keys.items():
+        f = PYQ / f"{pid}.json"
+        if not f.exists():
+            print(f"answers: {pid} is not in the app data; skipped")
+            continue
+        paper = json.loads(f.read_text(encoding="utf-8"))
+        for q in paper["questions"]:
+            k = qkeys.get(str(q["n"]))
+            if not k:
+                continue
+            q["q"] = k["q"]
+            q["options"] = k["o"]
+            q.pop("a", None)
+            q.pop("x", None)
+            if "a" in k:
+                q["a"] = k["a"]
+            else:
+                q["x"] = k["x"]
+        if pid in TITLE_FROM:
+            src, minutes = TITLE_FROM[pid]
+            if titles.get(src):
+                paper["title"] = titles[src]
+            paper["minutes"] = paper.get("minutes") or minutes
+        scorable = sum(1 for q in paper["questions"] if "a" in q)
+        cancelled = sum(1 for q in paper["questions"] if q.get("x") == "cancelled")
+        nokey = sum(1 for q in paper["questions"] if q.get("x") == "nokey")
+        paper["keyed"] = scorable > 0
+        f.write_text(json.dumps(paper, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        row = by_id[pid]
+        row.update(title=paper["title"], minutes=paper["minutes"], count=scorable,
+                   keyed=paper["keyed"], cancelled=cancelled, nokey=nokey)
+        applied += 1
+    index_path.write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"answers: applied to {applied} papers")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

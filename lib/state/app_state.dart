@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/mock_test.dart';
 import '../data/models.dart';
 import '../data/test_session.dart';
+import '../data/pyq.dart';
 
 /// A finished mock test, saved on the device.
 class Attempt {
@@ -114,10 +115,40 @@ class AppState extends ChangeNotifier {
   static const _seenNoticesKey = 'seen_notices';
   static const _sessionsKey = 'sessions';
   static const _pyqKey = 'pyq_answers';
+  static const _pyqScoresKey = 'pyq_scores';
   static const _maxSessions = 30;
 
   // Answers chosen in previous-year papers: paper id → question number → option.
   final Map<String, Map<int, int>> _pyq = {};
+
+  // Scores of finished past papers: paper id -> latest and best score.
+  final Map<String, PyqScore> _pyqLast = {};
+  final Map<String, PyqScore> _pyqBest = {};
+
+  /// The score from the last time [paperId] was finished, if it ever was.
+  PyqScore? pyqLast(String paperId) => _pyqLast[paperId];
+
+  /// The best score (highest marks) over all finished tries of [paperId].
+  PyqScore? pyqBest(String paperId) => _pyqBest[paperId];
+
+  /// Saves the score of a finished try of a keyed paper.
+  void recordPyqScore(String paperId, PyqScore score) {
+    _pyqLast[paperId] = score;
+    final best = _pyqBest[paperId];
+    if (best == null || score.marks > best.marks) _pyqBest[paperId] = score;
+    _writePyqScores();
+    notifyListeners();
+  }
+
+  void _writePyqScores() => _prefs?.setString(
+      _pyqScoresKey,
+      jsonEncode({
+        for (final e in _pyqLast.entries)
+          e.key: {
+            'last': e.value.toJson(),
+            'best': (_pyqBest[e.key] ?? e.value).toJson(),
+          }
+      }));
 
   /// The options chosen so far in past paper [paperId] (question number → index).
   Map<int, int> pyqAnswers(String paperId) =>
@@ -392,6 +423,9 @@ class AppState extends ChangeNotifier {
   void _extraReset() {
     _pyq.clear();
     _prefs?.remove(_pyqKey);
+    _pyqLast.clear();
+    _pyqBest.clear();
+    _prefs?.remove(_pyqScoresKey);
     _sessions.clear();
     _prefs?.remove(_sessionsKey);
     _ranks.clear();
@@ -553,6 +587,21 @@ class AppState extends ChangeNotifier {
       _pyq.clear();
     }
 
+    try {
+      final raw = _text(prefs, _pyqScoresKey);
+      if (raw != null) {
+        (jsonDecode(raw) as Map<String, dynamic>).forEach((paper, v) {
+          final last = PyqScore.fromJson((v as Map)['last']);
+          final best = PyqScore.fromJson(v['best']);
+          if (last != null) _pyqLast[paper] = last;
+          if (best != null) _pyqBest[paper] = best;
+        });
+      }
+    } catch (_) {
+      _pyqLast.clear();
+      _pyqBest.clear();
+    }
+
     final savedCategory = _text(prefs, _categoryKey);
     for (final c in ReservationCategory.values) {
       if (c.name == savedCategory) _category = c;
@@ -642,7 +691,10 @@ class AppState extends ChangeNotifier {
     _attempts.removeWhere((a) => a.examId == examId);
     _sessions.removeWhere((_, s) => s.examId == examId);
     _pyq.removeWhere((id, _) => id.startsWith('${examId}_'));
+    _pyqLast.removeWhere((id, _) => id.startsWith('${examId}_'));
+    _pyqBest.removeWhere((id, _) => id.startsWith('${examId}_'));
     _writePyq();
+    _writePyqScores();
     _writeSessions();
     _saveAttempts();
     notifyListeners();

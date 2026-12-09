@@ -9,7 +9,7 @@ import '../l10n/strings.dart';
 import '../state/app_scope.dart';
 import '../state/lang_scope.dart';
 import '../widgets/engagement_widgets.dart';
-import '../widgets/himalaya_painter.dart';
+import '../widgets/selection_banner_art.dart';
 import '../widgets/ui_helpers.dart';
 import 'news_section.dart';
 import 'open_test.dart';
@@ -179,7 +179,7 @@ class _HeroBanner extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
       child: Stack(
         children: [
-          const Positioned.fill(child: HimalayaArt(mountainHeight: 238)),
+          const Positioned.fill(child: SelectionBannerArt(height: 190)),
           Padding(
             padding: const EdgeInsets.all(20),
             child: _heroContent(context, theme, pill),
@@ -231,7 +231,7 @@ class _HeroBanner extends StatelessWidget {
             pill('lang', context.t('hero_bilingual')),
           ],
         ),
-        const SizedBox(height: 213),
+        const SizedBox(height: 190),
       ],
     );
   }

@@ -306,6 +306,9 @@ def main():
         import spellfix  # noqa: PLC0415  (drops questions that did not parse cleanly, fixes OCR spelling)
 
         spellfix.main()
+        import answers  # noqa: PLC0415  (official answers and the hand-checked text, tool/pyq/answer_keys.json)
+
+        answers.main()
 
 
 def _keys(paper):

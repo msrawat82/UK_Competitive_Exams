@@ -23,8 +23,8 @@ Content tools (Python, in tool/)
 Python 3.12 with only its standard library. There are no extra Python packages for the news and question tools.
 Question generators (tool/gen/). Fact tables and formula templates generate the questions, and numeric answers are computed by code. The output is repeatable.
 Content checker (validate_content.py). Checks every question, exam and note before release.
-Nightly news capsule. Reads news feeds, drops noise, ranks stories, and keeps the “who’s who” and landmark-events sections up to date. A scheduled job on your Mac runs it at 12:01 AM.
-macOS launchd. The scheduler that triggers that nightly job.
+News capsule. Reads news feeds, drops noise, ranks stories, and keeps the “who’s who” and landmark-events sections up to date. A scheduled job on your Mac runs it every hour from 8:01 AM to 11:01 PM.
+macOS launchd. The scheduler that triggers that hourly job.
 Pillow, numpy and PyObjC. Used once to draw the app icon and the Play Store graphic.
 
 Build and test

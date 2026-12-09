@@ -77,7 +77,7 @@ It runs on Android (the main target) and in a web browser, both built from one F
 | `lib/data/` | Models, content loading, `MockTestBuilder` (picks questions for each set), scoring, past papers (`pyq.dart`) |
 | `lib/state/` | `app_state.dart` (progress, saved tests, streaks, badges, past-paper answers), `purchases.dart`, language scope |
 | `lib/l10n/strings.dart` | Every piece of app text in English and Hindi |
-| `lib/screens/` | Home, category, exam (Overview / Study / Mock Tests), subject notes, practice, mock test, result, writing (CAPF Paper II), past papers, districts, Uttarakhand corner, news, progress, saved, unlock, about |
+| `lib/screens/` | Home, category, exam (Overview / Study / Mock Tests, plus Past Papers for exams with answer keys), subject notes, practice, mock test, result, writing (CAPF Paper II), past papers, districts, Uttarakhand corner, news, progress, saved, unlock, about |
 | `lib/widgets/` | Notes renderer, option tiles, diagrams, highlight banner, scoring widgets, helpers |
 | `lib/cloud/` | Optional Firebase services and notice alerts |
 | `assets/content/exams.json` | The 25 exam modules: papers, sections, marks, timing, syllabus, career path |
@@ -90,8 +90,8 @@ It runs on Android (the main target) and in a web browser, both built from one F
 | `tool/generate_questions.py` | Runs all generators and writes the generated question files, fact-file topics and writing sets |
 | `tool/validate_content.py`, `tool/shortfall.py`, `tool/format_report.py` | Content checker, pool check, exam-style share per subject |
 | `tool/build_notes.py`, `tool/notes/` | Detailed notes |
-| `tool/pyq/` | Past-paper pipeline: `inventory.py`, `extract.py`, `titles.py`, `spell.py`, `spellfix.py`, `corrections.json` |
-| `tool/news/` | Nightly news capsule builder and its schedule |
+| `tool/pyq/` | Past-paper pipeline: `inventory.py`, `extract.py`, `titles.py`, `spell.py`, `spellfix.py`, `corrections.json`, and the answer keys (`import_answers.py`, `answers.py`, `answer_keys.json`) |
+| `tool/news/` | News capsule builder and its hourly schedule (8:01 AM to 11:01 PM) |
 | `test/`, `integration_test/` | All tests (section 6) |
 | `Previous_Year_Papers/`, `Syllabus/` | Source PDFs of past papers and syllabi (inputs only; not shipped in the app) |
 | `dist/` | Test APKs (`…-arm64-test.apk`, universal `…-test.apk`) |
@@ -113,6 +113,9 @@ It runs on Android (the main target) and in a web browser, both built from one F
   ("last 7 days": notes → practice → one mock a day → redo mistakes), Daily Challenge card, news section,
   Uttarakhand corner (districts, current affairs, recruitment alerts, official links and old papers).
 - Counts on the hero card (exams, questions, topics) come from the bundled content.
+- The hero card shows an appointment letter with an "ALWAYS READY!" stamp (`lib/widgets/selection_banner_art.dart`) under
+  the line "Your selection starts here". The earlier Himalaya banner is kept in `docs/archive/home_banner_himalaya/`
+  (picture, old screen code and restore steps); its painter is still in `lib/widgets/himalaya_painter.dart`.
 
 ### 3.2 Exam modules (25, 44 papers)
 - **Uttarakhand State (11):** UKSSSC Graduate Level, Forest Guard, Inter-level Group C; UKPSC Upper PCS (Paper I + CSAT)
@@ -164,8 +167,18 @@ multi-statement ("Which of the statements given above is/are correct?"), match L
 ### 3.6 Previous-year papers
 - Real UKPSC / UKSSSC (and other covered-exam) papers, **116 papers, about 12,170 questions**, in English and Hindi,
   on each exam's Tests tab, grouped by year.
-- One question at a time with options a–d, Previous / Next, a jump grid, Finish dialog, "clear my answers".
-  **No score** — the answers are kept on the device only; scoring waits for official answer keys.
+- One question at a time with options a–d, Previous / Next and a jump grid.
+- **Exams with official answer keys** (UKSSSC Graduate Level, UKPSC Upper PCS, UKPSC Lower PCS, UKSSSC Forest Guard,
+  UKSSSC Intermediate Level, UKPSC Forest Range Officer: 19 papers, 1,805 questions) have a fourth exam tab, **Past
+  Papers**, after Overview, Study and Mock Tests, with the papers grouped by year (newest first). Finishing a paper
+  scores it with the exam's own marking (+1 for a right answer, −0.25 for a wrong one) and shows marks, right / wrong /
+  not attempted, accuracy, and a review of every question with the correct answer. The best and the latest score are
+  saved on the device and the best is shown in the list. Questions the commission cancelled or that have no key are left
+  out of the paper (the list says how many); "Try again" clears the answers.
+- Exams whose papers have no key (Assistant Engineer, Junior Engineer, Assistant Professor, Police) keep the earlier
+  behaviour: a "Previous year papers" card on the Mock Tests tab, answers saved but not scored.
+- The answers and the hand-corrected question text come from `tool/pyq/answer_keys.json`, made from the completed
+  answer sheet by `tool/pyq/import_answers.py` and applied by `tool/pyq/answers.py` on every `./dev.sh pyq`.
 - Only exams the app covers are included. Questions that need a figure, did not parse cleanly, or could not be read are
   left out (the count of skipped questions is stored per paper).
 - Text is read by OCR; `tool/pyq/spellfix.py` corrects the common reading slips (see 4.3).
@@ -173,7 +186,7 @@ multi-statement ("Which of the statements given above is/are correct?"), match L
 ### 3.7 Uttarakhand corner
 - **District-wise GK**: a schematic map of all 13 districts, a profile for each (Census 2011 figures, places, fairs,
   institutions, most-asked facts) and a quiz per district.
-- **Current affairs**: nightly capsule (headlines, Who's who, Landmark events, Economy & schemes, Events/pilgrimage &
+- **Current affairs**: hourly capsule (headlines, Who's who, Landmark events, Economy & schemes, Events/pilgrimage &
   governance), saved for offline use; hand-checked starting items are never removed.
 - **Official links and old papers**, **recruitment alerts** (follow exams; push notifications if Firebase is set up).
 
@@ -238,7 +251,7 @@ about 190 study topics, 27 diagrams, 13 districts. Past papers add about 7 MB to
 
 ### 5.2 Honesty and safety
 - Patterns, vacancies and dates are marked as from public notices; the app tells candidates to confirm officially.
-- Past-paper answers are not scored until official keys exist; this is stated on the page.
+- Papers without an official key are not scored, and the page says so; scored papers say that cancelled and no-key questions are left out.
 - Facts must be right. The Census 2011 district figures were written from memory and need checking against the official tables.
 
 ### 5.3 Privacy and security
@@ -283,7 +296,8 @@ size (it must match the file on the Mac) and copy it again by cable or Drive.
 ---
 
 ## 7. Known limitations
-- **No answer keys** for past papers, so no scoring; some questions need figures and are left out.
+- **Past-paper answer keys exist only for six exams** (19 papers); other exams' papers are not scored. LT Grade and UTET
+  have no past papers in the app. Some questions need figures and are left out.
 - **OCR slips remain** in past papers (a stray letter inside a name or number, rare Hindi words); the original papers'
   own typos are only fixed where clearly wrong. About half the past-paper questions are in one language only.
 - Some booklets may carry the wrong "Paper I / II" label; a few papers are titled only "Question paper".
@@ -294,10 +308,11 @@ size (it must match the file on the Mac) and copy it again by cable or Drive.
 - **Census 2011 district figures** are from memory and unverified.
 - The Android build is **debug-signed** (test only). Play Store release needs a signing key, store listing, billing
   products and a Firebase project.
-- The web preview cannot buy; the news capsule needs the Mac to be on at 12:01 AM to publish.
+- The web preview cannot buy; the news capsule needs the Mac to be on to publish (hourly, 8:01 AM to 11:01 PM).
 
 ## 8. Open items / ideas not yet built
-- Official answer keys → scoring for past papers.
+- Answer keys for the other exams' past papers (Engineering, Assistant Professor, Police); past papers for LT Grade and UTET.
+- A timer for past papers (they are untimed practice today).
 - Image support for figure questions.
 - Agricultural Engineering bank; more sets for engineering papers.
 - Verify the Census figures; second review of Hindi spellings.

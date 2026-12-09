@@ -12,7 +12,7 @@
 #   ./dev.sh integration  Run the system tests on the running Android emulator
 #   ./dev.sh check     Check the content files (questions, exams, notes)
 #   ./dev.sh news      Build and publish today's news capsule now
-#   ./dev.sh news-schedule [install|remove|status]   The nightly 12:01 AM update
+#   ./dev.sh news-schedule [install|remove|status]   The hourly 8:01 AM to 11:01 PM update
 #   ./dev.sh questions Regenerate the question bank from tool/gen
 #   ./dev.sh pyq       Rebuild the previous-year papers from Previous_Year_Papers/ (slow the first time)
 set -euo pipefail
