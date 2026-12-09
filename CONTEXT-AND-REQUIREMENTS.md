@@ -175,6 +175,12 @@ multi-statement ("Which of the statements given above is/are correct?"), match L
   not attempted, accuracy, and a review of every question with the correct answer. The best and the latest score are
   saved on the device and the best is shown in the list. Questions the commission cancelled or that have no key are left
   out of the paper (the list says how many); "Try again" clears the answers.
+- **Cut-off questions fixed.** The scan reader used to take numbered statement lines inside a question ("1. Ministry of
+  Home Affairs") as new question numbers, which cut questions apart and dropped real ones. It now keeps them inside the
+  question, and `answers.py` only gives an answer to the question it was made for (checked against the original sheet text,
+  `tool/pyq/add_sources.py`). Questions that are newly recovered in keyed papers have no answer yet: they are listed in
+  `docs/pyq_answer_sheets/PYQ-Answers-Needed.xlsx` (made by `tool/pyq/export_missing.py`; merge the filled sheet back with
+  `import_answers.py --merge`). Until answered they are left out of scoring.
 - **Both languages.** Many printed papers could be read in one language only. The other language was translated (814
   questions looked at; 654 questions carry a translated text; the rest, such as Hindi grammar and English comprehension, are
   left in their own language). A translated question shows a small note, "This Hindi / English version is a translation", and
@@ -258,7 +264,7 @@ about 190 study topics, 27 diagrams, 13 districts. Past papers add about 7 MB to
 
 ### 5.2 Honesty and safety
 - Patterns, vacancies and dates are marked as from public notices; the app tells candidates to confirm officially.
-- Papers without an official key are not scored, and the page says so; scored papers say that cancelled and no-key questions are left out.
+- Only keyed papers and keyed, complete, not-cancelled questions are shipped (tool/pyq/publish.py); exams without keys show a "coming soon" message on the Past Papers tab. No notice about misread words or missing keys is shown.
 - Facts must be right. The Census 2011 district figures were written from memory and need checking against the official tables.
 
 ### 5.3 Privacy and security

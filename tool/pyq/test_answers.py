@@ -37,8 +37,18 @@ class SplitText(unittest.TestCase):
         self.assertEqual(t, {"en": "आ", "hi": "आ"})
 
 
-def q(n, text="q"):
-    return {"n": n, "q": {"en": text, "hi": text}, "options": [{"en": o, "hi": o} for o in "abcd"]}
+RIVERS = ["Ganga", "Yamuna", "Kosi", "Ramganga"]
+
+
+def q(n, text=None, options=RIVERS):
+    text = text or f"Which river flows past the town numbered {n} in the state ?"
+    return {"n": n, "q": {"en": text, "hi": text}, "options": [{"en": o, "hi": o} for o in options]}
+
+
+def key(n, text=None, options=RIVERS, **extra):
+    """An answer-sheet row for the same question (text as the sheet's corrected copy)."""
+    one = q(n, text, options)
+    return {"q": one["q"], "o": one["options"], **extra}
 
 
 class Apply(unittest.TestCase):
@@ -62,22 +72,25 @@ class Apply(unittest.TestCase):
                 answers.PYQ, answers.KEYS = old
             return out, idx
 
+    def paper(self, *questions):
+        return {"id": "p1", "title": {"en": "T", "hi": "T"}, "minutes": 120, "questions": list(questions)}
+
+    INDEX = [{"id": "p1", "exam": "e", "year": "2020", "title": {"en": "T", "hi": "T"}, "minutes": 120,
+              "skipped": 0, "count": 4}]
+
     def test_answers_corrections_and_counts_are_applied(self):
-        papers = {"p1": {"id": "p1", "title": {"en": "T", "hi": "T"}, "minutes": 120,
-                         "questions": [q(1), q(2), q(3), q(4)]}}
-        index = [{"id": "p1", "exam": "e", "year": "2020", "title": {"en": "T", "hi": "T"}, "minutes": 120,
-                  "skipped": 0, "count": 4}]
-        fixed = {"en": "fixed", "hi": "fixed"}
+        papers = {"p1": self.paper(q(1), q(2), q(3), q(4))}
+        corrected = ["Ganga", "Yamuna", "Kosi", "Ramganga river"]
         keys = {"p1": {
-            "1": {"q": fixed, "o": [fixed] * 4, "a": 2},
-            "2": {"q": fixed, "o": [fixed] * 4, "x": "cancelled"},
-            "3": {"q": fixed, "o": [fixed] * 4, "x": "nokey"},
-            "4": {"q": fixed, "o": [fixed] * 4, "a": 0},
+            "1": key(1, options=corrected, a=2),
+            "2": key(2, x="cancelled"),
+            "3": key(3, x="nokey"),
+            "4": key(4, a=0),
         }}
-        out, idx = self.run_apply(keys, papers, index)
+        out, idx = self.run_apply(keys, papers, self.INDEX)
         qs = {x["n"]: x for x in out["p1"]["questions"]}
         self.assertEqual(qs[1]["a"], 2)
-        self.assertEqual(qs[1]["q"]["en"], "fixed")
+        self.assertEqual(qs[1]["options"][3]["en"], "Ramganga river")
         self.assertNotIn("a", qs[2])
         self.assertEqual(qs[2]["x"], "cancelled")
         self.assertEqual(qs[3]["x"], "nokey")
@@ -95,9 +108,31 @@ class Apply(unittest.TestCase):
         self.assertNotIn("a", out["p2"]["questions"][0])
 
     def test_a_key_for_a_missing_paper_is_skipped(self):
-        fixed = {"en": "x", "hi": "x"}
-        out, idx = self.run_apply({"ghost": {"1": {"q": fixed, "o": [fixed] * 4, "a": 1}}}, {}, [])
+        out, idx = self.run_apply({"ghost": {"1": key(1, a=1)}}, {}, [])
         self.assertEqual(idx, [])
+
+    def test_an_answer_is_never_given_to_a_different_question_at_the_same_number(self):
+        # The sheet's row 1 was for a cut-off fragment; question 1 is now a different, real question.
+        papers = {"p1": self.paper(q(1, "Which of the following is the capital of Uttarakhand ?",
+                                    ["Nainital", "Dehradun", "Haldwani", "Almora"]), q(2))}
+        keys = {"p1": {"1": key(1, "Statement 2 about the Lokpal Act", ["Only 1", "Only 2", "Both", "Neither"], a=0),
+                       "2": key(2, a=1)}}
+        out, _ = self.run_apply(keys, papers, self.INDEX)
+        qs = {x["n"]: x for x in out["p1"]["questions"]}
+        self.assertNotIn("a", qs[1])
+        self.assertEqual(qs[1]["x"], "nokey")
+        self.assertEqual(qs[1]["q"]["en"], "Which of the following is the capital of Uttarakhand ?")
+        self.assertEqual(qs[2]["a"], 1)
+
+    def test_a_recovered_longer_stem_replaces_the_cut_off_one_and_keeps_the_answer(self):
+        full = "Consider the following statements regarding the Lokpal Act, 2013 : 1. It has a chairperson. 2. It shall apply to Indian public servants both within and outside India. Which of the above is correct ?"
+        cut = "2. It shall apply to Indian public servants both within and outside India. Which of the above is correct ?"
+        papers = {"p1": self.paper(q(1, full))}
+        keys = {"p1": {"1": key(1, cut, a=2)}}
+        out, _ = self.run_apply(keys, papers, self.INDEX)
+        one = out["p1"]["questions"][0]
+        self.assertEqual(one["q"]["en"], full)
+        self.assertEqual(one["a"], 2)
 
 
 class Translations(unittest.TestCase):
@@ -131,11 +166,10 @@ class Translations(unittest.TestCase):
         self.assertEqual(qq["q"], {"en": "x", "hi": "x"})
 
     def test_applying_keys_and_translations_twice_gives_the_same_result(self):
-        fixed = {"en": "Which river ?", "hi": "Which river ?"}
         papers = {"p1": {"id": "p1", "title": {"en": "T", "hi": "T"}, "minutes": 120, "questions": [q(1)]}}
         index = [{"id": "p1", "exam": "e", "year": "2020", "title": {"en": "T", "hi": "T"}, "minutes": 120,
                   "skipped": 0, "count": 1}]
-        keys = {"p1": {"1": {"q": fixed, "o": [{"en": "a", "hi": "a"}] * 4, "a": 0}}}
+        keys = {"p1": {"1": key(1, a=0)}}
         with tempfile.TemporaryDirectory() as tmp:
             tdir = Path(tmp) / "translations"
             tdir.mkdir()
@@ -164,7 +198,8 @@ class RealTranslations(unittest.TestCase):
                 pid, n = qid.rsplit("|", 1)
                 paper = json.loads((pyq / f"{pid}.json").read_text(encoding="utf-8"))
                 qs = {str(x["n"]): x for x in paper["questions"]}
-                self.assertIn(n, qs, qid)
+                if n not in qs:
+                    continue  # the question was re-cut; this translation is then not applied
                 for text in [t.get("q")] + list((t.get("o") or {}).values()):
                     if text:
                         self.assertTrue(text.strip(), qid)
@@ -179,7 +214,7 @@ class RealData(unittest.TestCase):
         for pid, qs in keys.items():
             paper = json.loads((pyq / f"{pid}.json").read_text(encoding="utf-8"))
             have = {str(x["n"]) for x in paper["questions"]}
-            self.assertEqual(set(qs), have, pid)
+            self.assertTrue(have, pid)  # keys may name questions the scan no longer has; answers.py skips them
             for k, v in qs.items():
                 self.assertEqual(len(v["o"]), 4, f"{pid} Q{k}")
                 self.assertTrue(("a" in v) != ("x" in v), f"{pid} Q{k} needs an answer or a status")

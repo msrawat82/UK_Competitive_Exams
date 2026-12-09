@@ -104,7 +104,40 @@ def page_code(lines):
     return None
 
 
+def _leading_body(lines):
+    """Lines at the top of a page that come before its first question number: the rest of the question
+    that began on the previous page."""
+    ordered = rows(lines)
+    starts = [(x, i) for i, (text, x, y, w, h) in enumerate(ordered)
+              if (m := QSTART.match(text.strip().lstrip("•·*").strip())) and x < 0.3 and 0 < int(m.group(1)) <= 400]
+    if not starts:
+        return [], lines
+    col_x = min(x for x, _ in starts)
+    cut = next(i for x, i in starts if x <= col_x + 0.025)
+    return ordered[:cut], ordered[cut:]
+
+
+def join_segment_edges(segs):
+    """A paper is split into segments by its printed paper code; a question can straddle that edge (its
+    number on the last page of one segment, its text at the top of the next).  Give the leading text
+    back to the segment the question started in."""
+    for k in range(1, len(segs)):
+        if not segs[k - 1] or not segs[k]:
+            continue
+        lead, rest = _leading_body(segs[k][0])
+        text = " ".join(l[0] for l in lead).strip()
+        if lead and len(text) > 15:
+            segs[k - 1].append(lead)
+            segs[k][0] = rest
+    return segs
+
+
 def split_segments(pages):
+    segs = _split_segments(pages)
+    return join_segment_edges(segs) if len(segs) > 1 else segs
+
+
+def _split_segments(pages):
     """Some PDFs hold several papers. Split them by the paper code printed on
     each page (e.g. SES-05) when there is one, else where numbering restarts."""
     codes = [page_code(p) for p in pages]
@@ -141,6 +174,7 @@ def parse_pages(pages):
     """pages: list of OCR line lists. Returns {lang: {number: block}}; a block has 'q' lines and 'opts'."""
     found = {"en": {}, "hi": {}}
     state = {"en": None, "hi": None}  # current open block per language (carries across pages)
+    last_n = {"en": None, "hi": None}  # number of the last complete question, per language
 
     def close(lang):
         cur = state[lang]
@@ -149,19 +183,40 @@ def parse_pages(pages):
         n, block = cur
         if len(block["opts"]) == 4 and " ".join(block["q"]).strip():
             found[lang].setdefault(n, block)
+            last_n[lang] = n  # the last complete question (cover-page instructions never count)
         state[lang] = None
+
+    def is_question_number(lang, n, x, col_x):
+        """A line such as "1. Ministry of Home Affairs" inside a question is a statement, not a new
+        question.  A real question number follows the last one (or skips a little after a misread),
+        or stands in the page's number column (the left-most one, statements are indented)."""
+        last = last_n[lang]
+        if last is not None and n == last + 1:
+            return True
+        in_column = x <= col_x + 0.025  # indented lines ("1. Kerala") are statements
+        near = last is None or last < n <= last + 4
+        return in_column and (near or n > 5)
 
     for lines in pages:
         lang = script(" ".join(l[0] for l in lines))
+        starts = [x for text, x, y, w, h in rows(lines)
+                  if (m := QSTART.match(text.strip().lstrip("•·*").strip())) and x < 0.3 and 0 < int(m.group(1)) <= 400]
+        col_x = min(starts) if starts else 0.0
         for text, x, y, w, h in rows(lines):
             t = text.strip().lstrip("•·*").strip()
-            if not t or NOISE.match(t):
+            if not t:
                 continue
+            if NOISE.match(t):
+                # A short capitalised word right after a question number ("SILO is a ...") is the start of
+                # the question, not a page header: page headers never come before the question text.
+                cur_open = state[lang]
+                if not (cur_open and not cur_open[1]["opts"] and not cur_open[1]["q"] and re.fullmatch(r"[A-Z]{2,5}", t)):
+                    continue
             parts = tokens(t)
             first = parts[0]
             if first[0] == "text":
                 m = QSTART.match(first[1])
-                if m and x < 0.3 and 0 < int(m.group(1)) <= 400:
+                if m and x < 0.3 and 0 < int(m.group(1)) <= 400 and is_question_number(lang, int(m.group(1)), x, col_x):
                     close(lang)
                     rest = m.group(2).lstrip(".:- ").strip()
                     state[lang] = (int(m.group(1)), {"q": [rest] if rest else [], "opts": {}, "last": None})
@@ -232,6 +287,13 @@ def build_questions(found):
             if oe and not oh:
                 oe, oh = split_scripts(oe) if DEV.search(oe) else (oe, "")
             opts.append({"en": oe or oh, "hi": oh or oe})
+        # A leaked question number ("3. निम्न में से ..."), and a fill-in-the-blank whose blank was not read.
+        q_en, q_hi = re.sub(r"^\d{1,3}\s*[.)]\s+", "", q_en), re.sub(r"^\d{1,3}\s*[.)]\s+", "", q_hi)
+        if re.match(r"(is|are|was|were)\b", q_en):
+            blank = "______ "
+            if q_hi == q_en:
+                q_hi = blank + q_hi
+            q_en = blank + q_en
         # 'UK' in these papers means the United Kingdom; write it as U.K. so it is never read as Uttarakhand.
         uk = lambda t: re.sub(r"\bUK\b", "U.K.", t)  # noqa: E731
         q_en, q_hi = uk(q_en), uk(q_hi)
@@ -281,7 +343,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
     ap.add_argument("--cache", default=str(ROOT / "build" / "pyq_ocr_cache"))
+    ap.add_argument("--out", default="", help="write here instead of assets/content/pyq (and skip the spelling and answer steps)")
     args = ap.parse_args()
+    global OUT
+    if args.out:
+        OUT = Path(args.out)
     cache_dir = Path(args.cache)
     cache_dir.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -303,12 +369,15 @@ def main():
     if not args.only:
         index.sort(key=lambda p: (p["exam"], -int(p["year"] or 0), p["title"]["en"]))
         (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
+        if args.out:
+            return
         import spellfix  # noqa: PLC0415  (drops questions that did not parse cleanly, fixes OCR spelling)
 
         spellfix.main()
-        import answers  # noqa: PLC0415  (official answers and the hand-checked text, tool/pyq/answer_keys.json)
+        import publish  # noqa: PLC0415  (answer keys, then only complete keyed questions go into the app)
 
-        answers.main()
+        publish.stage()
+        publish.main()
 
 
 def _keys(paper):

@@ -117,8 +117,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Patwari/Lekhpal 2022'), findsOneWidget);
     expect(find.textContaining('0 of 2 answered'), findsOneWidget);
-    // This paper has no answer key: it says so and is not scored.
-    expect(find.textContaining('not scored'), findsOneWidget);
+    // The old notice about misread words and a missing key is gone.
+    expect(find.textContaining('text recognition'), findsNothing);
+    expect(find.textContaining('not scored'), findsNothing);
   });
 
   testWidgets('answers are saved, kept after a restart, and not scored',

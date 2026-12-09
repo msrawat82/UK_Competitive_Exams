@@ -147,6 +147,23 @@ void main() {
       }
     });
 
+    test('the app ships only keyed papers and keyed, complete questions', () {
+      expect(keyed.length, index.length, reason: 'a paper without a key');
+      for (final p in index) {
+        final paper =
+            jsonDecode(File('${dir.path}/${p['id']}.json').readAsStringSync())
+                as Map<String, dynamic>;
+        for (final q
+            in (paper['questions'] as List).cast<Map<String, dynamic>>()) {
+          expect(q['a'], isNotNull, reason: '${p['id']} Q${q['n']} has no key');
+          expect(q['x'], isNull, reason: '${p['id']} Q${q['n']}');
+          final stem = (q['q']['en'] as String).trim();
+          expect(RegExp(r'^[a-z]|^\d{1,3}\s*[.)]\s').hasMatch(stem), isFalse,
+              reason: '${p['id']} Q${q['n']} starts mid-sentence: $stem');
+        }
+      }
+    });
+
     test('every keyed paper is consistent with its index entry', () {
       for (final info in keyed) {
         final paper = jsonDecode(
@@ -181,7 +198,7 @@ void main() {
         expect(info['count'], scorable, reason: '${info['id']} count');
         expect(info['cancelled'] ?? 0, cancelled, reason: '${info['id']}');
         expect(info['nokey'] ?? 0, noKey, reason: '${info['id']}');
-        expect(scorable, greaterThan(40), reason: '${info['id']} is too small');
+        expect(scorable, greaterThan(25), reason: '${info['id']} is too small');
       }
     });
 
@@ -315,7 +332,7 @@ void main() {
       expect(y22, lessThan(y19));
       expect(find.text('Patwari 2022'), findsOneWidget);
       expect(find.textContaining('3 questions'), findsWidgets);
-      expect(find.textContaining('2 questions left out'), findsOneWidget);
+      expect(find.textContaining('left out'), findsNothing);
       expect(find.textContaining('Marking: +1 for a right answer'),
           findsOneWidget);
     });
@@ -345,8 +362,7 @@ void main() {
       await tester.ensureVisible(find.byType(Tab).at(3));
       await tester.tap(find.byType(Tab).at(3));
       await tester.pumpAndSettle();
-      expect(find.text('No previous year papers for this exam yet.'),
-          findsOneWidget);
+      expect(find.textContaining('coming soon'), findsOneWidget);
     });
 
     testWidgets(

@@ -85,13 +85,9 @@ class Strings {
       'Real papers of this exam to attempt in the app',
       'इस परीक्षा के वास्तविक प्रश्नपत्र, ऐप में हल करने हेतु'
     ],
-    'pyq_note': [
-      'These are the questions of the original papers, read from the printed PDFs by text recognition. Some words may be misread; check the official paper if something looks wrong. The official answer key has not been added yet, so your answers are saved but not scored. Questions that need a figure are left out.',
-      'ये मूल प्रश्नपत्रों के प्रश्न हैं, जिन्हें मुद्रित PDF से टेक्स्ट पहचान द्वारा पढ़ा गया है। कुछ शब्द गलत पढ़े जा सकते हैं; कुछ गलत लगे तो आधिकारिक प्रश्नपत्र देखें। आधिकारिक उत्तर कुंजी अभी जोड़ी नहीं गई है, इसलिए आपके उत्तर सहेजे जाते हैं पर अंक नहीं दिए जाते। चित्र वाले प्रश्न छोड़ दिए गए हैं।'
-    ],
     'pyq_none': [
-      'No previous year papers for this exam yet.',
-      'इस परीक्षा के पिछले वर्षों के प्रश्नपत्र अभी उपलब्ध नहीं हैं।'
+      'Past papers with official answer keys for this exam are coming soon.',
+      'इस परीक्षा के आधिकारिक उत्तर कुंजी वाले पिछले प्रश्नपत्र जल्द ही जोड़े जाएँगे।'
     ],
     'pyq_count': ['{n} questions', '{n} प्रश्न'],
     'pyq_answered': ['{a} of {n} answered', '{n} में से {a} हल'],
@@ -115,8 +111,8 @@ class Strings {
     'pyq_restart': ['Clear my answers', 'मेरे उत्तर हटाएँ'],
     'tab_pyq': ['Past Papers', 'पिछले प्रश्नपत्र'],
     'pyq_keyed_note': [
-      'Real papers with the official answers. Answer each question, then tap Finish to see your marks and every right answer. Questions the commission cancelled, or that have no answer key, are left out. Where the printed paper has a question in one language only, the other language is a translation (marked on the question). Some words may be misread from the printed paper; check the official paper if something looks wrong.',
-      'आधिकारिक उत्तरों के साथ वास्तविक प्रश्नपत्र। हर प्रश्न हल करें, फिर समाप्त दबाकर अपने अंक और सही उत्तर देखें। आयोग द्वारा रद्द किए गए या बिना उत्तर कुंजी वाले प्रश्न छोड़ दिए गए हैं। जहाँ मुद्रित प्रश्नपत्र में प्रश्न केवल एक भाषा में है, वहाँ दूसरी भाषा अनुवाद है (प्रश्न पर अंकित)। मुद्रित प्रश्नपत्र से कुछ शब्द गलत पढ़े जा सकते हैं; कुछ गलत लगे तो आधिकारिक प्रश्नपत्र देखें।'
+      'Real papers with the official answers. Answer each question, then tap Finish to see your marks and every right answer. Where the printed paper has a question in one language only, the other language is a translation (marked on the question).',
+      'आधिकारिक उत्तरों के साथ वास्तविक प्रश्नपत्र। हर प्रश्न हल करें, फिर समाप्त दबाकर अपने अंक और सही उत्तर देखें। जहाँ मुद्रित प्रश्नपत्र में प्रश्न केवल एक भाषा में है, वहाँ दूसरी भाषा अनुवाद है (प्रश्न पर अंकित)।'
     ],
     'pyq_translated_en': [
       'This English version is a translation; the printed paper has this question in Hindi only.',
@@ -129,10 +125,6 @@ class Strings {
     'pyq_marking': [
       'Marking: +{c} for a right answer, −{w} for a wrong answer.',
       'अंकन: सही उत्तर पर +{c}, गलत उत्तर पर −{w}।'
-    ],
-    'pyq_left_out': [
-      '{n} questions left out (cancelled or no key)',
-      '{n} प्रश्न शामिल नहीं (रद्द या कुंजी नहीं)'
     ],
     'pyq_best': ['Best: {m} / {t}', 'सर्वश्रेष्ठ: {m} / {t}'],
     'pyq_see_score': ['Finish and see score', 'समाप्त करें और अंक देखें'],

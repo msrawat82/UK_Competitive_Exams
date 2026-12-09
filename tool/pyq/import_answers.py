@@ -38,7 +38,9 @@ def split_bilingual(text, was_bilingual):
     return {"en": text, "hi": text}
 
 
-def main(path):
+def main(path, merge=False):
+    """merge=True adds the rows of a partial sheet (e.g. the questions that still needed an answer)
+    to the existing answer_keys.json instead of replacing it."""
     from openpyxl import load_workbook
 
     wb = load_workbook(path, data_only=True)
@@ -49,7 +51,7 @@ def main(path):
         d = json.loads(f.read_text(encoding="utf-8"))
         originals[d["id"]] = {q["n"]: q for q in d["questions"]}
 
-    papers = {}
+    papers = json.loads(OUT.read_text(encoding="utf-8"))["papers"] if merge and OUT.exists() else {}
     stats = {"A": 0, "B": 0, "C": 0, "D": 0, "cancelled": 0, "nokey": 0}
     for ws in wb.worksheets:
         if ws.title in ("How to fill", "Index", "Audit log"):
@@ -82,6 +84,10 @@ def main(path):
                 stats["nokey"] += 1
             if r[7]:
                 entry["note"] = str(r[7])
+            if merge:
+                norm = lambda t: re.sub(r"[^a-z0-9\u0900-\u097f]", "", (t or "").lower())  # noqa: E731
+                entry["src"] = {"q": norm(orig["q"]["en"] + orig["q"]["hi"])[:300],
+                                "o": norm("".join(o["en"] + o["hi"] for o in orig["options"]))[:400]}
             papers.setdefault(pid, {})[str(n)] = entry
 
     OUT.write_text(json.dumps({"version": 1, "papers": papers}, ensure_ascii=False, indent=0), encoding="utf-8")
@@ -89,6 +95,7 @@ def main(path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    args = [a for a in sys.argv[1:] if a != "--merge"]
+    if len(args) != 1:
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(args[0], merge="--merge" in sys.argv)

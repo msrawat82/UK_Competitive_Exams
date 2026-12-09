@@ -1,929 +1,5 @@
 [
  {
-  "id": "uk_police_constable_2021_7c62ec",
-  "exam": "uk_police_constable",
-  "year": "2021",
-  "title": {
-   "en": "Hindi, General Knowledge & Uttarakhand",
-   "hi": "हिंदी, सामान्य ज्ञान एवं उत्तराखंड"
-  },
-  "minutes": null,
-  "skipped": 5,
-  "count": 90
- },
- {
-  "id": "uk_police_si_2024_7161b0",
-  "exam": "uk_police_si",
-  "year": "2024",
-  "title": {
-   "en": "General Science & Mathematical Ability",
-   "hi": "सामान्य विज्ञान एवं गणितीय योग्यता"
-  },
-  "minutes": 120,
-  "skipped": 8,
-  "count": 86
- },
- {
-  "id": "uk_police_si_2024_5f61e3",
-  "exam": "uk_police_si",
-  "year": "2024",
-  "title": {
-   "en": "Hindi, General Knowledge & Uttarakhand",
-   "hi": "हिंदी, सामान्य ज्ञान एवं उत्तराखंड"
-  },
-  "minutes": 180,
-  "skipped": 5,
-  "count": 242
- },
- {
-  "id": "ukpsc_ae_2021_f2a6bf",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Agricultural Engineering",
-   "hi": "कृषि इंजीनियरी"
-  },
-  "minutes": 180,
-  "skipped": 8,
-  "count": 164
- },
- {
-  "id": "ukpsc_ae_2021_5ffaf3",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Agricultural Engineering – Paper I",
-   "hi": "कृषि इंजीनियरी – प्रश्नपत्र I"
-  },
-  "minutes": 180,
-  "skipped": 9,
-  "count": 140
- },
- {
-  "id": "ukpsc_ae_2021_b70d87",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Agricultural Engineering – Paper II",
-   "hi": "कृषि इंजीनियरी – प्रश्नपत्र II"
-  },
-  "minutes": 180,
-  "skipped": 3,
-  "count": 170
- },
- {
-  "id": "ukpsc_ae_2021_c1e725",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Agricultural Engineering – Paper II – Booklet 2",
-   "hi": "कृषि इंजीनियरी – प्रश्नपत्र II – पुस्तिका 2"
-  },
-  "minutes": 180,
-  "skipped": 6,
-  "count": 142
- },
- {
-  "id": "ukpsc_ae_2021_261fa9",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Civil Engineering – Paper I",
-   "hi": "सिविल इंजीनियरी – प्रश्नपत्र I"
-  },
-  "minutes": 180,
-  "skipped": 21,
-  "count": 125
- },
- {
-  "id": "ukpsc_ae_2021_a4438b",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Civil Engineering – Paper I – Booklet 2",
-   "hi": "सिविल इंजीनियरी – प्रश्नपत्र I – पुस्तिका 2"
-  },
-  "minutes": 180,
-  "skipped": 15,
-  "count": 149
- },
- {
-  "id": "ukpsc_ae_2021_c95f55",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Civil Engineering – Paper I – Booklet 3",
-   "hi": "सिविल इंजीनियरी – प्रश्नपत्र I – पुस्तिका 3"
-  },
-  "minutes": 180,
-  "skipped": 26,
-  "count": 126
- },
- {
-  "id": "ukpsc_ae_2021_8d4e34",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Civil Engineering – Paper II",
-   "hi": "सिविल इंजीनियरी – प्रश्नपत्र II"
-  },
-  "minutes": 180,
-  "skipped": 8,
-  "count": 147
- },
- {
-  "id": "ukpsc_ae_2021_5fb7e2_p2",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Electrical Engineering",
-   "hi": "विद्युत इंजीनियरी"
-  },
-  "minutes": null,
-  "skipped": 11,
-  "count": 51
- },
- {
-  "id": "ukpsc_ae_2021_324a47",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Electrical Engineering – Paper I",
-   "hi": "विद्युत इंजीनियरी – प्रश्नपत्र I"
-  },
-  "minutes": 180,
-  "skipped": 25,
-  "count": 88
- },
- {
-  "id": "ukpsc_ae_2021_0c1c75",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Electrical Engineering – Paper II",
-   "hi": "विद्युत इंजीनियरी – प्रश्नपत्र II"
-  },
-  "minutes": 180,
-  "skipped": 18,
-  "count": 130
- },
- {
-  "id": "ukpsc_ae_2021_5fb7e2_p1",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Electrical Engineering – Paper II – Booklet 2",
-   "hi": "विद्युत इंजीनियरी – प्रश्नपत्र II – पुस्तिका 2"
-  },
-  "minutes": 180,
-  "skipped": 13,
-  "count": 111
- },
- {
-  "id": "ukpsc_ae_2021_bd4a22",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Electrical Engineering – Paper II – Booklet 3",
-   "hi": "विद्युत इंजीनियरी – प्रश्नपत्र II – पुस्तिका 3"
-  },
-  "minutes": 180,
-  "skipped": 18,
-  "count": 145
- },
- {
-  "id": "ukpsc_ae_2021_7e4c9d",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "General English",
-   "hi": "सामान्य अंग्रेज़ी"
-  },
-  "minutes": 120,
-  "skipped": 19,
-  "count": 42
- },
- {
-  "id": "ukpsc_ae_2021_dbc4cf",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "General English – Booklet 2",
-   "hi": "सामान्य अंग्रेज़ी – पुस्तिका 2"
-  },
-  "minutes": 120,
-  "skipped": 3,
-  "count": 91
- },
- {
-  "id": "ukpsc_ae_2021_7a7027",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "General Hindi",
-   "hi": "सामान्य हिंदी"
-  },
-  "minutes": 120,
-  "skipped": 2,
-  "count": 70
- },
- {
-  "id": "ukpsc_ae_2021_fe6584",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "General Hindi – Booklet 2",
-   "hi": "सामान्य हिंदी – पुस्तिका 2"
-  },
-  "minutes": 120,
-  "skipped": 0,
-  "count": 66
- },
- {
-  "id": "ukpsc_ae_2021_215318",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "General Studies",
-   "hi": "सामान्य अध्ययन"
-  },
-  "minutes": 120,
-  "skipped": 3,
-  "count": 88
- },
- {
-  "id": "ukpsc_ae_2021_cc1952",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "General Studies – Booklet 2",
-   "hi": "सामान्य अध्ययन – पुस्तिका 2"
-  },
-  "minutes": 120,
-  "skipped": 1,
-  "count": 93
- },
- {
-  "id": "ukpsc_ae_2021_11c7a9",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Mechanical Engineering – Paper I",
-   "hi": "यांत्रिक इंजीनियरी – प्रश्नपत्र I"
-  },
-  "minutes": 180,
-  "skipped": 18,
-  "count": 141
- },
- {
-  "id": "ukpsc_ae_2021_320cb0",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Mechanical Engineering – Paper I – Booklet 2",
-   "hi": "यांत्रिक इंजीनियरी – प्रश्नपत्र I – पुस्तिका 2"
-  },
-  "minutes": 180,
-  "skipped": 15,
-  "count": 147
- },
- {
-  "id": "ukpsc_ae_2021_8089eb",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Mechanical Engineering – Paper I – Booklet 3",
-   "hi": "यांत्रिक इंजीनियरी – प्रश्नपत्र I – पुस्तिका 3"
-  },
-  "minutes": 180,
-  "skipped": 28,
-  "count": 110
- },
- {
-  "id": "ukpsc_ae_2021_5f5f03",
-  "exam": "ukpsc_ae",
-  "year": "2021",
-  "title": {
-   "en": "Mechanical Engineering – Paper II",
-   "hi": "यांत्रिक इंजीनियरी – प्रश्नपत्र II"
-  },
-  "minutes": 180,
-  "skipped": 17,
-  "count": 127
- },
- {
-  "id": "ukpsc_ae_2013_3f3b36",
-  "exam": "ukpsc_ae",
-  "year": "2013",
-  "title": {
-   "en": "Agricultu Rat Engineering Paper-I",
-   "hi": "Agricultu Rat Engineering Paper-I"
-  },
-  "minutes": 180,
-  "skipped": 10,
-  "count": 141
- },
- {
-  "id": "ukpsc_ae_2013_0c8593",
-  "exam": "ukpsc_ae",
-  "year": "2013",
-  "title": {
-   "en": "Agricultural Engineering – Paper II",
-   "hi": "कृषि इंजीनियरी – प्रश्नपत्र II"
-  },
-  "minutes": 180,
-  "skipped": 7,
-  "count": 154
- },
- {
-  "id": "ukpsc_ae_2013_c62e1f",
-  "exam": "ukpsc_ae",
-  "year": "2013",
-  "title": {
-   "en": "Civil Engineering",
-   "hi": "सिविल इंजीनियरी"
-  },
-  "minutes": 180,
-  "skipped": 11,
-  "count": 138
- },
- {
-  "id": "ukpsc_ae_2013_a00021",
-  "exam": "ukpsc_ae",
-  "year": "2013",
-  "title": {
-   "en": "Civil Engineering – Paper I",
-   "hi": "सिविल इंजीनियरी – प्रश्नपत्र I"
-  },
-  "minutes": 180,
-  "skipped": 26,
-  "count": 123
- },
- {
-  "id": "ukpsc_ae_2013_42ab91",
-  "exam": "ukpsc_ae",
-  "year": "2013",
-  "title": {
-   "en": "General English",
-   "hi": "सामान्य अंग्रेज़ी"
-  },
-  "minutes": 120,
-  "skipped": 14,
-  "count": 54
- },
- {
-  "id": "ukpsc_ae_2013_ca8ec2",
-  "exam": "ukpsc_ae",
-  "year": "2013",
-  "title": {
-   "en": "General Hindi",
-   "hi": "सामान्य हिंदी"
-  },
-  "minutes": 120,
-  "skipped": 6,
-  "count": 81
- },
- {
-  "id": "ukpsc_ae_2013_b2bc98",
-  "exam": "ukpsc_ae",
-  "year": "2013",
-  "title": {
-   "en": "General Studies",
-   "hi": "सामान्य अध्ययन"
-  },
-  "minutes": 120,
-  "skipped": 11,
-  "count": 82
- },
- {
-  "id": "ukpsc_ae_2013_0d1bbe_p1",
-  "exam": "ukpsc_ae",
-  "year": "2013",
-  "title": {
-   "en": "Mechanical Engineering – Paper I",
-   "hi": "यांत्रिक इंजीनियरी – प्रश्नपत्र I"
-  },
-  "minutes": 180,
-  "skipped": 23,
-  "count": 129
- },
- {
-  "id": "ukpsc_ae_2013_5349c6",
-  "exam": "ukpsc_ae",
-  "year": "2013",
-  "title": {
-   "en": "Mechanical Engineering – Paper II",
-   "hi": "यांत्रिक इंजीनियरी – प्रश्नपत्र II"
-  },
-  "minutes": 180,
-  "skipped": 10,
-  "count": 137
- },
- {
-  "id": "ukpsc_ae_2012_79f07d_p13",
-  "exam": "ukpsc_ae",
-  "year": "2012",
-  "title": {
-   "en": "Agricultural Engineering – Paper I",
-   "hi": "कृषि इंजीनियरी – प्रश्नपत्र I"
-  },
-  "minutes": 180,
-  "skipped": 22,
-  "count": 124
- },
- {
-  "id": "ukpsc_ae_2012_79f07d_p14",
-  "exam": "ukpsc_ae",
-  "year": "2012",
-  "title": {
-   "en": "Agricultural Engineering – Paper II",
-   "hi": "कृषि इंजीनियरी – प्रश्नपत्र II"
-  },
-  "minutes": 180,
-  "skipped": 7,
-  "count": 152
- },
- {
-  "id": "ukpsc_ae_2012_79f07d_p7",
-  "exam": "ukpsc_ae",
-  "year": "2012",
-  "title": {
-   "en": "Civil Engineering – Paper I",
-   "hi": "सिविल इंजीनियरी – प्रश्नपत्र I"
-  },
-  "minutes": 180,
-  "skipped": 23,
-  "count": 96
- },
- {
-  "id": "ukpsc_ae_2012_79f07d_p11",
-  "exam": "ukpsc_ae",
-  "year": "2012",
-  "title": {
-   "en": "Civil Engineering – Paper II",
-   "hi": "सिविल इंजीनियरी – प्रश्नपत्र II"
-  },
-  "minutes": 180,
-  "skipped": 10,
-  "count": 130
- },
- {
-  "id": "ukpsc_ae_2012_79f07d_p4",
-  "exam": "ukpsc_ae",
-  "year": "2012",
-  "title": {
-   "en": "Electrical Engineering – Paper I",
-   "hi": "विद्युत इंजीनियरी – प्रश्नपत्र I"
-  },
-  "minutes": 180,
-  "skipped": 21,
-  "count": 116
- },
- {
-  "id": "ukpsc_ae_2012_79f07d_p5",
-  "exam": "ukpsc_ae",
-  "year": "2012",
-  "title": {
-   "en": "Electrical Engineering – Paper II",
-   "hi": "विद्युत इंजीनियरी – प्रश्नपत्र II"
-  },
-  "minutes": 180,
-  "skipped": 24,
-  "count": 107
- },
- {
-  "id": "ukpsc_ae_2012_79f07d_p3",
-  "exam": "ukpsc_ae",
-  "year": "2012",
-  "title": {
-   "en": "General Hindi",
-   "hi": "सामान्य हिंदी"
-  },
-  "minutes": 120,
-  "skipped": 0,
-  "count": 72
- },
- {
-  "id": "ukpsc_ae_2012_79f07d_p1",
-  "exam": "ukpsc_ae",
-  "year": "2012",
-  "title": {
-   "en": "General Studies",
-   "hi": "सामान्य अध्ययन"
-  },
-  "minutes": 120,
-  "skipped": 8,
-  "count": 68
- },
- {
-  "id": "ukpsc_ae_2012_79f07d_p9",
-  "exam": "ukpsc_ae",
-  "year": "2012",
-  "title": {
-   "en": "Mechanical Engineering – Paper I",
-   "hi": "यांत्रिक इंजीनियरी – प्रश्नपत्र I"
-  },
-  "minutes": 180,
-  "skipped": 23,
-  "count": 112
- },
- {
-  "id": "ukpsc_ae_2012_79f07d_p10",
-  "exam": "ukpsc_ae",
-  "year": "2012",
-  "title": {
-   "en": "Mechanical Engineering – Paper II",
-   "hi": "यांत्रिक इंजीनियरी – प्रश्नपत्र II"
-  },
-  "minutes": 180,
-  "skipped": 22,
-  "count": 106
- },
- {
-  "id": "ukpsc_asst_professor_2017_40870d",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "B.Ed. (Technical) English",
-   "hi": "बी.एड. (तकनीकी) अंग्रेज़ी"
-  },
-  "minutes": 120,
-  "skipped": 3,
-  "count": 55
- },
- {
-  "id": "ukpsc_asst_professor_2017_5bc9f0",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "B.Ed. (Technical) Hindi",
-   "hi": "बी.एड. (तकनीकी) हिंदी"
-  },
-  "minutes": 120,
-  "skipped": 6,
-  "count": 73
- },
- {
-  "id": "ukpsc_asst_professor_2017_1a46bf",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "B.Ed. (Technical) Mathematics",
-   "hi": "बी.एड. (तकनीकी) गणित"
-  },
-  "minutes": 120,
-  "skipped": 2,
-  "count": 89
- },
- {
-  "id": "ukpsc_asst_professor_2017_6e2bc3",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "B.Ed. (Technical) Science",
-   "hi": "बी.एड. (तकनीकी) विज्ञान"
-  },
-  "minutes": 120,
-  "skipped": 10,
-  "count": 74
- },
- {
-  "id": "ukpsc_asst_professor_2017_319775",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "B.Ed. (Technical) Social Science",
-   "hi": "बी.एड. (तकनीकी) सामाजिक विज्ञान"
-  },
-  "minutes": 120,
-  "skipped": 5,
-  "count": 78
- },
- {
-  "id": "ukpsc_asst_professor_2017_f66e97",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "B.Sc. Home Science",
-   "hi": "बी.एससी. गृह विज्ञान"
-  },
-  "minutes": 120,
-  "skipped": 6,
-  "count": 83
- },
- {
-  "id": "ukpsc_asst_professor_2017_892410",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Bachelor In Tourism Studies",
-   "hi": "Bachelor In Tourism Studies"
-  },
-  "minutes": 120,
-  "skipped": 4,
-  "count": 88
- },
- {
-  "id": "ukpsc_asst_professor_2017_1e2763_p1",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Bachelor in Computer Application",
-   "hi": "कंप्यूटर अनुप्रयोग स्नातक (बी.सी.ए.)"
-  },
-  "minutes": 120,
-  "skipped": 8,
-  "count": 57
- },
- {
-  "id": "ukpsc_asst_professor_2017_4c69a7",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Chemistry",
-   "hi": "रसायन विज्ञान"
-  },
-  "minutes": 120,
-  "skipped": 7,
-  "count": 83
- },
- {
-  "id": "ukpsc_asst_professor_2017_2111d0",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Commerce",
-   "hi": "वाणिज्य"
-  },
-  "minutes": 120,
-  "skipped": 6,
-  "count": 80
- },
- {
-  "id": "ukpsc_asst_professor_2017_678738",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Computer Science",
-   "hi": "कंप्यूटर विज्ञान"
-  },
-  "minutes": 120,
-  "skipped": 11,
-  "count": 81
- },
- {
-  "id": "ukpsc_asst_professor_2017_c8406e",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Drawing and Painting",
-   "hi": "चित्रकला"
-  },
-  "minutes": 120,
-  "skipped": 24,
-  "count": 74
- },
- {
-  "id": "ukpsc_asst_professor_2017_2868e3",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Economics",
-   "hi": "अर्थशास्त्र"
-  },
-  "minutes": 120,
-  "skipped": 7,
-  "count": 85
- },
- {
-  "id": "ukpsc_asst_professor_2017_5bb54f",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Education",
-   "hi": "शिक्षाशास्त्र"
-  },
-  "minutes": 120,
-  "skipped": 11,
-  "count": 87
- },
- {
-  "id": "ukpsc_asst_professor_2017_3e89e3",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "English",
-   "hi": "अंग्रेज़ी"
-  },
-  "minutes": 120,
-  "skipped": 6,
-  "count": 65
- },
- {
-  "id": "ukpsc_asst_professor_2017_500e08_p1",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Geography",
-   "hi": "भूगोल"
-  },
-  "minutes": 120,
-  "skipped": 11,
-  "count": 76
- },
- {
-  "id": "ukpsc_asst_professor_2017_b793d6",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Geology",
-   "hi": "भूविज्ञान"
-  },
-  "minutes": 120,
-  "skipped": 1,
-  "count": 95
- },
- {
-  "id": "ukpsc_asst_professor_2017_76235c",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Hindi",
-   "hi": "हिंदी"
-  },
-  "minutes": 120,
-  "skipped": 3,
-  "count": 87
- },
- {
-  "id": "ukpsc_asst_professor_2017_335a33_p1",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "History",
-   "hi": "इतिहास"
-  },
-  "minutes": 120,
-  "skipped": 4,
-  "count": 94
- },
- {
-  "id": "ukpsc_asst_professor_2017_17b836_p1",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Home Science",
-   "hi": "गृह विज्ञान"
-  },
-  "minutes": 120,
-  "skipped": 5,
-  "count": 86
- },
- {
-  "id": "ukpsc_asst_professor_2017_78f947",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Mass Communication",
-   "hi": "जनसंचार"
-  },
-  "minutes": 120,
-  "skipped": 3,
-  "count": 95
- },
- {
-  "id": "ukpsc_asst_professor_2017_a2703c",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Mathematics",
-   "hi": "गणित"
-  },
-  "minutes": 120,
-  "skipped": 35,
-  "count": 47
- },
- {
-  "id": "ukpsc_asst_professor_2017_e3a735",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Music",
-   "hi": "संगीत"
-  },
-  "minutes": 120,
-  "skipped": 6,
-  "count": 88
- },
- {
-  "id": "ukpsc_asst_professor_2017_af51c6",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Physical Education",
-   "hi": "शारीरिक शिक्षा"
-  },
-  "minutes": 120,
-  "skipped": 2,
-  "count": 82
- },
- {
-  "id": "ukpsc_asst_professor_2017_1f5aa3",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Physics",
-   "hi": "भौतिकी"
-  },
-  "minutes": 120,
-  "skipped": 8,
-  "count": 69
- },
- {
-  "id": "ukpsc_asst_professor_2017_0f16d6_p1",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Political Science",
-   "hi": "राजनीति विज्ञान"
-  },
-  "minutes": 120,
-  "skipped": 5,
-  "count": 88
- },
- {
-  "id": "ukpsc_asst_professor_2017_c85ce9",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Question paper",
-   "hi": "प्रश्नपत्र"
-  },
-  "minutes": 120,
-  "skipped": 6,
-  "count": 87
- },
- {
-  "id": "ukpsc_asst_professor_2017_f6c503_p2",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Question paper – Booklet 2",
-   "hi": "प्रश्नपत्र – पुस्तिका 2"
-  },
-  "minutes": null,
-  "skipped": 3,
-  "count": 63
- },
- {
-  "id": "ukpsc_asst_professor_2017_b8eca2",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Sanskrit",
-   "hi": "संस्कृत"
-  },
-  "minutes": 120,
-  "skipped": 1,
-  "count": 69
- },
- {
-  "id": "ukpsc_asst_professor_2017_9c57d6",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Sociology",
-   "hi": "समाजशास्त्र"
-  },
-  "minutes": 120,
-  "skipped": 2,
-  "count": 89
- },
- {
-  "id": "ukpsc_asst_professor_2017_c97954",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Statistics",
-   "hi": "सांख्यिकी"
-  },
-  "minutes": 120,
-  "skipped": 21,
-  "count": 60
- },
- {
-  "id": "ukpsc_asst_professor_2017_be7d69",
-  "exam": "ukpsc_asst_professor",
-  "year": "2017",
-  "title": {
-   "en": "Zoology",
-   "hi": "प्राणि विज्ञान"
-  },
-  "minutes": 120,
-  "skipped": 3,
-  "count": 93
- },
- {
   "id": "ukpsc_fro_2025_bb97b6",
   "exam": "ukpsc_fro",
   "year": "2025",
@@ -932,10 +8,10 @@
    "hi": "सामान्य अध्ययन एवं सामान्य अभिक्षमता परीक्षण"
   },
   "minutes": 120,
-  "skipped": 10,
-  "count": 121,
+  "skipped": 0,
+  "count": 117,
   "keyed": true,
-  "cancelled": 4,
+  "cancelled": 0,
   "nokey": 0
  },
  {
@@ -947,8 +23,8 @@
    "hi": "सामान्य अध्ययन एवं सामान्य अभिक्षमता परीक्षण"
   },
   "minutes": 120,
-  "skipped": 16,
-  "count": 121,
+  "skipped": 0,
+  "count": 116,
   "keyed": true,
   "cancelled": 0,
   "nokey": 0
@@ -962,251 +38,11 @@
    "hi": "सामान्य अभिक्षमता परीक्षण (प्रश्नपत्र II)"
   },
   "minutes": 120,
-  "skipped": 19,
+  "skipped": 0,
   "count": 101,
   "keyed": true,
   "cancelled": 0,
-  "nokey": 1
- },
- {
-  "id": "ukpsc_je_2023_b5de17",
-  "exam": "ukpsc_je",
-  "year": "2023",
-  "title": {
-   "en": "Agricultural Engineering",
-   "hi": "कृषि इंजीनियरी"
-  },
-  "minutes": 180,
-  "skipped": 5,
-  "count": 168
- },
- {
-  "id": "ukpsc_je_2023_d34090",
-  "exam": "ukpsc_je",
-  "year": "2023",
-  "title": {
-   "en": "Agricultural Engineering – Paper I",
-   "hi": "कृषि इंजीनियरी – प्रश्नपत्र I"
-  },
-  "minutes": 180,
-  "skipped": 5,
-  "count": 165
- },
- {
-  "id": "ukpsc_je_2023_8c2a4f",
-  "exam": "ukpsc_je",
-  "year": "2023",
-  "title": {
-   "en": "Civil Engineering",
-   "hi": "सिविल इंजीनियरी"
-  },
-  "minutes": 180,
-  "skipped": 7,
-  "count": 161
- },
- {
-  "id": "ukpsc_je_2023_9f196b",
-  "exam": "ukpsc_je",
-  "year": "2023",
-  "title": {
-   "en": "Civil Engineering – Paper II",
-   "hi": "सिविल इंजीनियरी – प्रश्नपत्र II"
-  },
-  "minutes": 180,
-  "skipped": 10,
-  "count": 159
- },
- {
-  "id": "ukpsc_je_2023_684908",
-  "exam": "ukpsc_je",
-  "year": "2023",
-  "title": {
-   "en": "Electrical Engineering – Paper II",
-   "hi": "विद्युत इंजीनियरी – प्रश्नपत्र II"
-  },
-  "minutes": 180,
-  "skipped": 13,
-  "count": 150
- },
- {
-  "id": "ukpsc_je_2023_fd0e8b",
-  "exam": "ukpsc_je",
-  "year": "2023",
-  "title": {
-   "en": "Electrical Engineering – Paper II – Booklet 2",
-   "hi": "विद्युत इंजीनियरी – प्रश्नपत्र II – पुस्तिका 2"
-  },
-  "minutes": 180,
-  "skipped": 22,
-  "count": 138
- },
- {
-  "id": "ukpsc_je_2023_4f0a67",
-  "exam": "ukpsc_je",
-  "year": "2023",
-  "title": {
-   "en": "General English",
-   "hi": "सामान्य अंग्रेज़ी"
-  },
-  "minutes": 120,
-  "skipped": 5,
-  "count": 85
- },
- {
-  "id": "ukpsc_je_2023_450e90",
-  "exam": "ukpsc_je",
-  "year": "2023",
-  "title": {
-   "en": "General Hindi",
-   "hi": "सामान्य हिंदी"
-  },
-  "minutes": 120,
-  "skipped": 1,
-  "count": 61
- },
- {
-  "id": "ukpsc_je_2023_b88314",
-  "exam": "ukpsc_je",
-  "year": "2023",
-  "title": {
-   "en": "Mechanical Engineering – Paper I",
-   "hi": "यांत्रिक इंजीनियरी – प्रश्नपत्र I"
-  },
-  "minutes": 180,
-  "skipped": 5,
-  "count": 166
- },
- {
-  "id": "ukpsc_je_2023_5de02a",
-  "exam": "ukpsc_je",
-  "year": "2023",
-  "title": {
-   "en": "Mechanical Engineering – Paper II",
-   "hi": "यांत्रिक इंजीनियरी – प्रश्नपत्र II"
-  },
-  "minutes": 180,
-  "skipped": 15,
-  "count": 152
- },
- {
-  "id": "ukpsc_je_2013_2939e5",
-  "exam": "ukpsc_je",
-  "year": "2013",
-  "title": {
-   "en": "Agricultural Engdeer1Ig Paper-H",
-   "hi": "Agricultural Engdeer1Ig Paper-H"
-  },
-  "minutes": 180,
-  "skipped": 6,
-  "count": 112
- },
- {
-  "id": "ukpsc_je_2013_d9b75e",
-  "exam": "ukpsc_je",
-  "year": "2013",
-  "title": {
-   "en": "Agricultural Engineering – Paper I",
-   "hi": "कृषि इंजीनियरी – प्रश्नपत्र I"
-  },
-  "minutes": 180,
-  "skipped": 6,
-  "count": 146
- },
- {
-  "id": "ukpsc_je_2013_3dcc09",
-  "exam": "ukpsc_je",
-  "year": "2013",
-  "title": {
-   "en": "Civil Engineering – Paper I",
-   "hi": "सिविल इंजीनियरी – प्रश्नपत्र I"
-  },
-  "minutes": 180,
-  "skipped": 21,
-  "count": 132
- },
- {
-  "id": "ukpsc_je_2013_71f68c",
-  "exam": "ukpsc_je",
-  "year": "2013",
-  "title": {
-   "en": "Civil Engineering – Paper II",
-   "hi": "सिविल इंजीनियरी – प्रश्नपत्र II"
-  },
-  "minutes": 180,
-  "skipped": 18,
-  "count": 137
- },
- {
-  "id": "ukpsc_je_2013_24c9a8",
-  "exam": "ukpsc_je",
-  "year": "2013",
-  "title": {
-   "en": "Electrical Engineering",
-   "hi": "विद्युत इंजीनियरी"
-  },
-  "minutes": 180,
-  "skipped": 12,
-  "count": 143
- },
- {
-  "id": "ukpsc_je_2013_05ebe8_p1",
-  "exam": "ukpsc_je",
-  "year": "2013",
-  "title": {
-   "en": "Electrical Engineering – Paper I",
-   "hi": "विद्युत इंजीनियरी – प्रश्नपत्र I"
-  },
-  "minutes": 180,
-  "skipped": 16,
-  "count": 137
- },
- {
-  "id": "ukpsc_je_2013_7e0bab_p1",
-  "exam": "ukpsc_je",
-  "year": "2013",
-  "title": {
-   "en": "General English",
-   "hi": "सामान्य अंग्रेज़ी"
-  },
-  "minutes": 120,
-  "skipped": 27,
-  "count": 42
- },
- {
-  "id": "ukpsc_je_2013_1579e3",
-  "exam": "ukpsc_je",
-  "year": "2013",
-  "title": {
-   "en": "General Hindi",
-   "hi": "सामान्य हिंदी"
-  },
-  "minutes": 120,
-  "skipped": 0,
-  "count": 78
- },
- {
-  "id": "ukpsc_je_2013_ede766",
-  "exam": "ukpsc_je",
-  "year": "2013",
-  "title": {
-   "en": "Mechanical Engineering – Paper I",
-   "hi": "यांत्रिक इंजीनियरी – प्रश्नपत्र I"
-  },
-  "minutes": 180,
-  "skipped": 13,
-  "count": 150
- },
- {
-  "id": "ukpsc_je_2013_ed9dcd_p1",
-  "exam": "ukpsc_je",
-  "year": "2013",
-  "title": {
-   "en": "Mechanical Engineering – Paper II",
-   "hi": "यांत्रिक इंजीनियरी – प्रश्नपत्र II"
-  },
-  "minutes": 180,
-  "skipped": 5,
-  "count": 158
+  "nokey": 0
  },
  {
   "id": "ukpsc_lower_pcs_2024_1b886d_p1",
@@ -1217,8 +53,8 @@
    "hi": "सामान्य अध्ययन एवं सामान्य अभिक्षमता परीक्षण"
   },
   "minutes": 120,
-  "skipped": 24,
-  "count": 116,
+  "skipped": 0,
+  "count": 110,
   "keyed": true,
   "cancelled": 0,
   "nokey": 0
@@ -1232,10 +68,10 @@
    "hi": "सामान्य अध्ययन एवं सामान्य अभिक्षमता परीक्षण"
   },
   "minutes": 120,
-  "skipped": 17,
-  "count": 100,
+  "skipped": 0,
+  "count": 98,
   "keyed": true,
-  "cancelled": 8,
+  "cancelled": 0,
   "nokey": 0
  },
  {
@@ -1247,11 +83,11 @@
    "hi": "सामान्य अध्ययन एवं सामान्य अभिक्षमता परीक्षण"
   },
   "minutes": 120,
-  "skipped": 32,
+  "skipped": 0,
   "count": 90,
   "keyed": true,
   "cancelled": 0,
-  "nokey": 2
+  "nokey": 0
  },
  {
   "id": "ukpsc_upper_pcs_2025_128d9c",
@@ -1262,10 +98,10 @@
    "hi": "सामान्य अभिक्षमता परीक्षण (प्रश्नपत्र II)"
   },
   "minutes": 120,
-  "skipped": 14,
-  "count": 75,
+  "skipped": 0,
+  "count": 68,
   "keyed": true,
-  "cancelled": 1,
+  "cancelled": 0,
   "nokey": 0
  },
  {
@@ -1277,8 +113,8 @@
    "hi": "सामान्य अभिक्षमता परीक्षण (प्रश्नपत्र II) – पुस्तिका 2"
   },
   "minutes": 120,
-  "skipped": 10,
-  "count": 72,
+  "skipped": 0,
+  "count": 64,
   "keyed": true,
   "cancelled": 0,
   "nokey": 0
@@ -1292,11 +128,11 @@
    "hi": "सामान्य अध्ययन"
   },
   "minutes": 120,
-  "skipped": 4,
-  "count": 87,
+  "skipped": 0,
+  "count": 83,
   "keyed": true,
-  "cancelled": 2,
-  "nokey": 2
+  "cancelled": 0,
+  "nokey": 0
  },
  {
   "id": "ukpsc_upper_pcs_2024_dba786",
@@ -1307,10 +143,10 @@
    "hi": "सामान्य अभिक्षमता परीक्षण (प्रश्नपत्र II)"
   },
   "minutes": 120,
-  "skipped": 19,
-  "count": 65,
+  "skipped": 0,
+  "count": 44,
   "keyed": true,
-  "cancelled": 1,
+  "cancelled": 0,
   "nokey": 0
  },
  {
@@ -1322,10 +158,10 @@
    "hi": "सामान्य अध्ययन"
   },
   "minutes": 120,
-  "skipped": 10,
-  "count": 126,
+  "skipped": 0,
+  "count": 123,
   "keyed": true,
-  "cancelled": 6,
+  "cancelled": 0,
   "nokey": 0
  },
  {
@@ -1337,11 +173,11 @@
    "hi": "सामान्य अभिक्षमता परीक्षण (प्रश्नपत्र II)"
   },
   "minutes": 120,
-  "skipped": 27,
-  "count": 45,
+  "skipped": 0,
+  "count": 38,
   "keyed": true,
   "cancelled": 0,
-  "nokey": 9
+  "nokey": 0
  },
  {
   "id": "ukpsc_upper_pcs_2021_6aa03c",
@@ -1352,10 +188,10 @@
    "hi": "सामान्य अध्ययन"
   },
   "minutes": 120,
-  "skipped": 12,
-  "count": 118,
+  "skipped": 0,
+  "count": 117,
   "keyed": true,
-  "cancelled": 4,
+  "cancelled": 0,
   "nokey": 0
  },
  {
@@ -1367,11 +203,11 @@
    "hi": "सामान्य अध्ययन"
   },
   "minutes": 120,
-  "skipped": 10,
-  "count": 110,
+  "skipped": 0,
+  "count": 108,
   "keyed": true,
   "cancelled": 0,
-  "nokey": 3
+  "nokey": 0
  },
  {
   "id": "ukpsc_upper_pcs_2012_508c0c_p2",
@@ -1382,11 +218,11 @@
    "hi": "सामान्य अभिक्षमता परीक्षण (प्रश्नपत्र II)"
   },
   "minutes": 120,
-  "skipped": 19,
-  "count": 47,
+  "skipped": 0,
+  "count": 44,
   "keyed": true,
   "cancelled": 0,
-  "nokey": 4
+  "nokey": 0
  },
  {
   "id": "ukpsc_upper_pcs_2010_da720c_p1",
@@ -1397,11 +233,11 @@
    "hi": "सामान्य अध्ययन"
   },
   "minutes": 120,
-  "skipped": 19,
-  "count": 78,
+  "skipped": 0,
+  "count": 77,
   "keyed": true,
   "cancelled": 0,
-  "nokey": 7
+  "nokey": 0
  },
  {
   "id": "uksssc_forest_guard_2022_1146ed",
@@ -1412,10 +248,10 @@
    "hi": "हिंदी, सामान्य ज्ञान एवं उत्तराखंड"
   },
   "minutes": 120,
-  "skipped": 2,
-  "count": 89,
+  "skipped": 0,
+  "count": 88,
   "keyed": true,
-  "cancelled": 2,
+  "cancelled": 0,
   "nokey": 0
  },
  {
@@ -1427,10 +263,10 @@
    "hi": "हिंदी, सामान्य ज्ञान एवं उत्तराखंड"
   },
   "minutes": 120,
-  "skipped": 3,
-  "count": 88,
+  "skipped": 0,
+  "count": 84,
   "keyed": true,
-  "cancelled": 4,
+  "cancelled": 0,
   "nokey": 0
  },
  {
@@ -1442,10 +278,10 @@
    "hi": "हिंदी, सामान्य ज्ञान एवं उत्तराखंड"
   },
   "minutes": 120,
-  "skipped": 3,
-  "count": 90,
+  "skipped": 0,
+  "count": 85,
   "keyed": true,
   "cancelled": 0,
-  "nokey": 6
+  "nokey": 0
  }
 ]

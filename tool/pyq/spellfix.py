@@ -27,12 +27,24 @@ INLINE_OPTIONS = re.compile(r"\(A\).*\(B\)", re.S)
 BOILERPLATE = re.compile(r"सही उत्तर|correct answer|एक ही सही|उत्तर है")
 
 
-def broken(q):
+def keyed_papers():
+    """Papers with an answer sheet: their questions are kept even when the scan lost the first words,
+    because the sheet holds the corrected text (answers.py only uses it for the right question)."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "answer_keys.json")
+    try:
+        return set(json.load(open(path, encoding="utf-8"))["papers"])
+    except (OSError, ValueError, KeyError):
+        return set()
+
+
+def broken(q, keyed=False):
     """True for questions the parser could not separate cleanly: the options
     printed inside the stem, an instruction line read as an option, or an
     option that has swallowed the next question."""
     stem = q["q"]["en"] + " " + q["q"]["hi"]
     if INLINE_OPTIONS.search(stem):
+        return True
+    if not keyed and re.match(r"[a-z]", q["q"]["en"].strip()):  # the first words were not read
         return True
     for o in q["options"]:
         if BOILERPLATE.search(o["en"] + " " + o["hi"]) or max(len(o["en"]), len(o["hi"])) > 200:
@@ -45,8 +57,9 @@ def tidy(papers, index_path):
     index = json.load(open(index_path, encoding="utf-8"))
     by_id = {e["id"]: e for e in index}
     dropped = 0
+    keyed = keyed_papers()
     for f, p in papers.items():
-        keep = [q for q in p["questions"] if not broken(q)]
+        keep = [q for q in p["questions"] if not broken(q, p["id"] in keyed)]
         n = len(p["questions"]) - len(keep)
         if n:
             dropped += n

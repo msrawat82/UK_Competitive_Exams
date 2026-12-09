@@ -80,7 +80,7 @@ List<Widget> pyqListChildren(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(context.t(keyed ? 'pyq_keyed_note' : 'pyq_note'),
+              Text(context.t('pyq_keyed_note'),
                   style:
                       TextStyle(color: theme.colorScheme.onTertiaryContainer)),
               if (keyed) ...[
@@ -120,7 +120,6 @@ class _PaperTile extends StatelessWidget {
     final theme = Theme.of(context);
     final best = state.pyqBest(info.id);
     final answered = state.pyqAnswers(info.id).length;
-    final leftOut = info.cancelled + info.noKey;
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 4),
       child: ListTile(
@@ -148,10 +147,6 @@ class _PaperTile extends StatelessWidget {
                 style: const TextStyle(
                     fontWeight: FontWeight.w700, color: correctColor),
               ),
-            if (info.keyed && leftOut > 0)
-              Text(Strings.format('pyq_left_out', lang, {'n': leftOut}),
-                  style: theme.textTheme.bodySmall
-                      ?.copyWith(color: theme.colorScheme.outline)),
           ],
         ),
         trailing: const Icon(Icons.chevron_right),
@@ -295,29 +290,45 @@ class _PyqPaperScreenState extends State<PyqPaperScreen> {
           top: false,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-            child: Row(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed:
-                        i == 0 ? null : () => setState(() => _index = i - 1),
-                    child: FittedBox(child: Text(context.t('pyq_prev'))),
+                if (paper.info.keyed && i != total - 1)
+                  SizedBox(
+                    width: double.infinity,
+                    child: TextButton.icon(
+                      icon: const Icon(Icons.task_alt),
+                      onPressed: () => _finish(context, paper),
+                      label: Text(context.t('pyq_see_score')),
+                    ),
                   ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: i == total - 1
-                      ? FilledButton(
-                          onPressed: () => _finish(context, paper),
-                          child: FittedBox(
-                              child: Text(context.t(paper.info.keyed
-                                  ? 'pyq_see_score'
-                                  : 'pyq_finish'))),
-                        )
-                      : FilledButton(
-                          onPressed: () => setState(() => _index = i + 1),
-                          child: FittedBox(child: Text(context.t('pyq_next'))),
-                        ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: i == 0
+                            ? null
+                            : () => setState(() => _index = i - 1),
+                        child: FittedBox(child: Text(context.t('pyq_prev'))),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: i == total - 1
+                          ? FilledButton(
+                              onPressed: () => _finish(context, paper),
+                              child: FittedBox(
+                                  child: Text(context.t(paper.info.keyed
+                                      ? 'pyq_see_score'
+                                      : 'pyq_finish'))),
+                            )
+                          : FilledButton(
+                              onPressed: () => setState(() => _index = i + 1),
+                              child:
+                                  FittedBox(child: Text(context.t('pyq_next'))),
+                            ),
+                    ),
+                  ],
                 ),
               ],
             ),
