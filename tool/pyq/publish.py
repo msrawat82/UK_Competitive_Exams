@@ -5,6 +5,8 @@ app).  This step then copies into assets/content/pyq/ only what a candidate can 
 
   * papers with an official answer key (papers without one are not shipped at all);
   * questions that have an answer key and were not cancelled;
+  * questions printed in both languages (a question that exists in one language only is left out
+    rather than shown with a machine translation);
   * questions that are complete: not flagged as garbled, with a lost passage, table, figure or
     list, or with a stem the scan cut short.
 
@@ -57,6 +59,10 @@ def stage():
 def incomplete(pid, q, key):
     en, hi = q["q"]["en"].strip(), q["q"]["hi"].strip()
     note = (key or {}).get("note") or ""
+    if q.get("t"):  # printed in one language only: the other language would be a translation
+        return True
+    if "[unreadable" in json.dumps(q, ensure_ascii=False):
+        return True
     if (pid, q["n"]) in MANUAL or NOTE_INCOMPLETE.search(note):
         return True
     stem = en + " " + hi
