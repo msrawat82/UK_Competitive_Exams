@@ -160,8 +160,10 @@ class _HeroBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    Widget pill(Object icon, String text) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+    // [big] marks what sets the app apart, so that it is seen first.
+    Widget pill(Object icon, String text, {bool big = false}) => Container(
+          padding: EdgeInsets.symmetric(
+              horizontal: big ? 14 : 10, vertical: big ? 8 : 6),
           decoration: BoxDecoration(
             color: const Color(0x4D0B1636),
             borderRadius: BorderRadius.circular(20),
@@ -170,12 +172,14 @@ class _HeroBanner extends StatelessWidget {
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             icon is IconData
                 ? Icon(icon, size: 16, color: Colors.white)
-                : const LangIcon(size: 17, color: Colors.white),
+                : LangIcon(size: big ? 22 : 17, color: Colors.white),
             const SizedBox(width: 6),
             Flexible(
               child: Text(text,
-                  style: const TextStyle(
-                      color: Colors.white, fontWeight: FontWeight.w600)),
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontSize: big ? 18 : null,
+                      fontWeight: big ? FontWeight.w800 : FontWeight.w600)),
             ),
           ]),
         );
@@ -195,7 +199,7 @@ class _HeroBanner extends StatelessWidget {
   }
 
   Widget _heroContent(BuildContext context, ThemeData theme,
-      Widget Function(Object, String) pill) {
+      Widget Function(Object, String, {bool big}) pill) {
     final lang = context.lang;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -207,8 +211,10 @@ class _HeroBanner extends StatelessWidget {
             Expanded(
               child: Text(
                 context.t('hero_greeting'),
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(color: Colors.white70),
+                style: theme.textTheme.titleMedium?.copyWith(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800),
               ),
             ),
           ],
@@ -233,7 +239,7 @@ class _HeroBanner extends StatelessWidget {
                 Strings.format('hero_questions', lang, {'n': questions})),
             pill(Icons.menu_book_outlined,
                 Strings.format('hero_topics', lang, {'n': topics})),
-            pill('lang', context.t('hero_bilingual')),
+            pill('lang', context.t('hero_bilingual'), big: true),
           ],
         ),
         const SizedBox(height: 190),
@@ -286,8 +292,11 @@ class _BenefitsSection extends StatelessWidget {
                       ),
                       const SizedBox(height: 10),
                       Text(context.t('${key}_title'),
-                          style: theme.textTheme.titleSmall
-                              ?.copyWith(fontWeight: FontWeight.w700)),
+                          style: key == 'ben_offline'
+                              ? theme.textTheme.titleLarge
+                                  ?.copyWith(fontWeight: FontWeight.w800)
+                              : theme.textTheme.titleSmall
+                                  ?.copyWith(fontWeight: FontWeight.w700)),
                       const SizedBox(height: 4),
                       Text(context.t('${key}_text'),
                           style: theme.textTheme.bodySmall),

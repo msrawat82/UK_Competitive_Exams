@@ -478,7 +478,10 @@ class Strings {
     'hero_exams': ['{n} exams', '{n} परीक्षाएँ'],
     'hero_questions': ['{n} questions', '{n} प्रश्न'],
     'hero_topics': ['{n} study topics', '{n} अध्ययन टॉपिक'],
-    'hero_bilingual': ['Hindi-first · Offline', 'हिंदी-प्रथम · ऑफ़लाइन'],
+    'hero_bilingual': [
+      'Hindi-first · Works offline',
+      'हिंदी-प्रथम · बिना इंटरनेट के'
+    ],
     'stat_mocks': ['Mock tests', 'मॉक टेस्ट'],
     'stat_topics': ['Topics read', 'पढ़े टॉपिक'],
     'stat_accuracy': ['Practice accuracy', 'अभ्यास सटीकता'],
