@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 
 import 'models.dart';
 
+export 'figure.dart';
+
 /// One previous-year paper as listed in assets/content/pyq/index.json.
 class PyqInfo {
   const PyqInfo({
@@ -61,7 +63,13 @@ class PyqInfo {
 /// official correct option; it is null in papers that have no answer key.
 class PyqQuestion {
   const PyqQuestion(this.number, this.text, this.options,
-      {this.answer, this.translated = const {}});
+      {this.answer,
+      this.translated = const {},
+      this.figure,
+      this.table,
+      this.textAfter,
+      this.optionFigures,
+      this.unofficial = false});
 
   /// The question number in the original paper.
   final int number;
@@ -74,6 +82,19 @@ class PyqQuestion {
   /// Languages ('en' / 'hi') whose text was translated by the app because the
   /// printed paper has the question in the other language only.
   final Set<String> translated;
+
+  /// The figure or table printed with the question, shown under [text], and
+  /// any wording that comes after it.
+  final QuestionFigure? figure;
+  final QuestionTable? table;
+  final LText? textAfter;
+
+  /// The figure of each option, when the options are figures (null where an
+  /// option is words).
+  final List<QuestionFigure?>? optionFigures;
+
+  /// True when [answer] did not come from an answer key.
+  final bool unofficial;
 
   /// True when the text shown in [lang] is a translation.
   bool isTranslatedFor(AppLang lang) =>
@@ -89,6 +110,13 @@ class PyqQuestion {
     return PyqQuestion(
         n.toInt(), text, [for (final o in opts) LText.fromJson(o)],
         answer: a is int && a >= 0 && a < 4 ? a : null,
+        unofficial: json['u'] == 1,
+        figure: QuestionFigure.fromJson(json['fig']),
+        table: QuestionTable.fromJson(json['tbl']),
+        textAfter: json['q2'] == null ? null : LText.fromJson(json['q2']),
+        optionFigures: json['of'] is List
+            ? [for (final f in json['of'] as List) QuestionFigure.fromJson(f)]
+            : null,
         translated: {
           if (json['t'] is List)
             for (final l in json['t'] as List)

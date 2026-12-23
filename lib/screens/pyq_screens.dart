@@ -7,6 +7,7 @@ import '../state/app_scope.dart';
 import '../state/app_state.dart';
 import '../state/lang_scope.dart';
 import '../theme.dart';
+import '../widgets/question_figure.dart';
 import '../widgets/ui_helpers.dart';
 
 /// How a past paper of [exam] is marked: marks for a right answer and the
@@ -251,6 +252,7 @@ class _PyqPaperScreenState extends State<PyqPaperScreen> {
               const SizedBox(height: 10),
               Text(context.l(q.text), style: theme.textTheme.titleMedium),
               if (q.isTranslatedFor(context.lang)) _translatedNote(context),
+              ..._underQuestion(context, q, theme.textTheme.titleMedium),
               const SizedBox(height: 12),
               for (var k = 0; k < 4; k++)
                 Card(
@@ -269,7 +271,7 @@ class _PyqPaperScreenState extends State<PyqPaperScreen> {
                                   ? theme.colorScheme.onPrimary
                                   : theme.colorScheme.onSurface)),
                     ),
-                    title: Text(context.l(q.options[k])),
+                    title: _optionContent(context, q, k),
                     onTap: () => state.setPyqAnswer(
                         paper.info.id, q.number, chosen == k ? null : k),
                   ),
@@ -626,6 +628,119 @@ class _PyqResultScreenState extends State<PyqResultScreen> {
       );
 }
 
+/// The question as printed, for questions that need their figure. A tap opens it
+/// full screen, where it can be zoomed. The note under it says when the answer
+/// is not from an answer key.
+/// What the paper prints under the first line of a question: its figure or
+/// table, the rest of the wording, and where the answer came from.
+List<Widget> _underQuestion(
+        BuildContext context, PyqQuestion q, TextStyle? style) =>
+    [
+      if (q.figure != null)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Center(child: FigureView(q.figure!)),
+        ),
+      if (q.table != null)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Center(child: QuestionTableView(q.table!)),
+        ),
+      if (q.textAfter != null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Text(context.l(q.textAfter!), style: style),
+        ),
+      if (q.unofficial) _unofficialNote(context),
+    ];
+
+/// An option: its figure when it is one, otherwise its words.
+Widget _optionContent(BuildContext context, PyqQuestion q, int k) {
+  final figure = q.optionFigures?[k];
+  return figure == null
+      ? Text(context.l(q.options[k]))
+      : Align(
+          alignment: Alignment.centerLeft,
+          child: Semantics(
+            label: context.l(q.options[k]),
+            child: FigureView(figure, maxScale: 1.2),
+          ),
+        );
+}
+
+Widget _unofficialNote(BuildContext context) {
+  final theme = Theme.of(context);
+  return Padding(
+    padding: const EdgeInsets.only(top: 4),
+    child: Text(context.t('pyq_unofficial'),
+        style: theme.textTheme.bodySmall?.copyWith(
+            fontStyle: FontStyle.italic,
+            fontWeight: FontWeight.w700,
+            color: theme.colorScheme.outline)),
+  );
+}
+
+/// A question picture on its own screen, to zoom into. On an upright screen a
+/// wide picture is turned sideways, so its text comes out about twice as large.
+class _FullPicture extends StatefulWidget {
+  const _FullPicture({required this.image});
+
+  final Image image;
+
+  @override
+  State<_FullPicture> createState() => _FullPictureState();
+}
+
+class _FullPictureState extends State<_FullPicture> {
+  bool _wide = false;
+  ImageStream? _stream;
+  late final _listener = ImageStreamListener((info, _) {
+    final wide = info.image.width > info.image.height * 1.3;
+    if (mounted && wide != _wide) setState(() => _wide = wide);
+  }, onError: (_, __) {});
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _stream?.removeListener(_listener);
+    _stream = widget.image.image.resolve(createLocalImageConfiguration(context))
+      ..addListener(_listener);
+  }
+
+  @override
+  void dispose() {
+    _stream?.removeListener(_listener);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final turn = _wide && size.height > size.width;
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: InteractiveViewer(
+            maxScale: 6,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 48, 8, 8),
+              child: Center(
+                child:
+                    RotatedBox(quarterTurns: turn ? 1 : 0, child: widget.image),
+              ),
+            ),
+          ),
+        ),
+        const Positioned(
+          top: 4,
+          right: 4,
+          child: CloseButton(color: Colors.black),
+        ),
+      ],
+    );
+  }
+}
+
 /// A small note under a question whose text in the shown language was translated.
 Widget _translatedNote(BuildContext context) {
   final theme = Theme.of(context);
@@ -683,6 +798,7 @@ class _ReviewTile extends StatelessWidget {
             const SizedBox(height: 6),
             Text(context.l(q.text), style: theme.textTheme.titleSmall),
             if (q.isTranslatedFor(context.lang)) _translatedNote(context),
+            ..._underQuestion(context, q, theme.textTheme.titleSmall),
             const SizedBox(height: 8),
             for (var k = 0; k < 4; k++) _option(context, k),
           ],
@@ -715,7 +831,7 @@ class _ReviewTile extends StatelessWidget {
         children: [
           Text('${'abcd'[k]}. ',
               style: TextStyle(fontWeight: FontWeight.w700, color: color)),
-          Expanded(child: Text(context.l(q.options[k]))),
+          Expanded(child: _optionContent(context, q, k)),
           if (isKey)
             const Icon(Icons.check_circle, size: 18, color: correctColor)
           else if (isWrongPick)

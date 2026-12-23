@@ -12,6 +12,7 @@ import 'package:uk_learning_app/screens/pyq_screens.dart';
 import 'package:uk_learning_app/state/app_state.dart';
 import 'package:uk_learning_app/state/lang_scope.dart';
 import 'package:uk_learning_app/state/purchases.dart';
+import 'package:uk_learning_app/widgets/question_figure.dart';
 
 import 'test_helpers.dart';
 
@@ -162,6 +163,117 @@ void main() {
               reason: '${p['id']} Q${q['n']} starts mid-sentence: $stem');
         }
       }
+    });
+
+    test('every figure question has something to draw', () {
+      var figures = 0;
+      for (final p in index) {
+        final paper =
+            jsonDecode(File('${dir.path}/${p['id']}.json').readAsStringSync())
+                as Map<String, dynamic>;
+        for (final raw
+            in (paper['questions'] as List).cast<Map<String, dynamic>>()) {
+          final q = PyqQuestion.fromJson(raw)!;
+          final where = '${p['id']} Q${q.number}';
+          expect(q.figure == null, raw['fig'] == null, reason: where);
+          expect(q.table == null, raw['tbl'] == null, reason: where);
+          if (raw['of'] is List) {
+            expect(q.optionFigures!.length, 4, reason: where);
+          }
+          if (q.figure != null || q.table != null || q.optionFigures != null) {
+            figures++;
+            expect(q.unofficial, raw['u'] == 1, reason: where);
+          }
+        }
+      }
+      expect(figures, 82);
+    });
+
+    testWidgets('a question can have a figure and figures as options',
+        (tester) async {
+      Map<String, Object> square(String label) => {
+            'w': 100,
+            'h': 60,
+            'd': [
+              ['p', 0, 0, 100, 0, 100, 60],
+              [
+                't',
+                50,
+                30,
+                {'en': label, 'hi': label},
+                14,
+                'c',
+                1,
+                1
+              ],
+            ]
+          };
+      PyqStore.instance = PyqStore.fromData({
+        'index.json': jsonEncode([
+          {
+            'id': keyedId,
+            'exam': 'uksssc_graduate',
+            'year': '2022',
+            'title': {'en': 'Patwari 2022', 'hi': 'पटवारी 2022'},
+            'count': 1,
+            'keyed': true,
+          }
+        ]),
+        '$keyedId.json': jsonEncode({
+          'questions': [
+            {
+              ...question(1, 'Pick the figure', ['w', 'x', 'y', 'z'], a: 0),
+              'fig': square('?'),
+              'of': [square('a'), square('b'), square('c'), null],
+              'q2': {'en': 'Which one fits?', 'hi': 'कौन सा?'},
+            }
+          ]
+        }),
+      });
+      await open(tester);
+      final info = (await PyqStore.instance.index()).single;
+      await push(tester, PyqPaperScreen(info: info));
+      expect(find.byType(FigureView), findsNWidgets(4));
+      expect(find.text('Which one fits?'), findsOneWidget);
+      expect(find.text('z'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a typed-out question draws its table', (tester) async {
+      PyqStore.instance = PyqStore.fromData({
+        'index.json': jsonEncode([
+          {
+            'id': keyedId,
+            'exam': 'uksssc_graduate',
+            'year': '2022',
+            'title': {'en': 'Patwari 2022', 'hi': 'पटवारी 2022'},
+            'count': 1,
+            'keyed': true,
+          }
+        ]),
+        '$keyedId.json': jsonEncode({
+          'questions': [
+            {
+              ...question(1, 'Find the missing number', ['1', '2', '3', '4'],
+                  a: 0),
+              'tbl': {
+                'r': [
+                  ['5', '4'],
+                  ['6', '?']
+                ]
+              },
+              'u': 1,
+            }
+          ]
+        }),
+      });
+      await open(tester);
+      final info = (await PyqStore.instance.index()).single;
+      await push(tester, PyqPaperScreen(info: info));
+      expect(find.byType(QuestionTableView), findsOneWidget);
+      expect(find.text('?'), findsOneWidget);
+      expect(find.byType(Image), findsNothing);
+      expect(find.text('Answer not from an official key'), findsOneWidget);
     });
 
     test('every keyed paper is consistent with its index entry', () {

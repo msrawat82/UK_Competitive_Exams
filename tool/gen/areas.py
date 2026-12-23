@@ -37,6 +37,9 @@ AREAS = {
     "r_operator": ("Mathematical Operations", "गणितीय संक्रियाएँ"),
     "r_seating": ("Seating Arrangement", "बैठक व्यवस्था"),
     "r_syllogism": ("Syllogism", "न्याय निगमन"),
+    "r_figures": ("Counting Figures", "आकृतियों की गणना"),
+    "r_missing": ("Missing Number in Figures", "आकृति में लुप्त संख्या"),
+    "r_mirror": ("Mirror Images & Figure Series", "दर्पण प्रतिबिम्ब एवं आकृति श्रेणी"),
     # Factual subjects
     "u_district": ('Districts & Places', 'ज़िले एवं स्थान'),
     "u_institutes": ('Institutions & Offices', 'संस्थान एवं कार्यालय'),
@@ -162,6 +165,8 @@ AREA_TOPIC = {
     "r_blood": "reasoning/blood_relations", "r_puzzle": "reasoning/syllogism_puzzles", "r_venn": "reasoning/syllogism_puzzles",
     "r_cube": "reasoning/statements_nonverbal", "r_operator": "reasoning/methods", "r_seating": "reasoning/seating_puzzles",
     "r_syllogism": "reasoning/syllogism_puzzles",
+    "r_figures": "reasoning/statements_nonverbal", "r_missing": "reasoning/series",
+    "r_mirror": "reasoning/statements_nonverbal",
     "u_district": "uk_gk/districts", "u_institutes": "uk_gk/facts_uk_institutes", "u_rivers": "uk_gk/rivers",
     "u_parks": "uk_gk/wildlife_detail", "u_glacier": "uk_gk/himalaya_detail", "u_culture": "uk_gk/culture",
     "u_people": "uk_gk/personalities", "u_history": "uk_gk/movements", "u_other": "uk_gk/facts_uk_quick",

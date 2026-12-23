@@ -12,12 +12,16 @@ class OptionTile extends StatelessWidget {
     required this.text,
     required this.state,
     this.onTap,
+    this.child,
   });
 
   final int index;
   final String text;
   final OptionState state;
   final VoidCallback? onTap;
+
+  /// Shown instead of [text], for an option that is a figure.
+  final Widget? child;
 
   static const _letters = ['A', 'B', 'C', 'D', 'E', 'F'];
 
@@ -71,8 +75,9 @@ class OptionTile extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                    child: Text(text,
-                        style: Theme.of(context).textTheme.bodyLarge)),
+                    child: child ??
+                        Text(text,
+                            style: Theme.of(context).textTheme.bodyLarge)),
                 if (state == OptionState.correct)
                   const Icon(Icons.check_circle, color: correctColor),
                 if (state == OptionState.wrong)

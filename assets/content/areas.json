@@ -159,6 +159,21 @@
   "hi": "न्याय निगमन",
   "topic": "reasoning/syllogism_puzzles"
  },
+ "r_figures": {
+  "en": "Counting Figures",
+  "hi": "आकृतियों की गणना",
+  "topic": "reasoning/statements_nonverbal"
+ },
+ "r_missing": {
+  "en": "Missing Number in Figures",
+  "hi": "आकृति में लुप्त संख्या",
+  "topic": "reasoning/series"
+ },
+ "r_mirror": {
+  "en": "Mirror Images & Figure Series",
+  "hi": "दर्पण प्रतिबिम्ब एवं आकृति श्रेणी",
+  "topic": "reasoning/statements_nonverbal"
+ },
  "u_district": {
   "en": "Districts & Places",
   "hi": "ज़िले एवं स्थान",

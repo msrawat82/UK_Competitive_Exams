@@ -9,6 +9,7 @@ import '../state/lang_scope.dart';
 import '../widgets/engagement_widgets.dart';
 import '../widgets/explanation_widgets.dart';
 import '../widgets/option_tile.dart';
+import '../widgets/question_figure.dart';
 import '../widgets/ui_helpers.dart';
 
 enum PracticeMode { subject, daily, mistakes, saved, weak, topic }
@@ -172,7 +173,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                   ],
                 ),
                 const SizedBox(height: 8),
-                Text(context.l(q.text), style: theme.textTheme.titleMedium),
+                QuestionBody(q, style: theme.textTheme.titleMedium),
                 const SizedBox(height: 12),
                 for (var i = 0; i < q.options.length; i++)
                   OptionTile(
@@ -180,6 +181,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                     text: context.l(q.options[i]),
                     state: _stateFor(i, q),
                     onTap: answered ? null : () => _choose(i),
+                    child: optionFigure(context, q, i),
                   ),
                 if (answered) ...[
                   const SizedBox(height: 12),
@@ -196,11 +198,13 @@ class _PracticeScreenState extends State<PracticeScreen> {
                                 color: isCorrect ? correctColor : wrongColor,
                               ),
                               const SizedBox(width: 8),
-                              Text(
-                                context
-                                    .t(isCorrect ? 'well_done' : 'not_quite'),
-                                style: theme.textTheme.titleSmall
-                                    ?.copyWith(fontWeight: FontWeight.w700),
+                              Flexible(
+                                child: Text(
+                                  context
+                                      .t(isCorrect ? 'well_done' : 'not_quite'),
+                                  style: theme.textTheme.titleSmall
+                                      ?.copyWith(fontWeight: FontWeight.w700),
+                                ),
                               ),
                             ],
                           ),

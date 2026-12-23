@@ -1,6 +1,10 @@
 /// Content models loaded from the bundled JSON in assets/content.
 library;
 
+import 'figure.dart';
+
+export 'figure.dart';
+
 enum AppLang { en, hi }
 
 /// A piece of text in English and Hindi. If one language is missing in the
@@ -329,6 +333,9 @@ class Question {
     this.area,
     this.why,
     this.district,
+    this.figure,
+    this.table,
+    this.optionFigures,
   });
 
   /// District id for district-wise Uttarakhand GK questions.
@@ -346,6 +353,18 @@ class Question {
   /// Index into [options] of the correct answer.
   final int answer;
   final LText explanation;
+
+  /// The figure or table shown under [text].
+  final QuestionFigure? figure;
+  final QuestionTable? table;
+
+  /// The figure of each option, when the options are figures. [options] then
+  /// holds their names ("Figure A").
+  final List<QuestionFigure?>? optionFigures;
+
+  /// True when the question cannot be answered from its words alone.
+  bool get hasFigure =>
+      figure != null || table != null || optionFigures != null;
 
   /// Per option: why that option is wrong (null for the answer or unknown).
   final List<LText?>? why;
@@ -367,6 +386,11 @@ class Question {
         explanation: LText.fromJson(json['explanation']),
         area: json['area'] as String?,
         district: json['district'] as String?,
+        figure: QuestionFigure.fromJson(json['fig']),
+        table: QuestionTable.fromJson(json['tbl']),
+        optionFigures: json['of'] is List
+            ? [for (final f in json['of'] as List) QuestionFigure.fromJson(f)]
+            : null,
         why: (json['why'] as List?)
             ?.map((w) => w == null ? null : LText.fromJson(w))
             .toList(),

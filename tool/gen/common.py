@@ -1,4 +1,5 @@
 """Shared helpers for building multiple-choice questions."""
+import json
 import random
 
 
@@ -51,7 +52,7 @@ class Bank:
                 hi.append("| " + " | ".join(str(r[2 * i + 1]) for i in range(n)) + " |")
         self.topics.append({"id": f"facts_{tid}", "title": T(title_en, title_hi), "content": T("\n".join(en), "\n".join(hi))})
 
-    def add(self, rng, q_en, q_hi, correct, wrong, exp_en, exp_hi, difficulty=1, why=None):
+    def add(self, rng, q_en, q_hi, correct, wrong, exp_en, exp_hi, difficulty=1, why=None, visual=None):
         """why: optional {option key: T(...)} saying why a wrong option is wrong
         (usually the fact that option really belongs to)."""
         correct = _norm(correct)
@@ -65,7 +66,8 @@ class Bank:
                 pool.append(w)
         if len(pool) < 3:
             return False
-        sig = (q_en.strip().lower(), _key(correct))
+        # "visual" is the figure or table; the same words about another figure are another question.
+        sig = (q_en.strip().lower(), _key(correct), json.dumps(visual, sort_keys=True))
         if sig in self._seen:
             return False
         self._seen.add(sig)
@@ -87,6 +89,32 @@ class Bank:
             **({"area": self.area} if self.area else {}),
             **({"district": self.district} if self.district else {}),
             **({"why": why_list} if why_list else {}),
+            **(visual or {}),
+        })
+        return True
+
+    def add_drawn(self, rng, q_en, q_hi, drawings, exp_en, exp_hi, difficulty=1, visual=None):
+        """A question whose four options are drawings; drawings[0] is the right one.
+        "<ans>" in the explanation becomes the right option's name."""
+        marks = [json.dumps(d, sort_keys=True) for d in drawings]
+        sig = (q_en.strip().lower(), marks[0], json.dumps(visual, sort_keys=True))
+        if len(set(marks)) != 4 or sig in self._seen:
+            return False
+        self._seen.add(sig)
+        order = rng.sample(range(4), 4)
+        answer = order.index(0)
+        letter = "ABCD"[answer]
+        self.items.append({
+            "id": f"{self.prefix}{len(self.items) + 1:04d}",
+            "subject": self.subject,
+            "difficulty": difficulty,
+            "q": T(q_en, q_hi),
+            "options": [T(f"Figure {c}", f"आकृति {c}") for c in "ABCD"],
+            "answer": answer,
+            "explanation": T(exp_en.replace("<ans>", f"Figure {letter}"), exp_hi.replace("<ans>", f"आकृति {letter}")),
+            **({"area": self.area} if self.area else {}),
+            "of": [drawings[i] for i in order],
+            **(visual or {}),
         })
         return True
 

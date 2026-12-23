@@ -77,7 +77,32 @@ class MockTestBuilder {
       ContentRepository repo, Exam exam, ExamPaper paper, int sectionIndex) {
     final pool = repo.questionsFor(paper.sections[sectionIndex].subjects)
       ..sort((a, b) => a.id.compareTo(b.id));
-    return pool..shuffle(Random(_seed('${exam.id}/${paper.id}/$sectionIndex')));
+    pool.shuffle(Random(_seed('${exam.id}/${paper.id}/$sectionIndex')));
+    return _spread(pool);
+  }
+
+  /// The same questions, with those that have a figure or table evenly spaced,
+  /// so that every set gets its share of them.
+  static List<Question> _spread(List<Question> pool) {
+    final drawn = [
+      for (final q in pool)
+        if (q.hasFigure) q
+    ];
+    if (drawn.isEmpty || drawn.length == pool.length) return pool;
+    final plain = [
+      for (final q in pool)
+        if (!q.hasFigure) q
+    ];
+    var d = 0, p = 0;
+    return [
+      for (var i = 0; i < pool.length; i++)
+        // Take a figure question whenever fewer than their share so far.
+        if (p == plain.length ||
+            d * pool.length < (i + 1) * drawn.length - pool.length ~/ 2)
+          drawn[d++]
+        else
+          plain[p++]
+    ];
   }
 
   /// Builds set number [setIndex] (0-based). Set k takes the k-th block of

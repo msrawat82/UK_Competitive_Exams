@@ -86,7 +86,7 @@ It runs on Android (the main target) and in a web browser, both built from one F
 | `assets/content/questions/generated/` | Generated questions (one file per subject) — **do not edit** |
 | `assets/content/pyq/` | Previous-year papers (`index.json` + one file per paper) |
 | `assets/content/districts.json`, `current_affairs.json`, `diagrams.json`, `links.json`, `writing.json`, `areas.json` | District profiles, hand-checked current affairs, diagrams, official links, CAPF writing sets, weak-area map |
-| `tool/gen/` | Question generators and fact tables; `formats.py`, `enrich.py`, `enrich_more.py` build the exam-style formats |
+| `tool/gen/` | Question generators and fact tables; `formats.py`, `enrich.py`, `enrich_more.py` build the exam-style formats, `visual.py` the figure questions |
 | `tool/generate_questions.py` | Runs all generators and writes the generated question files, fact-file topics and writing sets |
 | `tool/validate_content.py`, `tool/shortfall.py`, `tool/format_report.py` | Content checker, pool check, exam-style share per subject |
 | `tool/build_notes.py`, `tool/notes/` | Detailed notes |
@@ -102,6 +102,7 @@ It runs on Android (the main target) and in a web browser, both built from one F
 - Each paper is a list of sections; each section names the subjects it draws from and how many questions.
 - `MockTestBuilder` shuffles each subject's pool with a fixed seed, so **set *k* is the same on every device**.
   The pool is split into non-overlapping sets: sets offered = pool ÷ questions needed (up to 20).
+- Questions with a figure or table are spaced evenly through each pool, so every set gets its share of them.
 - Questions are stored once per language; the page toggle shows either language without reloading.
 
 ---
@@ -113,7 +114,7 @@ It runs on Android (the main target) and in a web browser, both built from one F
   ("last 7 days": notes → practice → one mock a day → redo mistakes), Daily Challenge card, news section,
   Uttarakhand corner (districts, current affairs, recruitment alerts, official links and old papers).
 - Counts on the hero card (exams, questions, topics) come from the bundled content.
-- The hero card shows an appointment letter with an "ALWAYS READY!" stamp (`lib/widgets/selection_banner_art.dart`) under
+- The hero card shows an appointment letter with an "ALWAYS PREPARED!" stamp (`lib/widgets/selection_banner_art.dart`) under
   the line "Your selection starts here". The earlier Himalaya banner is kept in `docs/archive/home_banner_himalaya/`
   (picture, old screen code and restore steps); its painter is still in `lib/widgets/himalaya_painter.dart`.
 
@@ -134,6 +135,9 @@ It runs on Android (the main target) and in a web browser, both built from one F
   `qualifying` or `merit` as in `exams.json`). Category-wise pass marks appear only where the exam has them.
 - **20 sets per paper**, each fixed. "Start Set *k*" offers the set after the last one taken; any set can be chosen;
   each set shows its best score. Sets 1–2 are free, the rest need an unlock.
+- **Figure questions** (maths and reasoning, 562): the figure is drawn by the app from shapes stored with the question
+  (`fig`, `tbl`, and `of` when the four options are figures), never an image or a scan. Answers are worked out by
+  `tool/gen/visual.py` from the same data as the figure.
 - **Resume**: a half-finished test is saved automatically (answers, marks, position, time left; the clock stops while
   away) and its set card is highlighted. Save / Discard / Stay on leaving.
 - **Results**: score, pass/fail where it applies, per-subject and per-area breakdown, review of every question with
@@ -192,8 +196,11 @@ multi-statement ("Which of the statements given above is/are correct?"), match L
   yet (for example LT Grade and UTET) show a short message. Nothing is placed on the Mock Tests tab any more.
 - The answers and the hand-corrected question text come from `tool/pyq/answer_keys.json`, made from the completed
   answer sheet by `tool/pyq/import_answers.py` and applied by `tool/pyq/answers.py` on every `./dev.sh pyq`.
-- Only exams the app covers are included. Questions that need a figure, did not parse cleanly, or could not be read are
-  left out (the count of skipped questions is stored per paper).
+- Only exams the app covers are included. Questions that did not parse cleanly or could not be read are left out.
+- Questions that need a figure, chart or table are retyped and their figures redrawn (never shown as scans), in keyed
+  papers only (`tool/pyq/figures.json`, `tool/pyq/drawn.py`, `tool/pyq/figures.py`). The paper's question number is not
+  part of the figure. An answer that did not come from the answer sheet is marked "Answer not from an official key";
+  doubtful ones are listed under `left_out` and are not shipped.
 - Text is read by OCR; `tool/pyq/spellfix.py` corrects the common reading slips (see 4.3).
 
 ### 3.7 Uttarakhand corner
@@ -250,7 +257,7 @@ Progress, attempts and best scores, saved/resumable tests, Daily Challenge strea
 purchases (unlocks), language and theme. Nothing leaves the phone unless the optional online features are on.
 
 ### 4.5 Counts (current)
-25 exams, 44 papers, 20 subjects, about 18,300 generated + hand-written questions, about 12,170 past-paper questions,
+25 exams, 44 papers, 20 subjects, about 19,300 generated + hand-written questions (562 with a figure or table), about 12,170 past-paper questions,
 about 190 study topics, 27 diagrams, 13 districts. Past papers add about 7 MB to the app.
 
 ---
@@ -286,7 +293,7 @@ about 190 study topics, 27 diagrams, 13 districts. Past papers add about 7 MB to
 ---
 
 ## 6. Testing and quality gates
-- `./dev.sh test` — about 354 tests today: unit (state, scoring, purchase flow), widget and flow tests, layout sweep
+- `./dev.sh test` — about 390 tests today: unit (state, scoring, purchase flow), widget and flow tests, layout sweep
   (every exam, subject, language, width and text size), content integrity (no repeated questions across offered sets,
   sections match the real splits, format shares, no "UK" for Uttarakhand, the assistant's name absent), past-paper tests, news tests.
 - `./dev.sh check` — content files and the news builder; `python3 -I tool/validate_content.py` alone needs no Flutter.
@@ -310,7 +317,7 @@ size (it must match the file on the Mac) and copy it again by cable or Drive.
 
 ## 7. Known limitations
 - **Past-paper answer keys exist only for six exams** (19 papers); other exams' papers are not scored. LT Grade and UTET
-  have no past papers in the app. Some questions need figures and are left out.
+  have no past papers in the app. Figure questions are retyped and redrawn by hand; most of their answers are not from an official key.
 - **OCR slips remain** in past papers (a stray letter inside a name or number, rare Hindi words); the original papers'
   own typos are only fixed where clearly wrong. About half the past-paper questions are in one language only.
 - Some booklets may carry the wrong "Paper I / II" label; a few papers are titled only "Question paper".
@@ -326,7 +333,7 @@ size (it must match the file on the Mac) and copy it again by cable or Drive.
 ## 8. Open items / ideas not yet built
 - Answer keys for the other exams' past papers (Engineering, Assistant Professor, Police); past papers for LT Grade and UTET.
 - A timer for past papers (they are untimed practice today).
-- Image support for figure questions.
+- Figure questions for the exams whose papers have no key yet.
 - Agricultural Engineering bank; more sets for engineering papers.
 - Verify the Census figures; second review of Hindi spellings.
 - Release signing, Play Console products (`all_access`, `exam_*`), Firebase project, store listing finalisation.

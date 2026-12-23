@@ -13,6 +13,7 @@ import '../state/lang_scope.dart';
 import '../state/app_state.dart';
 import '../widgets/engagement_widgets.dart';
 import '../widgets/option_tile.dart';
+import '../widgets/question_figure.dart';
 import '../widgets/ui_helpers.dart';
 import 'result_screen.dart';
 
@@ -324,7 +325,7 @@ class _MockTestScreenState extends State<MockTestScreen>
                     ],
                   ),
                   const SizedBox(height: 10),
-                  Text(context.l(q.text), style: theme.textTheme.titleMedium),
+                  QuestionBody(q, style: theme.textTheme.titleMedium),
                   const SizedBox(height: 12),
                   for (var i = 0; i < q.options.length; i++)
                     OptionTile(
@@ -337,6 +338,7 @@ class _MockTestScreenState extends State<MockTestScreen>
                         setState(() => _answers[q.id] = i);
                         _persist();
                       },
+                      child: optionFigure(context, q, i),
                     ),
                 ],
               ),

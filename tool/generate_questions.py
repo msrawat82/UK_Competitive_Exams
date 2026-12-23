@@ -27,7 +27,8 @@ def _text(x):
 def _signature(q):
     """Same question + same right answer, ignoring case and spacing."""
     flat = lambda t: " ".join(_text(t).lower().split())
-    return (flat(q["q"]), flat(q["options"][q["answer"]]))
+    drawn = [q.get(k) for k in ("fig", "tbl", "of")]
+    return (flat(q["q"]), flat(q["options"][q["answer"]]), json.dumps(drawn, sort_keys=True) if any(drawn) else "")
 
 
 def hand_written_signatures():
@@ -57,6 +58,10 @@ def main():
         bank = module.build()
         from gen.enrich import enrich  # noqa: PLC0415
         enrich(bank.subject, module, bank, importlib.import_module('gen.common').new_rng(f'{name}:formats'))
+        if name in ("reasoning", "maths"):  # figure questions go after the others, so their ids stay put
+            visual = importlib.import_module("gen.visual")
+            made = visual.add_reasoning(bank) if name == "reasoning" else visual.add_maths(bank)
+            print(f"{name:14s} {made} figure questions")
         kept = []
         for q in bank.items:
             sig = _signature(q)

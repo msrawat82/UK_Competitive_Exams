@@ -10,6 +10,8 @@ app).  This step then copies into assets/content/pyq/ only what a candidate can 
   * questions that are complete: not flagged as garbled, with a lost passage, table, figure or
     list, or with a stem the scan cut short.
 
+figures.py then adds back the figure questions listed in figures.json (retyped and redrawn in drawn.py).
+
 Run it alone after changing answer_keys.json:  python3 tool/pyq/publish.py
 (./dev.sh pyq runs the whole chain from the PDFs.)
 """
@@ -22,6 +24,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import answers  # noqa: E402
+import figures  # noqa: E402
 
 ROOT = HERE.parent.parent
 ASSETS = ROOT / "assets" / "content" / "pyq"
@@ -116,6 +119,7 @@ def main():
     answers.PYQ = FULL
     answers.main()
     prune()
+    figures.add()
     return 0
 
 

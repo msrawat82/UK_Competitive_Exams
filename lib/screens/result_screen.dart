@@ -10,6 +10,8 @@ import '../state/lang_scope.dart';
 import '../state/purchases.dart';
 import '../widgets/engagement_widgets.dart';
 import '../widgets/explanation_widgets.dart';
+import '../widgets/option_tile.dart';
+import '../widgets/question_figure.dart';
 import '../widgets/scoring_widgets.dart';
 import '../widgets/ui_helpers.dart';
 import 'mock_test_screen.dart';
@@ -337,12 +339,25 @@ class _ReviewTile extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                  child: Text(context.l(question.text),
-                      style: theme.textTheme.bodyLarge)),
+                  child:
+                      QuestionBody(question, style: theme.textTheme.bodyLarge)),
               SaveQuestionButton(question.id),
             ],
           ),
           const SizedBox(height: 8),
+          // Options that are figures are shown, not just named.
+          if (question.optionFigures != null)
+            for (var i = 0; i < question.options.length; i++)
+              OptionTile(
+                index: i,
+                text: context.l(question.options[i]),
+                state: i == question.answer
+                    ? OptionState.correct
+                    : i == chosen
+                        ? OptionState.wrong
+                        : OptionState.idle,
+                child: optionFigure(context, question, i),
+              ),
           Text(
             '${context.t('your_answer')}: '
             '${chosen == null ? context.t('not_attempted') : context.l(question.options[chosen!])}',

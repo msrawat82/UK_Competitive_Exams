@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:uk_learning_app/data/mock_test.dart';
+import 'package:uk_learning_app/data/models.dart';
 
 import 'test_helpers.dart';
 
@@ -14,6 +15,17 @@ void main() {
 
   String norm(String s) =>
       s.toLowerCase().replaceAll(RegExp(r'\s+'), ' ').trim();
+
+  // Two questions may share their words and differ only in what is drawn.
+  String drawing(Question q) => [
+        for (final f in [q.figure, ...?q.optionFigures])
+          if (f != null) '${f.shapes}',
+        if (q.table != null)
+          '${[
+            for (final r in q.table!.rows)
+              for (final c in r) c.en
+          ]}',
+      ].join();
 
   group('every question', () {
     test('has a unique id', () {
@@ -121,8 +133,8 @@ void main() {
       final byText = <String, String>{};
       final dupes = <String>[];
       for (final q in repo.questions) {
-        final key =
-            '${q.subject}|${norm(q.text.en)}|${norm(q.options[q.answer].en)}';
+        final key = '${q.subject}|${norm(q.text.en)}|'
+            '${norm(q.options[q.answer].en)}|${drawing(q)}';
         final prev = byText[key];
         if (prev != null) {
           dupes.add('$prev = ${q.id}: ${q.text.en}');
@@ -142,12 +154,13 @@ void main() {
       final correct = <String, Set<String>>{};
       for (final q in repo.questions) {
         correct
-            .putIfAbsent('${q.subject}|${norm(q.text.en)}', () => {})
+            .putIfAbsent(
+                '${q.subject}|${norm(q.text.en)}|${drawing(q)}', () => {})
             .add(norm(q.options[q.answer].en));
       }
       final bad = <String>[];
       for (final q in repo.questions) {
-        final all = correct['${q.subject}|${norm(q.text.en)}']!;
+        final all = correct['${q.subject}|${norm(q.text.en)}|${drawing(q)}']!;
         for (var i = 0; i < q.options.length; i++) {
           if (i != q.answer && all.contains(norm(q.options[i].en))) {
             bad.add(

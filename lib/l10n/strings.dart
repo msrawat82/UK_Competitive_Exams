@@ -111,8 +111,12 @@ class Strings {
     'pyq_restart': ['Clear my answers', 'मेरे उत्तर हटाएँ'],
     'tab_pyq': ['Previous Years Questions', 'पिछले वर्षों के प्रश्न'],
     'pyq_keyed_note': [
-      'Real papers with the official answers. Answer each question, then tap Finish to see your marks and every right answer. Where the printed paper has a question in one language only, the other language is a translation (marked on the question).',
-      'आधिकारिक उत्तरों के साथ वास्तविक प्रश्नपत्र। हर प्रश्न हल करें, फिर समाप्त दबाकर अपने अंक और सही उत्तर देखें। जहाँ मुद्रित प्रश्नपत्र में प्रश्न केवल एक भाषा में है, वहाँ दूसरी भाषा अनुवाद है (प्रश्न पर अंकित)।'
+      'Real previous years questions. Answer each one, then tap Finish to see your marks and the right answers. Where an answer is not from an official key, the question says so.',
+      'पिछले वर्षों के वास्तविक प्रश्न। हर प्रश्न हल करें, फिर समाप्त दबाकर अपने अंक और सही उत्तर देखें। जहाँ उत्तर आधिकारिक कुंजी से नहीं है, वहाँ प्रश्न पर यह लिखा है।'
+    ],
+    'pyq_unofficial': [
+      'Answer not from an official key',
+      'उत्तर आधिकारिक कुंजी से नहीं है'
     ],
     'pyq_translated_en': [
       'This English version is a translation; the printed paper has this question in Hindi only.',
@@ -450,7 +454,7 @@ class Strings {
       'Your selection starts here',
       'आपका चयन यहीं से शुरू होता है'
     ],
-    'banner_stamp': ['ALWAYS READY!', 'हमेशा तैयार!'],
+    'banner_stamp': ['ALWAYS PREPARED!', 'हमेशा तैयार!'],
     'hero_subtitle': [
       'Hindi-first, made only for Uttarakhand, and works offline. Notes, real-pattern mock tests, district GK and current affairs – from day one to the night before the exam.',
       'हिंदी-प्रथम, केवल उत्तराखंड के लिए, और बिना इंटरनेट के भी। नोट्स, परीक्षा पैटर्न मॉक टेस्ट, ज़िलेवार सामान्य ज्ञान और समसामयिकी – पहले दिन से परीक्षा की पिछली रात तक।',
