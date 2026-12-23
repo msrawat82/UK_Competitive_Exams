@@ -458,17 +458,25 @@ class Strings {
     'qualified': ['Qualified', 'उत्तीर्ण / अर्ह'],
     'not_qualified': ['Not qualified', 'अनुत्तीर्ण / अनर्ह'],
     'hero_greeting': [
-      'Preparation + last-minute revision',
+      'PREPARATION + LAST-MINUTE REVISION',
       'तैयारी + अंतिम समय का रिवीज़न'
     ],
     'hero_title': [
       'Your selection starts here',
       'आपका चयन यहीं से शुरू होता है'
     ],
-    'banner_stamp': ['ALWAYS PREPARED!', 'हमेशा तैयार!'],
-    'hero_subtitle': [
-      'Hindi-first, made only for Uttarakhand, and works offline. Notes, real-pattern mock tests, district GK and current affairs – from day one to the night before the exam.',
-      'हिंदी-प्रथम, केवल उत्तराखंड के लिए, और बिना इंटरनेट के भी। नोट्स, परीक्षा पैटर्न मॉक टेस्ट, ज़िलेवार सामान्य ज्ञान और समसामयिकी – पहले दिन से परीक्षा की पिछली रात तक।',
+    // Under the logo on the home page.
+    'banner_motto': ['ALWAYS PREPARED!', 'हमेशा तैयार!'],
+    // The banner's words. "Works Offline" and "Hindi-first" are in the box
+    // below them (hero_bilingual), so they are not repeated here.
+    'hero_made_for': ['Made for Uttarakhand.', 'उत्तराखंड के लिए बनाया गया।'],
+    'hero_contents': [
+      'Notes, real-pattern mock tests, detailed district GK and current affairs.',
+      'नोट्स, परीक्षा पैटर्न मॉक टेस्ट, विस्तृत ज़िलेवार सामान्य ज्ञान और समसामयिकी।'
+    ],
+    'hero_promise': [
+      'From day one to the night before the exam.',
+      'पहले दिन से परीक्षा की पिछली रात तक।'
     ],
     'last_title': [
       'Exam in a few days? Revise fast.',
@@ -490,7 +498,7 @@ class Strings {
     'hero_questions': ['{n} questions', '{n} प्रश्न'],
     'hero_topics': ['{n} study topics', '{n} अध्ययन टॉपिक'],
     'hero_bilingual': [
-      'Hindi-first · Works offline',
+      'Hindi-first · Works Offline',
       'हिंदी-प्रथम · बिना इंटरनेट के'
     ],
     'stat_mocks': ['Mock tests', 'मॉक टेस्ट'],
@@ -532,7 +540,7 @@ class Strings {
       'Opens in Hindi; switch any page to English in one tap – just like the bilingual exam paper.',
       'ऐप हिंदी में खुलता है; एक टैप में कोई भी पेज अंग्रेज़ी में बदलें – द्विभाषी प्रश्नपत्र की तरह।',
     ],
-    'ben_offline_title': ['Works offline', 'बिना इंटरनेट के'],
+    'ben_offline_title': ['Works Offline', 'बिना इंटरनेट के'],
     'ben_offline_text': [
       'Notes and tests are inside the app – study anywhere, even in villages with weak network.',
       'नोट्स एवं टेस्ट ऐप के अंदर – कमज़ोर नेटवर्क वाले गाँवों में भी पढ़ें।',
@@ -581,6 +589,15 @@ class Strings {
     'tip_5': [
       'Practise maths and reasoning daily – speed comes only with practice.',
       'गणित एवं तर्कशक्ति का रोज़ अभ्यास करें – गति अभ्यास से ही आती है।'
+    ],
+    'copyright': [
+      '© 2026 Ghaam Labs. All rights reserved.',
+      '© 2026 Ghaam Labs. सर्वाधिकार सुरक्षित।'
+    ],
+    'copyright_title': ['Copyright', 'कॉपीराइट'],
+    'property_note': [
+      'This app, its design and its original content are the property of Ghaam Labs. Previous years question papers and official notices belong to the bodies that issued them.',
+      'यह ऐप, इसका डिज़ाइन और इसकी मौलिक सामग्री Ghaam Labs की संपत्ति है। पिछले वर्षों के प्रश्नपत्र और आधिकारिक अधिसूचनाएँ उन्हें जारी करने वाली संस्थाओं की हैं।'
     ],
     'footer_disclaimer': [
       'Independent learning app – not affiliated with any government body.',

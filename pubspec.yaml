@@ -34,3 +34,4 @@ flutter:
     - assets/content/questions/
     - assets/content/questions/generated/
     - assets/content/pyq/
+    - assets/branding/logo.png

@@ -43,6 +43,10 @@ class _MockTestScreenState extends State<MockTestScreen>
   int _index = 0;
   late int _remaining = widget.test.durationSeconds;
   Timer? _timer;
+
+  /// Changes every second, so that only the clock is redrawn and not the
+  /// whole question page.
+  final _clock = ValueNotifier<int>(0);
   bool _submitted = false;
 
   /// Set once the learner has left or submitted: nothing more is saved.
@@ -75,6 +79,7 @@ class _MockTestScreenState extends State<MockTestScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
+    _clock.dispose();
     super.dispose();
   }
 
@@ -108,7 +113,8 @@ class _MockTestScreenState extends State<MockTestScreen>
 
   void _tick() {
     if (!mounted || _submitted) return;
-    setState(() => _remaining--);
+    _remaining--;
+    _clock.value++;
     if (_remaining <= 0) {
       _submit(timeUp: true);
     } else if (++_ticks % 15 == 0) {
@@ -238,7 +244,6 @@ class _MockTestScreenState extends State<MockTestScreen>
     final q = test.allQuestions[_index];
     final section = test.sectionAt(_index);
     final isLast = _index == test.questionCount - 1;
-    final lowTime = _remaining <= 60;
 
     final header = barTitle(
         context,
@@ -262,36 +267,44 @@ class _MockTestScreenState extends State<MockTestScreen>
             Center(
               child: MediaQuery.withClampedTextScaling(
                 maxScaleFactor: 1.2,
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: lowTime
-                        ? wrongColor
-                        : theme.colorScheme.secondaryContainer,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.timer_outlined,
-                          size: 18,
-                          color: lowTime
-                              ? Colors.white
-                              : theme.colorScheme.onSecondaryContainer),
-                      const SizedBox(width: 4),
-                      Text(
-                        formatDuration(_remaining),
-                        style: TextStyle(
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                          fontWeight: FontWeight.w600,
-                          color: lowTime
-                              ? Colors.white
-                              : theme.colorScheme.onSecondaryContainer,
-                        ),
+                child: ValueListenableBuilder<int>(
+                  valueListenable: _clock,
+                  builder: (context, _, __) {
+                    final lowTime = _remaining <= 60;
+                    return Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: lowTime
+                            ? wrongColor
+                            : theme.colorScheme.secondaryContainer,
+                        borderRadius: BorderRadius.circular(16),
                       ),
-                    ],
-                  ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.timer_outlined,
+                              size: 18,
+                              color: lowTime
+                                  ? Colors.white
+                                  : theme.colorScheme.onSecondaryContainer),
+                          const SizedBox(width: 4),
+                          Text(
+                            formatDuration(_remaining),
+                            style: TextStyle(
+                              fontFeatures: const [
+                                FontFeature.tabularFigures()
+                              ],
+                              fontWeight: FontWeight.w600,
+                              color: lowTime
+                                  ? Colors.white
+                                  : theme.colorScheme.onSecondaryContainer,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
                 ),
               ),
             ),

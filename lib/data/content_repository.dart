@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../widgets/diagram_view.dart';
@@ -73,86 +74,76 @@ class ContentRepository {
 
   static const _base = 'assets/content';
 
+  /// How many background workers share the parsing of the question bank.
+  static const _workers = 4;
+
   static Future<ContentRepository> load(AssetBundle bundle) async {
-    final examsJson = await bundle.loadString('$_base/exams.json');
-    final subjectsJson = await bundle.loadString('$_base/subjects.json');
+    // Not cached: the parsed content is kept, so holding the text as well
+    // would only take memory.
+    Future<String?> read(String name) async {
+      try {
+        return await bundle.loadString('$_base/$name', cache: false);
+      } catch (_) {
+        return null; // An optional file that this build does not have.
+      }
+    }
+
+    // Asked first, so that the web app does not request files that are not there.
+    final bundled =
+        (await AssetManifest.loadFromAssetBundle(bundle)).listAssets().toSet();
+    Future<Uint8List?> readBytes(String name) async {
+      // Not every subject has both a hand-written and a generated file.
+      if (!bundled.contains('$_base/$name')) return null;
+      final data = await bundle.load('$_base/$name');
+      return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+    }
+
+    final examsJson = (await read('exams.json'))!;
+    final subjectsJson = (await read('subjects.json'))!;
     final subjectIds = (jsonDecode(subjectsJson) as List)
         .map((s) => (s as Map<String, dynamic>)['id'] as String);
 
     // Each subject's questions live in questions/<subject id>.json (written by
     // hand) and questions/generated/<subject id>.json (tool/generate_questions.py).
-    final questionFiles = <String>[];
-    for (final id in subjectIds) {
-      for (final path in [
-        '$_base/questions/$id.json',
-        '$_base/questions/generated/$id.json'
-      ]) {
-        try {
-          questionFiles.add(await bundle.loadString(path));
-        } catch (_) {
-          // No file of this kind for the subject.
-        }
-      }
-    }
-    String? factFiles;
-    try {
-      factFiles = await bundle.loadString('$_base/notes_generated.json');
-    } catch (_) {
-      // No generated fact files.
-    }
-    String? extraNotes;
-    try {
-      extraNotes = await bundle.loadString('$_base/notes_extra.json');
-    } catch (_) {
-      // No extra notes.
-    }
-    String? areas;
-    try {
-      areas = await bundle.loadString('$_base/areas.json');
-    } catch (_) {
-      // No area names.
-    }
-    String? districts;
-    try {
-      districts = await bundle.loadString('$_base/districts.json');
-    } catch (_) {
-      // No district profiles.
-    }
-    String? currentAffairs;
-    try {
-      currentAffairs = await bundle.loadString('$_base/current_affairs.json');
-    } catch (_) {
-      // No capsule.
-    }
-    String? stateMap;
-    try {
-      stateMap = await bundle.loadString('$_base/uk_map.json');
-    } catch (_) {
-      // No state map.
-    }
-    String? diagrams;
-    try {
-      diagrams = await bundle.loadString('$_base/diagrams.json');
-    } catch (_) {
-      // No diagrams.
-    }
-    String? links;
-    try {
-      links = await bundle.loadString('$_base/links.json');
-    } catch (_) {
-      // No official links.
-    }
-    String? writing;
-    try {
-      writing = await bundle.loadString('$_base/writing.json');
-    } catch (_) {
-      // No writing sets.
-    }
+    final questionFiles = (await Future.wait([
+      for (final id in subjectIds) ...[
+        readBytes('questions/$id.json'),
+        readBytes('questions/generated/$id.json'),
+      ]
+    ]))
+        .nonNulls
+        .toList();
+
+    final [
+      facts,
+      extraNotes,
+      areas,
+      districts,
+      currentAffairs,
+      stateMap,
+      diagrams,
+      links,
+      writing
+    ] = await Future.wait([
+      for (final name in const [
+        'notes_generated.json',
+        'notes_extra.json',
+        'areas.json',
+        'districts.json',
+        'current_affairs.json',
+        'uk_map.json',
+        'diagrams.json',
+        'links.json',
+        'writing.json',
+      ])
+        read(name)
+    ]);
+
     return ContentRepository.fromJsonStrings(
       examsJson: examsJson,
       subjectsJson: subjectsJson,
-      questionFiles: questionFiles,
-      factFilesJson: factFiles,
+      parsedQuestions: await _parseInParallel(questionFiles),
+      factFilesJson: facts,
       extraNotesJson: extraNotes,
       writingJson: writing,
       areasJson: areas,
@@ -164,10 +155,49 @@ class ContentRepository {
     );
   }
 
+  /// Parses the question files on several cores at once (on the web, one after
+  /// another) and returns their questions in the order of the files.
+  static Future<List<Question>> _parseInParallel(List<Uint8List> files) async {
+    // Deal the files out by size, biggest first, to the least loaded worker.
+    final bySize = List.generate(files.length, (i) => i)
+      ..sort((a, b) => files[b].length.compareTo(files[a].length));
+    final shares = List.generate(_workers, (_) => <int>[]);
+    final load = List.filled(_workers, 0);
+    for (final i in bySize) {
+      final w = load.indexOf(load.reduce(min));
+      shares[w].add(i);
+      load[w] += files[i].length;
+    }
+    final parsed = await Future.wait([
+      for (final share in shares)
+        compute(_parseQuestions, [for (final i in share) files[i]])
+    ]);
+    final byFile = List<List<Question>>.filled(files.length, const []);
+    for (var w = 0; w < _workers; w++) {
+      for (var k = 0; k < shares[w].length; k++) {
+        byFile[shares[w][k]] = parsed[w][k];
+      }
+    }
+    return [for (final questions in byFile) ...questions];
+  }
+
+  static List<List<Question>> _parseQuestions(List<Uint8List> files) {
+    // Reads straight from the bytes, without first making one huge string.
+    final reader = utf8.decoder.fuse(json.decoder);
+    return [
+      for (final file in files)
+        [
+          for (final q in reader.convert(file) as List)
+            Question.fromJson(q as Map<String, dynamic>)
+        ]
+    ];
+  }
+
   factory ContentRepository.fromJsonStrings({
     required String examsJson,
     required String subjectsJson,
-    required List<String> questionFiles,
+    List<String> questionFiles = const [],
+    List<Question> parsedQuestions = const [],
     String? factFilesJson,
     String? extraNotesJson,
     String? writingJson,
@@ -203,6 +233,7 @@ class ContentRepository {
       return Subject.fromJson(map);
     });
     final questions = <Question>[
+      ...parsedQuestions,
       for (final file in questionFiles)
         ...(jsonDecode(file) as List)
             .map((q) => Question.fromJson(q as Map<String, dynamic>)),

@@ -11,7 +11,7 @@ This folder keeps the home-screen banner used up to version 0.1.3+8, before it w
 
 To bring it back:
 
-1. In `lib/screens/home_screen.dart`, in `_HeroBanner.build`, swap `SelectionBannerArt()` for
-   `HimalayaArt(mountainHeight: 238)` and restore `const SizedBox(height: 213)` at the end of `_heroContent`.
+1. In `lib/screens/home_screen.dart`, in `_HeroBanner.build`, put `HimalayaArt(mountainHeight: 238)` behind the
+   words and add `const SizedBox(height: 213)` at the end of `_heroContent` (the old code in this folder shows how).
 2. Set `hero_title` in `lib/l10n/strings.dart` back to "One app for every Uttarakhand exam" /
    "उत्तराखंड की हर परीक्षा के लिए एक ऐप", and update the two tests that look for that text.

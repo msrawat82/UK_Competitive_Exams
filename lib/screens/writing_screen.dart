@@ -50,6 +50,10 @@ class _WritingTestScreenState extends State<WritingTestScreen>
   late int _remaining = widget.paper.durationMinutes * 60;
   int _index = 0;
   Timer? _timer;
+
+  /// Changes every second, so that only the clock is redrawn and not the
+  /// whole writing page.
+  final _clock = ValueNotifier<int>(0);
   bool _finished = false;
   int _ticks = 0;
   Timer? _typingTimer;
@@ -75,7 +79,8 @@ class _WritingTestScreenState extends State<WritingTestScreen>
     }
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted || _finished) return;
-      setState(() => _remaining--);
+      _remaining--;
+      _clock.value++;
       if (_remaining <= 0) {
         _finish();
       } else if (++_ticks % 10 == 0) {
@@ -120,6 +125,7 @@ class _WritingTestScreenState extends State<WritingTestScreen>
     WidgetsBinding.instance.removeObserver(this);
     _typingTimer?.cancel();
     _timer?.cancel();
+    _clock.dispose();
     for (final c in _controllers) {
       c.dispose();
     }
@@ -193,7 +199,6 @@ class _WritingTestScreenState extends State<WritingTestScreen>
     final task = tasks[_index];
     final controller = _controllers[_index];
     final words = countWords(controller.text);
-    final lowTime = _remaining <= 300;
 
     final header = barTitle(
         context,
@@ -216,26 +221,32 @@ class _WritingTestScreenState extends State<WritingTestScreen>
             Center(
               child: MediaQuery.withClampedTextScaling(
                 maxScaleFactor: 1.2,
-                child: Container(
-                  margin: const EdgeInsets.only(right: 8),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: lowTime
-                        ? wrongColor
-                        : theme.colorScheme.secondaryContainer,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Text(
-                    formatDuration(max(0, _remaining)),
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                      color: lowTime
-                          ? Colors.white
-                          : theme.colorScheme.onSecondaryContainer,
-                    ),
-                  ),
+                child: ValueListenableBuilder<int>(
+                  valueListenable: _clock,
+                  builder: (context, _, __) {
+                    final lowTime = _remaining <= 300;
+                    return Container(
+                      margin: const EdgeInsets.only(right: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: lowTime
+                            ? wrongColor
+                            : theme.colorScheme.secondaryContainer,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Text(
+                        formatDuration(max(0, _remaining)),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                          color: lowTime
+                              ? Colors.white
+                              : theme.colorScheme.onSecondaryContainer,
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ),
             ),

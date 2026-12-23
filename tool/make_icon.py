@@ -327,6 +327,11 @@ def main():
     res = "android/app/src/main/res"
     master = full_icon(1024)
     save(master, "assets/branding/icon_1024.png")
+    # The logo on the home page banner: the artwork alone, without the tile behind it.
+    art = foreground(1024)
+    art = art.crop(art.getbbox())
+    art.thumbnail((640, 640), Image.LANCZOS)
+    save(art, "assets/branding/logo.png")
 
     # Google Play listing icon: 512x512, square (Play rounds the corners).
     save(master.resize((512, 512), Image.LANCZOS), "store_listing/play_store_icon_512.png")
@@ -350,6 +355,9 @@ def main():
     # Web: favicon, home-screen icons and maskable icons (full bleed + margin).
     save(rounded(full_icon(192)).resize((48, 48), Image.LANCZOS), "web/favicon.png")
     save(rounded(full_icon(192)), "web/icons/Icon-192.png")
+    # Browsers also look for these two names on their own.
+    rounded(full_icon(192)).save(ROOT / "web/favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+    save(full_icon(180), "web/apple-touch-icon.png")
     save(rounded(master.resize((512, 512), Image.LANCZOS)), "web/icons/Icon-512.png")
     mask512 = full_icon(512, fit=0.82)
     save(mask512, "web/icons/Icon-maskable-512.png")

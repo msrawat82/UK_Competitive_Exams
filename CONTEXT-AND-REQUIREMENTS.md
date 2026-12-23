@@ -116,7 +116,7 @@ It runs on Android (the main target) and in a web browser, both built from one F
   ("last 7 days": notes → practice → one mock a day → redo mistakes), Daily Challenge card, news section,
   Uttarakhand corner (districts, current affairs, recruitment alerts, official links and old papers).
 - Counts on the hero card (exams, questions, topics) come from the bundled content.
-- The hero card shows an appointment letter with an "ALWAYS PREPARED!" stamp (`lib/widgets/selection_banner_art.dart`) under
+- The hero card shows the Brahma Kamal logo with the motto "ALWAYS PREPARED!" under it, beside (on phones, above)
   the line "Your selection starts here". The earlier Himalaya banner is kept in `docs/archive/home_banner_himalaya/`
   (picture, old screen code and restore steps); its painter is still in `lib/widgets/himalaya_painter.dart`.
 

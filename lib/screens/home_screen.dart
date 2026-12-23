@@ -10,7 +10,6 @@ import '../l10n/strings.dart';
 import '../state/app_scope.dart';
 import '../state/lang_scope.dart';
 import '../widgets/engagement_widgets.dart';
-import '../widgets/selection_banner_art.dart';
 import '../widgets/ui_helpers.dart';
 import 'news_section.dart';
 import 'open_test.dart';
@@ -136,7 +135,7 @@ class HomeScreen extends StatelessWidget {
           const _TipCard(),
           const SizedBox(height: 16),
           Text(
-            context.t('footer_disclaimer'),
+            '${context.t('footer_disclaimer')}\n${context.t('copyright')}',
             textAlign: TextAlign.center,
             style: Theme.of(context)
                 .textTheme
@@ -184,68 +183,196 @@ class _HeroBanner extends StatelessWidget {
           ]),
         );
 
+    final words = _heroContent(context, theme, pill);
     return ClipRRect(
       borderRadius: BorderRadius.circular(20),
-      child: Stack(
-        children: [
-          const Positioned.fill(child: SelectionBannerArt(height: 190)),
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: _heroContent(context, theme, pill),
-          ),
-        ],
+      child: DecoratedBox(
+        decoration: const BoxDecoration(gradient: _sky),
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: LayoutBuilder(builder: (context, box) {
+            // Side by side where there is room: the logo with its motto down
+            // the left, the words beside it.
+            if (box.maxWidth >= 640) {
+              final side = (box.maxWidth * 0.28).clamp(165.0, 330.0);
+              return Row(
+                children: [
+                  SizedBox(width: side, child: const _LogoWithMotto()),
+                  const SizedBox(width: 20),
+                  Expanded(child: words),
+                ],
+              );
+            }
+            // On a phone the logo and motto sit above the words.
+            return Column(
+              children: [
+                const SizedBox(width: 180, child: _LogoWithMotto()),
+                const SizedBox(height: 16),
+                words,
+              ],
+            );
+          }),
+        ),
       ),
     );
   }
+
+  /// The banner's deep navy, darker at the top.
+  static const _sky = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF0B1F4D), Color(0xFF16337D)],
+  );
 
   Widget _heroContent(BuildContext context, ThemeData theme,
       Widget Function(Object, String, {bool big}) pill) {
     final lang = context.lang;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            const Icon(Icons.wb_twilight, color: Color(0xFFFFD59E), size: 30),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                context.t('hero_greeting'),
-                style: theme.textTheme.titleMedium?.copyWith(
-                    color: Colors.white,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800),
-              ),
-            ),
-          ],
+        Text(
+          context.t('hero_greeting'),
+          textAlign: TextAlign.center,
+          style: theme.textTheme.titleMedium?.copyWith(
+              color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 10),
         Text(
           context.t('hero_title'),
+          textAlign: TextAlign.center,
           style: theme.textTheme.headlineSmall
               ?.copyWith(color: Colors.white, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 6),
-        Text(context.t('hero_subtitle'),
+        Text(context.t('hero_made_for'),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white)),
+        const SizedBox(height: 4),
+        Text(context.t('hero_contents'),
+            textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white70)),
+        const SizedBox(height: 4),
+        Text(context.t('hero_promise'),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium
+                ?.copyWith(color: Colors.white, fontWeight: FontWeight.w800)),
         const SizedBox(height: 14),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            pill(Icons.assignment_outlined,
-                Strings.format('hero_exams', lang, {'n': exams})),
-            pill(Icons.quiz_outlined,
-                Strings.format('hero_questions', lang, {'n': questions})),
-            pill(Icons.menu_book_outlined,
-                Strings.format('hero_topics', lang, {'n': topics})),
-            pill('lang', context.t('hero_bilingual'), big: true),
-          ],
-        ),
-        const SizedBox(height: 190),
+        // What sets the app apart comes first, on a line of its own.
+        pill('lang', context.t('hero_bilingual'), big: true),
+        const SizedBox(height: 10),
+        _HeroCounts([
+          (
+            Icons.assignment_outlined,
+            Strings.format('hero_exams', lang, {'n': exams})
+          ),
+          (
+            Icons.quiz_outlined,
+            Strings.format('hero_questions', lang, {'n': questions})
+          ),
+          (
+            Icons.menu_book_outlined,
+            Strings.format('hero_topics', lang, {'n': topics})
+          ),
+        ], pill: pill),
       ],
     );
   }
+}
+
+/// The three counts, always on one line: as pills where there is room, else as
+/// three boxes of one width and height with the icon on top.
+class _HeroCounts extends StatelessWidget {
+  const _HeroCounts(this.counts, {required this.pill});
+
+  final List<(IconData, String)> counts;
+  final Widget Function(Object, String, {bool big}) pill;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
+        if (box.maxWidth >= MediaQuery.textScalerOf(context).scale(460)) {
+          // Shrinks a little, rather than overflow, if a wide font needs it.
+          return FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              children: [
+                for (final (i, (icon, text)) in counts.indexed) ...[
+                  if (i > 0) const SizedBox(width: 8),
+                  pill(icon, text),
+                ],
+              ],
+            ),
+          );
+        }
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, (icon, text)) in counts.indexed) ...[
+                if (i > 0) const SizedBox(width: 8),
+                Expanded(
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: const Color(0x4D0B1636),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: const Color(0x40FFFFFF)),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(icon, size: 18, color: Colors.white),
+                        const SizedBox(height: 4),
+                        Text(text,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600)),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        );
+      });
+}
+
+/// The app's logo, as large as the space it is given.
+class _Logo extends StatelessWidget {
+  const _Logo();
+
+  @override
+  Widget build(BuildContext context) => Image.asset('assets/branding/logo.png',
+      width: double.infinity,
+      fit: BoxFit.fitWidth,
+      excludeFromSemantics: true,
+      filterQuality: FilterQuality.medium);
+}
+
+/// The logo with the app's motto under it.
+class _LogoWithMotto extends StatelessWidget {
+  const _LogoWithMotto();
+
+  @override
+  Widget build(BuildContext context) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const _Logo(),
+          // Shrinks to the logo's width rather than break onto two lines.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              context.t('banner_motto'),
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: const Color(0xFFFFD59E),
+                  fontWeight: FontWeight.w800,
+                  // Spaced capitals in English; spacing would break up Hindi.
+                  letterSpacing: context.lang == AppLang.en ? 1.5 : 0),
+            ),
+          ),
+        ],
+      );
 }
 
 /// "Why this app?" – benefit cards in a responsive grid.

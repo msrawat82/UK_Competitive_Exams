@@ -16,6 +16,9 @@ IDS = {"Almora": "almora", "Bageshwar": "bageshwar", "Chamoli": "chamoli", "Cham
        "Garhwal": "pauri", "Hardwar": "haridwar", "Nainital": "nainital", "Pithoragarh": "pithoragarh",
        "Rudraprayag": "rudraprayag", "Tehri Garhwal": "tehri", "Udham Singh Nagar": "usnagar", "Uttarkashi": "uttarkashi"}
 TOL = float(sys.argv[3]) if len(sys.argv) > 3 else 0.004
+# A name goes at its district's area centre, except where that falls on a border
+# (curved districts): there it is placed by hand, well inside the district.
+LABELS = {"dehradun": [0.099, 0.3844]}
 
 def dp(pts, tol):
     if len(pts) < 3:
@@ -55,6 +58,6 @@ for k, r in rings.items():
     for (x1, y1), (x2, y2) in zip(norm, norm[1:] + norm[:1]):
         c = x1*y2 - x2*y1; A += c; cx += (x1+x2)*c; cy += (y1+y2)*c
     A /= 2
-    res["districts"][k] = {"points": norm, "label": [round(cx/(6*A), 4), round(cy/(6*A), 4)]}
+    res["districts"][k] = {"points": norm, "label": LABELS.get(k, [round(cx/(6*A), 4), round(cy/(6*A), 4)])}
     print(k, len(r))
 json.dump(res, open(out, "w"), separators=(",", ":"))
