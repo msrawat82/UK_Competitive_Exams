@@ -477,8 +477,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Screening test: no fixed pass mark. Candidates are shortlisted for Mains by category-wise cut-off. Sources differ on whether prelims has one 150-mark paper or two papers – confirm with the notification.",
-            "hi": "छँटनी परीक्षा: कोई निश्चित उत्तीर्णांक नहीं। मुख्य परीक्षा हेतु श्रेणीवार कट-ऑफ से चयन। प्रारंभिक में एक 150 अंकों का प्रश्नपत्र है या दो, इस पर स्रोतों में अंतर है – अधिसूचना से पुष्टि करें।"
+            "en": "Screening test: no fixed pass mark. Candidates are shortlisted for Mains by category-wise cut-off. Confirm in the notification whether prelims has one 150-mark paper or two papers.",
+            "hi": "छँटनी परीक्षा: कोई निश्चित उत्तीर्णांक नहीं। मुख्य परीक्षा हेतु श्रेणीवार कट-ऑफ से चयन। प्रारंभिक में 150 अंकों का एक प्रश्नपत्र है या दो, यह अधिसूचना से पुष्टि करें।"
           }
         }
       }
@@ -527,8 +527,8 @@
       "hi": "इंटरमीडिएट (12वीं) उत्तीर्ण; शारीरिक मानक लागू"
     },
     "applicants": {
-      "en": "~1.5 lakh applied (earlier round; single source)",
-      "hi": "~1.5 लाख आवेदन (पिछला चक्र; एकल स्रोत)"
+      "en": "About 1.5 lakh applied in an earlier round (unofficial figure)",
+      "hi": "पिछले चक्र में लगभग 1.5 लाख आवेदन (अनौपचारिक आँकड़ा)"
     },
     "official_site": "https://sssc.uk.gov.in",
     "verify": true,
@@ -649,8 +649,8 @@
     "official_site": "https://sssc.uk.gov.in",
     "verify": true,
     "notes": {
-      "en": "100 questions, 100 marks, 2 hours, 1/4 mark deducted per wrong answer. The real subject section is specific to your teaching subject; this mock mixes the subjects available. Sources differ on the exact section split.",
-      "hi": "100 प्रश्न, 100 अंक, 2 घंटे, प्रत्येक गलत उत्तर पर 1/4 अंक कटौती। वास्तविक विषय खंड आपके शिक्षण विषय का होता है; यह मॉक उपलब्ध विषयों को मिलाता है। खंडवार विभाजन पर स्रोतों में अंतर है।"
+      "en": "100 questions, 100 marks, 2 hours, 1/4 mark deducted per wrong answer. The real subject section is specific to your teaching subject; this mock mixes the subjects available. Confirm the section split in the notification.",
+      "hi": "100 प्रश्न, 100 अंक, 2 घंटे, प्रत्येक गलत उत्तर पर 1/4 अंक कटौती। वास्तविक विषय खंड आपके शिक्षण विषय का होता है; यह मॉक उपलब्ध विषयों को मिलाता है। खंडवार विभाजन अधिसूचना से पुष्टि करें।"
     },
     "papers": [
       {
@@ -966,8 +966,8 @@
     "official_site": "https://sssc.uk.gov.in",
     "verify": true,
     "notes": {
-      "en": "Pattern of the 2022 Junior Assistant paper: General Knowledge/General Studies 75 and General Hindi 25 (100 questions, 2 hours, 1/4 negative marking), then a qualifying Hindi typing test. The 2026 Junior Assistant & Stenographer notice reportedly lists a 140-mark written exam of 2½ hours – confirm the current pattern.",
-      "hi": "2022 कनिष्ठ सहायक प्रश्नपत्र का पैटर्न: सामान्य ज्ञान/सामान्य अध्ययन 75 एवं सामान्य हिंदी 25 (100 प्रश्न, 2 घंटे, 1/4 ऋणात्मक अंकन), फिर अर्हक हिंदी टंकण परीक्षा। 2026 की कनिष्ठ सहायक एवं आशुलिपिक विज्ञप्ति में कथित रूप से 2½ घंटे की 140 अंकों की लिखित परीक्षा है – वर्तमान पैटर्न की पुष्टि करें।"
+      "en": "Pattern of the 2022 Junior Assistant paper: General Knowledge/General Studies 75 and General Hindi 25 (100 questions, 2 hours, 1/4 negative marking), then a qualifying Hindi typing test. The 2026 Junior Assistant & Stenographer notification may use a different pattern (a 140-mark written exam of 2½ hours) – confirm it before you prepare.",
+      "hi": "2022 कनिष्ठ सहायक प्रश्नपत्र का पैटर्न: सामान्य ज्ञान/सामान्य अध्ययन 75 एवं सामान्य हिंदी 25 (100 प्रश्न, 2 घंटे, 1/4 ऋणात्मक अंकन), फिर अर्हक हिंदी टंकण परीक्षा। 2026 की कनिष्ठ सहायक एवं आशुलिपिक विज्ञप्ति में पैटर्न अलग हो सकता है (2½ घंटे की 140 अंकों की लिखित परीक्षा) – तैयारी से पहले पुष्टि करें।"
     },
     "papers": [
       {
@@ -1816,8 +1816,8 @@
             "ST": 33
           },
           "note": {
-            "en": "Minimum qualifying marks: UR/EWS 35%, SC/ST/OBC 33% (confirm in the notification). Sources differ on negative marking (none or −0.25); this mock uses none. Central government reservation applies: SC 15%, ST 7.5%, OBC 27%, EWS 10%.",
-            "hi": "न्यूनतम अर्हक अंक: अनारक्षित/ईडब्ल्यूएस 35%, एससी/एसटी/ओबीसी 33% (अधिसूचना से पुष्टि करें)। ऋणात्मक अंकन पर स्रोतों में अंतर (नहीं या −0.25); यह मॉक बिना ऋणात्मक अंकन के है। केंद्र सरकार का आरक्षण लागू: एससी 15%, एसटी 7.5%, ओबीसी 27%, ईडब्ल्यूएस 10%।"
+            "en": "Minimum qualifying marks: UR/EWS 35%, SC/ST/OBC 33% (confirm in the notification). Also confirm negative marking there (none, or −0.25); this mock uses none. Central government reservation applies: SC 15%, ST 7.5%, OBC 27%, EWS 10%.",
+            "hi": "न्यूनतम अर्हक अंक: अनारक्षित/ईडब्ल्यूएस 35%, एससी/एसटी/ओबीसी 33% (अधिसूचना से पुष्टि करें)। ऋणात्मक अंकन (नहीं या −0.25) भी वहीं से पुष्टि करें; यह मॉक बिना ऋणात्मक अंकन के है। केंद्र सरकार का आरक्षण लागू: एससी 15%, एसटी 7.5%, ओबीसी 27%, ईडब्ल्यूएस 10%।"
           }
         }
       }
@@ -1942,8 +1942,8 @@
             "ST": 33
           },
           "note": {
-            "en": "Minimum qualifying marks: UR/EWS 35%, SC/ST/OBC 33% (confirm in the notification). Wrong answers cost 0.25 marks. Central government reservation applies: SC 15%, ST 7.5%, OBC 27%, EWS 10%.",
-            "hi": "न्यूनतम अर्हक अंक: अनारक्षित/ईडब्ल्यूएस 35%, एससी/एसटी/ओबीसी 33% (अधिसूचना से पुष्टि करें)। गलत उत्तर पर 0.25 अंक कटते हैं। केंद्र सरकार का आरक्षण लागू: एससी 15%, एसटी 7.5%, ओबीसी 27%, ईडब्ल्यूएस 10%।"
+            "en": "Minimum qualifying marks: UR/EWS 35%, SC/ST/OBC 33% (confirm in the notification). Also confirm negative marking there (none, or −0.25); this mock uses none. Central government reservation applies: SC 15%, ST 7.5%, OBC 27%, EWS 10%.",
+            "hi": "न्यूनतम अर्हक अंक: अनारक्षित/ईडब्ल्यूएस 35%, एससी/एसटी/ओबीसी 33% (अधिसूचना से पुष्टि करें)। ऋणात्मक अंकन (नहीं या −0.25) भी वहीं से पुष्टि करें; यह मॉक बिना ऋणात्मक अंकन के है। केंद्र सरकार का आरक्षण लागू: एससी 15%, एसटी 7.5%, ओबीसी 27%, ईडब्ल्यूएस 10%।"
           }
         }
       }
@@ -2557,8 +2557,8 @@
       "hi": "12वीं उत्तीर्ण"
     },
     "applicants": {
-      "en": "Not found in the research",
-      "hi": "शोध में आंकड़ा नहीं मिला"
+      "en": "See the official notification",
+      "hi": "आधिकारिक अधिसूचना देखें"
     },
     "official_site": "https://ssc.gov.in",
     "verify": true,
@@ -2897,14 +2897,14 @@
       "hi": "संबंधित इंजीनियरी शाखा में मान्यता प्राप्त विश्वविद्यालय की डिग्री (आयु सीमा हेतु अधिसूचना देखें)"
     },
     "applicants": {
-      "en": "193 posts in the 2026 notice (sources differ)",
-      "hi": "2026 की विज्ञप्ति में 193 पद (स्रोतों में अंतर)"
+      "en": "193 posts (2026 notification; confirm the number there)",
+      "hi": "193 पद (2026 की विज्ञप्ति; संख्या वहीं से पुष्टि करें)"
     },
     "official_site": "https://psc.uk.gov.in",
     "verify": true,
     "notes": {
-      "en": "Sources agree on General Studies, General English and General Hindi (100 questions each, 2 hours) plus two 180-question technical papers (3 hours, 2 marks each) in your branch, then an interview. One newer coaching page lists the general papers differently (Hindi + English together, and a separate Uttarakhand Studies paper). Each question that is wrong loses a quarter of its marks. Confirm in the official notification before you rely on any figure.",
-      "hi": "स्रोतों में सामान्य अध्ययन, सामान्य अंग्रेज़ी व सामान्य हिंदी (प्रत्येक 100 प्रश्न, 2 घंटे) तथा आपकी शाखा के दो तकनीकी प्रश्नपत्र (180 प्रश्न, 3 घंटे, प्रत्येक 2 अंक) और फिर साक्षात्कार पर सहमति है। एक नया कोचिंग पृष्ठ सामान्य प्रश्नपत्र अलग बताता है (हिंदी-अंग्रेज़ी साथ, और अलग उत्तराखंड अध्ययन)। प्रत्येक गलत उत्तर पर उस प्रश्न के अंकों का चौथाई भाग कटता है। किसी भी आँकड़े पर भरोसा करने से पहले आधिकारिक अधिसूचना देखें।"
+      "en": "General Studies, General English and General Hindi (100 questions each, 2 hours), two 180-question technical papers (3 hours, 2 marks each) in your branch, then an interview. The general papers may be arranged differently (Hindi and English together, with a separate Uttarakhand Studies paper). Each wrong answer loses a quarter of the question's marks. Confirm in the official notification before you rely on any figure.",
+      "hi": "सामान्य अध्ययन, सामान्य अंग्रेज़ी व सामान्य हिंदी (प्रत्येक 100 प्रश्न, 2 घंटे), आपकी शाखा के दो तकनीकी प्रश्नपत्र (180 प्रश्न, 3 घंटे, प्रत्येक 2 अंक) और फिर साक्षात्कार। सामान्य प्रश्नपत्रों का विभाजन अलग हो सकता है (हिंदी-अंग्रेज़ी साथ, और अलग उत्तराखंड अध्ययन)। प्रत्येक गलत उत्तर पर उस प्रश्न के अंकों का चौथाई भाग कटता है। किसी भी आँकड़े पर भरोसा करने से पहले आधिकारिक अधिसूचना देखें।"
     },
     "papers": [
       {
@@ -2938,8 +2938,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
-            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+            "en": "Merit exam: final selection is on total written marks plus the interview, so the cut-off depends on vacancies. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       },
@@ -2967,8 +2967,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
-            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+            "en": "Merit exam: final selection is on total written marks plus the interview, so the cut-off depends on vacancies. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       },
@@ -2996,8 +2996,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
-            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+            "en": "Merit exam: final selection is on total written marks plus the interview, so the cut-off depends on vacancies. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       },
@@ -3025,8 +3025,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
-            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+            "en": "Merit exam: final selection is on total written marks plus the interview, so the cut-off depends on vacancies. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       },
@@ -3054,8 +3054,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
-            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+            "en": "Merit exam: final selection is on total written marks plus the interview, so the cut-off depends on vacancies. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       },
@@ -3083,8 +3083,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
-            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+            "en": "Merit exam: final selection is on total written marks plus the interview, so the cut-off depends on vacancies. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       },
@@ -3112,8 +3112,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
-            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+            "en": "Merit exam: final selection is on total written marks plus the interview, so the cut-off depends on vacancies. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       },
@@ -3141,8 +3141,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
-            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+            "en": "Merit exam: final selection is on total written marks plus the interview, so the cut-off depends on vacancies. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       },
@@ -3170,8 +3170,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: there is no fixed pass mark in the sources I found. Final selection is on total written marks plus the interview, so the cut-off depends on vacancies.",
-            "hi": "मेरिट परीक्षा: मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है। अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है।"
+            "en": "Merit exam: final selection is on total written marks plus the interview, so the cut-off depends on vacancies. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: अंतिम चयन कुल लिखित अंक एवं साक्षात्कार से होता है, अतः कट-ऑफ पदों पर निर्भर है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       }
@@ -3224,8 +3224,8 @@
       "hi": "संबंधित इंजीनियरी शाखा में मान्यता प्राप्त संस्थान का डिप्लोमा (आयु लगभग 21 से 42; अधिसूचना देखें)"
     },
     "applicants": {
-      "en": "1,097 posts in the 2023 notice (the last full notice I found)",
-      "hi": "2023 की विज्ञप्ति में 1,097 पद (मिली अंतिम पूर्ण विज्ञप्ति)"
+      "en": "1,097 posts (2023 notification)",
+      "hi": "1,097 पद (2023 की विज्ञप्ति)"
     },
     "official_site": "https://psc.uk.gov.in",
     "verify": true,
@@ -3258,8 +3258,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: selection is on total written marks. I found no fixed pass mark in the sources.",
-            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है।"
+            "en": "Merit exam: selection is on total written marks. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       },
@@ -3287,8 +3287,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: selection is on total written marks. I found no fixed pass mark in the sources.",
-            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है।"
+            "en": "Merit exam: selection is on total written marks. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       },
@@ -3316,8 +3316,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: selection is on total written marks. I found no fixed pass mark in the sources.",
-            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है।"
+            "en": "Merit exam: selection is on total written marks. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       },
@@ -3345,8 +3345,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: selection is on total written marks. I found no fixed pass mark in the sources.",
-            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है।"
+            "en": "Merit exam: selection is on total written marks. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       },
@@ -3374,8 +3374,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: selection is on total written marks. I found no fixed pass mark in the sources.",
-            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है।"
+            "en": "Merit exam: selection is on total written marks. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       },
@@ -3403,8 +3403,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: selection is on total written marks. I found no fixed pass mark in the sources.",
-            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है।"
+            "en": "Merit exam: selection is on total written marks. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       },
@@ -3432,8 +3432,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: selection is on total written marks. I found no fixed pass mark in the sources.",
-            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है।"
+            "en": "Merit exam: selection is on total written marks. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       },
@@ -3461,8 +3461,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Merit exam: selection is on total written marks. I found no fixed pass mark in the sources.",
-            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। मिले स्रोतों में कोई निश्चित उत्तीर्णांक नहीं है।"
+            "en": "Merit exam: selection is on total written marks. Check the notification for any minimum qualifying marks.",
+            "hi": "मेरिट परीक्षा: चयन कुल लिखित अंकों पर होता है। न्यूनतम अर्हक अंक अधिसूचना में देखें।"
           }
         }
       }
@@ -3515,14 +3515,14 @@
       "hi": "संबंधित विषय में स्नातक (विज्ञान, वानिकी, कृषि, इंजीनियरी आदि); आयु लगभग 21 से 42 (अधिसूचना देखें)"
     },
     "applicants": {
-      "en": "31 to 46 posts in the 2025 notice (sources differ)",
-      "hi": "2025 की विज्ञप्ति में 31 से 46 पद (स्रोतों में अंतर)"
+      "en": "31 to 46 posts (2025 notification; confirm the number there)",
+      "hi": "31 से 46 पद (2025 की विज्ञप्ति; संख्या वहीं से पुष्टि करें)"
     },
     "official_site": "https://psc.uk.gov.in",
     "verify": true,
     "notes": {
-      "en": "Stages: Prelims (this module), then Mains (descriptive: General Knowledge, English, Hindi and two optional subjects), a physical standards test and an interview. Prelims: 150 questions in 2 hours with a quarter mark cut for each wrong answer. Sources differ on the split (100 General Studies + 50 General Aptitude here). Mains papers and optional subjects are not in the app.",
-      "hi": "चरण: प्रारंभिक (यह मॉड्यूल), फिर मुख्य (वर्णनात्मक: सामान्य ज्ञान, अंग्रेज़ी, हिंदी एवं दो वैकल्पिक विषय), शारीरिक मानक परीक्षण एवं साक्षात्कार। प्रारंभिक: 2 घंटे में 150 प्रश्न, प्रत्येक गलत उत्तर पर चौथाई अंक कटता है। विभाजन पर स्रोतों में अंतर है (यहाँ 100 सामान्य अध्ययन + 50 सामान्य अभिक्षमता)। मुख्य प्रश्नपत्र एवं वैकल्पिक विषय ऐप में नहीं हैं।"
+      "en": "Stages: Prelims (this module), then Mains (descriptive: General Knowledge, English, Hindi and two optional subjects), a physical standards test and an interview. Prelims: 150 questions in 2 hours with a quarter mark cut for each wrong answer. This mock splits them as 100 General Studies + 50 General Aptitude; confirm the split in the notification. Mains papers and optional subjects are not in the app.",
+      "hi": "चरण: प्रारंभिक (यह मॉड्यूल), फिर मुख्य (वर्णनात्मक: सामान्य ज्ञान, अंग्रेज़ी, हिंदी एवं दो वैकल्पिक विषय), शारीरिक मानक परीक्षण एवं साक्षात्कार। प्रारंभिक: 2 घंटे में 150 प्रश्न, प्रत्येक गलत उत्तर पर चौथाई अंक कटता है। इस मॉक में 100 सामान्य अध्ययन + 50 सामान्य अभिक्षमता हैं; विभाजन अधिसूचना से पुष्टि करें। मुख्य प्रश्नपत्र एवं वैकल्पिक विषय ऐप में नहीं हैं।"
     },
     "papers": [
       {
@@ -3567,8 +3567,8 @@
         "scoring": {
           "type": "merit",
           "note": {
-            "en": "Prelims is only a screening paper (its marks do not count in the final merit). The qualifying mark was not in the sources I found.",
-            "hi": "प्रारंभिक परीक्षा केवल छँटनी हेतु है (अंक अंतिम मेरिट में नहीं जुड़ते)। मिले स्रोतों में अर्हक अंक नहीं है।"
+            "en": "Prelims is only a screening paper (its marks do not count in the final merit). Check the notification for the qualifying mark.",
+            "hi": "प्रारंभिक परीक्षा केवल छँटनी हेतु है (अंक अंतिम मेरिट में नहीं जुड़ते)। अर्हक अंक अधिसूचना में देखें।"
           }
         }
       }
@@ -3623,8 +3623,8 @@
     "official_site": "https://psc.uk.gov.in",
     "verify": true,
     "notes": {
-      "en": "The real written test is about your own subject only: sources describe 100 objective questions for 200 marks in 2 hours, followed by an interview, but they are not consistent. The app has no degree-level subject questions yet. The practice paper here covers general awareness (Uttarakhand, general studies, English, Hindi and aptitude) only, and is not the real paper. Tell us your subject if you want it added.",
-      "hi": "वास्तविक लिखित परीक्षा केवल आपके विषय पर होती है: स्रोतों के अनुसार 2 घंटे में 200 अंकों के 100 वस्तुनिष्ठ प्रश्न और फिर साक्षात्कार, पर स्रोत एकमत नहीं हैं। ऐप में अभी स्नातकोत्तर स्तर के विषय प्रश्न नहीं हैं। यहाँ का अभ्यास प्रश्नपत्र केवल सामान्य जागरूकता (उत्तराखंड, सामान्य अध्ययन, अंग्रेज़ी, हिंदी एवं अभिक्षमता) का है, वास्तविक प्रश्नपत्र नहीं। विषय जुड़वाने हेतु बताएँ।"
+      "en": "The real written test is on your own subject only (usually 100 objective questions for 200 marks in 2 hours, followed by an interview; confirm in the notification). The app has no degree-level subject questions yet. The practice paper here covers general awareness (Uttarakhand, general studies, English, Hindi and aptitude) only, and is not the real paper. Tell us your subject if you want it added.",
+      "hi": "वास्तविक लिखित परीक्षा केवल आपके विषय पर होती है (प्रायः 2 घंटे में 200 अंकों के 100 वस्तुनिष्ठ प्रश्न और फिर साक्षात्कार; अधिसूचना से पुष्टि करें)। ऐप में अभी स्नातकोत्तर स्तर के विषय प्रश्न नहीं हैं। यहाँ का अभ्यास प्रश्नपत्र केवल सामान्य जागरूकता (उत्तराखंड, सामान्य अध्ययन, अंग्रेज़ी, हिंदी एवं अभिक्षमता) का है, वास्तविक प्रश्नपत्र नहीं। विषय जुड़वाने हेतु बताएँ।"
     },
     "papers": [
       {

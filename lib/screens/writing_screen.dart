@@ -13,6 +13,7 @@ import '../state/app_scope.dart';
 import '../state/app_state.dart';
 import '../state/lang_scope.dart';
 import '../widgets/ui_helpers.dart';
+import '../widgets/fit_text.dart';
 
 /// Timed practice for a descriptive paper: one written task at a time with
 /// a word counter. Finishing opens the model answers for self-marking.
@@ -194,6 +195,11 @@ class _WritingTestScreenState extends State<WritingTestScreen>
     final words = countWords(controller.text);
     final lowTime = _remaining <= 300;
 
+    final header = barTitle(
+        context,
+        '${context.l(widget.exam.shortName)} · ${Strings.format('set_n', lang, {
+              'n': widget.setIndex + 1
+            })}');
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -202,10 +208,8 @@ class _WritingTestScreenState extends State<WritingTestScreen>
       child: Scaffold(
         appBar: AppBar(
           flexibleSpace: const AppBarGradient(),
-          title: Text(
-              '${context.l(widget.exam.shortName)} · ${Strings.format('set_n', lang, {
-                'n': widget.setIndex + 1
-              })}'),
+          title: header.$1,
+          bottom: header.$2,
           actions: [
             const PageLangToggle(),
             HomeButton(onPressed: () => _confirmLeave(toHome: true)),
@@ -287,7 +291,7 @@ class _WritingTestScreenState extends State<WritingTestScreen>
                   const SizedBox(height: 12),
                   TextField(
                     controller: controller,
-                    minLines: 10,
+                    minLines: 8,
                     maxLines: null,
                     keyboardType: TextInputType.multiline,
                     onChanged: (_) {
@@ -442,7 +446,8 @@ class _WritingReviewScreenState extends State<WritingReviewScreen> {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const AppBarGradient(),
-        title: Text('${context.t('result')} · ${Strings.format('set_n', lang, {
+        title: FitText(
+            '${context.t('result')} · ${Strings.format('set_n', lang, {
               'n': widget.setIndex + 1
             })}'),
         actions: const [PageLangToggle(), HomeButton()],

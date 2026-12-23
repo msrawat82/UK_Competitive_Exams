@@ -7,6 +7,7 @@ import '../state/app_scope.dart';
 import '../state/lang_scope.dart';
 import '../widgets/ui_helpers.dart';
 import 'exam_screen.dart';
+import '../widgets/fit_text.dart';
 
 /// One of the three exam groups shown on the home page.
 class ExamGroup {
@@ -77,7 +78,7 @@ class CategoryScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
           flexibleSpace: const AppBarGradient(),
-          title: Text(context.t(group.titleKey)),
+          title: FitText(context.t(group.titleKey)),
           actions: const [PageLangToggle(), HomeButton()]),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
@@ -142,9 +143,7 @@ class _ExamCard extends StatelessWidget {
                             ?.copyWith(fontWeight: FontWeight.w700)),
                     const SizedBox(height: 4),
                     Text(context.l(exam.posts),
-                        style: theme.textTheme.bodySmall,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis),
+                        style: theme.textTheme.bodySmall),
                     const SizedBox(height: 8),
                     Wrap(
                       spacing: 6,
@@ -258,7 +257,6 @@ class _Tag extends StatelessWidget {
             child: Text(
               text,
               style: Theme.of(context).textTheme.labelSmall,
-              overflow: TextOverflow.ellipsis,
             ),
           ),
         ],

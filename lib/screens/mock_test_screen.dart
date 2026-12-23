@@ -16,6 +16,7 @@ import '../widgets/option_tile.dart';
 import '../widgets/question_figure.dart';
 import '../widgets/ui_helpers.dart';
 import 'result_screen.dart';
+import '../widgets/fit_text.dart';
 
 /// Timed, exam-style test with a question palette, mark-for-review and
 /// negative marking applied on submit.
@@ -239,6 +240,11 @@ class _MockTestScreenState extends State<MockTestScreen>
     final isLast = _index == test.questionCount - 1;
     final lowTime = _remaining <= 60;
 
+    final header = barTitle(
+        context,
+        '${context.l(test.exam.shortName)} · ${Strings.format('set_n', lang, {
+              'n': test.setIndex + 1
+            })}');
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -248,10 +254,8 @@ class _MockTestScreenState extends State<MockTestScreen>
         key: _scaffoldKey,
         appBar: AppBar(
           flexibleSpace: const AppBarGradient(),
-          title: Text(
-              '${context.l(test.exam.shortName)} · ${Strings.format('set_n', lang, {
-                'n': test.setIndex + 1
-              })}'),
+          title: header.$1,
+          bottom: header.$2,
           actions: [
             const PageLangToggle(),
             HomeButton(onPressed: () => _confirmLeave(toHome: true)),
@@ -312,7 +316,7 @@ class _MockTestScreenState extends State<MockTestScreen>
                       Flexible(
                         child: Chip(
                           label: Text(context.l(section.title),
-                              overflow: TextOverflow.ellipsis),
+                              softWrap: true, maxLines: 3),
                           visualDensity: VisualDensity.compact,
                         ),
                       ),

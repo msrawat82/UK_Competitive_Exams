@@ -21,6 +21,7 @@ import 'subject_screen.dart';
 import 'open_test.dart';
 import 'pyq_screens.dart';
 import 'uttarakhand_corner.dart';
+import '../widgets/fit_text.dart';
 
 /// One exam module: four tabs, Overview, Study, Mock Tests and Past Papers
 /// (the previous year papers of the exam, scored where an answer key exists).
@@ -29,6 +30,18 @@ class ExamScreen extends StatelessWidget {
 
   final Exam exam;
 
+  static Widget _tab(String label) => Tab(
+        height: 56,
+        child: MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 1.3,
+          child: FitText(label,
+              maxSize: 14,
+              maxLines: 3,
+              maxHeight: 54,
+              textAlign: TextAlign.center),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -36,17 +49,17 @@ class ExamScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           flexibleSpace: const AppBarGradient(),
-          title: Text(context.l(exam.shortName)),
+          title: FitText(context.l(exam.shortName)),
           actions: const [PageLangToggle(), HomeButton()],
           bottom: TabBar(
-            // The four tabs share the full width, Past Papers at the right
-            // end; a long label wraps to two lines instead of being cut off.
+            // The four tabs share the full width, Previous Years Questions at
+            // the right end; a long label wraps instead of being cut off.
             labelPadding: const EdgeInsets.symmetric(horizontal: 4),
             tabs: [
-              Tab(text: context.t('tab_overview')),
-              Tab(text: context.t('tab_study')),
-              Tab(text: context.t('tab_tests')),
-              Tab(text: context.t('tab_pyq')),
+              _tab(context.t('tab_overview')),
+              _tab(context.t('tab_study')),
+              _tab(context.t('tab_tests')),
+              _tab(context.t('tab_pyq')),
             ],
           ),
         ),
@@ -267,7 +280,7 @@ class _PaperCard extends StatelessWidget {
   }
 
   Widget _chip(String text) => Chip(
-        label: Text(text),
+        label: Text(text, softWrap: true, maxLines: 3),
         visualDensity: VisualDensity.compact,
         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       );
@@ -384,6 +397,7 @@ class _TestsTab extends StatelessWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        scrollable: true,
         title: Text(Strings.get('reset_exam', lang)),
         content: Text(Strings.get('reset_exam_body', lang)),
         actions: [
@@ -529,7 +543,13 @@ class _PaperTestsCard extends StatelessWidget {
                             style: theme.textTheme.labelMedium
                                 ?.copyWith(color: correctColor)),
                       ])
-                    : Text(context.t('free_sets_note'),
+                    : Text(
+                        setCount <= AccessPolicy.freeSets
+                            ? context.t('free_sets_all')
+                            : setCount == AccessPolicy.freeSets + 1
+                                ? context.t('free_sets_third')
+                                : Strings.format(
+                                    'free_sets_note', lang, {'n': setCount}),
                         style: theme.textTheme.labelMedium
                             ?.copyWith(color: theme.colorScheme.primary)),
                 const SizedBox(height: 10),

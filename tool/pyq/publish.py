@@ -10,6 +10,8 @@ app).  This step then copies into assets/content/pyq/ only what a candidate can 
   * questions that are complete: not flagged as garbled, with a lost passage, table, figure or
     list, or with a stem the scan cut short.
 
+repairs.py mends questions that came through damaged, and names the ones found by hand to be unusable.
+
 figures.py then adds back the figure questions listed in figures.json (retyped and redrawn in drawn.py).
 
 Run it alone after changing answer_keys.json:  python3 tool/pyq/publish.py
@@ -25,6 +27,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import answers  # noqa: E402
 import figures  # noqa: E402
+import repairs  # noqa: E402
 
 ROOT = HERE.parent.parent
 ASSETS = ROOT / "assets" / "content" / "pyq"
@@ -66,7 +69,7 @@ def incomplete(pid, q, key):
         return True
     if "[unreadable" in json.dumps(q, ensure_ascii=False):
         return True
-    if (pid, q["n"]) in MANUAL or NOTE_INCOMPLETE.search(note):
+    if (pid, q["n"]) in MANUAL or (pid, q["n"]) in repairs.DROP or NOTE_INCOMPLETE.search(note):
         return True
     stem = en + " " + hi
     if len(stem) < 300 and NEEDS_MISSING.search(stem) and not re.search(r"\btableau|\bpassage of\b", stem, re.I):
@@ -100,7 +103,7 @@ def prune():
             elif incomplete(row["id"], q, keys.get(row["id"], {}).get(str(q["n"]))):
                 dropped["incomplete"] += 1
             else:
-                keep.append(q)
+                keep.append(repairs.apply(row["id"], q))
         if not keep:
             continue
         paper["questions"] = keep

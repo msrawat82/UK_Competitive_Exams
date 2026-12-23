@@ -375,7 +375,7 @@ void main() {
       await tester.tap(find.byIcon(Icons.lock_outline).first);
       await tester.pumpAndSettle();
       expect(find.byType(UnlockScreen), findsOneWidget);
-      expect(find.text('Unlock all 20 sets'), findsWidgets);
+      expect(find.text('Unlock all sets for this exam'), findsWidgets);
       await tester.pageBack();
       await tester.pumpAndSettle();
       expect(find.byType(UnlockScreen), findsNothing);
@@ -398,7 +398,7 @@ void main() {
       final e = exam('utet');
       nav(tester).push(appRoute(UnlockScreen(exam: e)));
       await tester.pumpAndSettle();
-      expect(find.text('Unlock all 20 sets'), findsWidgets);
+      expect(find.text('Unlock all sets for this exam'), findsWidgets);
       expect(find.byType(FilledButton), findsWidgets);
     });
   });

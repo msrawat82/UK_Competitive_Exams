@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../cloud/browser_notifications.dart' as browser;
+import '../app_version.dart';
 import '../theme.dart';
 
 import '../data/models.dart';
@@ -12,6 +13,7 @@ import '../state/purchases.dart';
 import '../widgets/reset_dialog.dart';
 import '../widgets/ui_helpers.dart';
 import 'online_screens.dart';
+import '../widgets/fit_text.dart';
 
 /// Disclaimer and official sources. Google Play requires apps that present
 /// government-related information to state they are not a government app and
@@ -36,7 +38,7 @@ class AboutScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
           flexibleSpace: const AppBarGradient(),
-          title: Text(context.t('about')),
+          title: FitText(context.t('about')),
           actions: const [PageLangToggle(), HomeButton()]),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
@@ -121,7 +123,7 @@ class AboutScreen extends StatelessWidget {
               subtitle: SelectableText(url),
             ),
           const SizedBox(height: 16),
-          Text('${context.t('version')} 0.1.0',
+          Text('${context.t('version')} $appVersion',
               style: theme.textTheme.bodySmall),
         ],
       ),

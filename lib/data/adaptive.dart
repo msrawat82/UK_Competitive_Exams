@@ -73,7 +73,11 @@ List<Question> adaptiveQuestions(ContentRepository repo, AppState state,
   final wrong = state.mistakes.toSet();
   final queues = <List<Question>>[];
   for (final r in weak) {
-    final pool = questionsOf(repo, r)..shuffle(rng);
+    // Questions kept for mock tests come back only once answered wrongly there.
+    final pool = [
+      for (final q in questionsOf(repo, r))
+        if (!q.mockOnly || wrong.contains(q.id)) q
+    ]..shuffle(rng);
     int rank(Question q) =>
         wrong.contains(q.id) ? 0 : (state.seenQuestions.contains(q.id) ? 2 : 1);
     pool.sort((a, b) => rank(a).compareTo(rank(b)));

@@ -72,59 +72,97 @@ class MockTestBuilder {
     return hash;
   }
 
-  /// Each section's question pool in a fixed shuffled order.
-  static List<Question> _pool(
+  /// The questions a section draws on, each list in a fixed shuffled order:
+  /// those any paper may ask, and the figure questions reserved for this paper.
+  static (List<Question>, List<Question>) _pools(
       ContentRepository repo, Exam exam, ExamPaper paper, int sectionIndex) {
-    final pool = repo.questionsFor(paper.sections[sectionIndex].subjects)
-      ..sort((a, b) => a.id.compareTo(b.id));
-    pool.shuffle(Random(_seed('${exam.id}/${paper.id}/$sectionIndex')));
-    return _spread(pool);
+    final subjects = paper.sections[sectionIndex].subjects;
+    final key = '${exam.id}/${paper.id}';
+    List<Question> shuffled(List<Question> pool) => pool
+      ..sort((a, b) => a.id.compareTo(b.id))
+      ..shuffle(Random(_seed('$key/$sectionIndex')));
+    return (
+      shuffled([
+        for (final q in repo.questionsFor(subjects))
+          if (q.mock == null) q
+      ]),
+      _mixed(shuffled(repo.questionsReservedFor(key, subjects))),
+    );
   }
 
-  /// The same questions, with those that have a figure or table evenly spaced,
-  /// so that every set gets its share of them.
-  static List<Question> _spread(List<Question> pool) {
+  /// The same questions with each study area evenly spaced, so that every set
+  /// gets a mix of the kinds of figure.
+  static List<Question> _mixed(List<Question> pool) {
+    final count = <String?, int>{};
+    for (final q in pool) {
+      count[q.area] = (count[q.area] ?? 0) + 1;
+    }
+    final seen = <String?, int>{};
+    final place = <(double, int)>[];
+    for (var i = 0; i < pool.length; i++) {
+      final area = pool[i].area;
+      final k = seen[area] = (seen[area] ?? 0) + 1;
+      place.add(((k - 0.5) / count[area]!, i));
+    }
+    place.sort((a, b) {
+      final byPlace = a.$1.compareTo(b.$1);
+      return byPlace != 0 ? byPlace : a.$2.compareTo(b.$2);
+    });
+    return [for (final p in place) pool[p.$2]];
+  }
+
+  /// The same questions, with those that have a figure or table evenly spaced
+  /// among the others.
+  static List<Question> _spread(List<Question> questions) {
     final drawn = [
-      for (final q in pool)
+      for (final q in questions)
         if (q.hasFigure) q
     ];
-    if (drawn.isEmpty || drawn.length == pool.length) return pool;
+    if (drawn.isEmpty || drawn.length == questions.length) return questions;
     final plain = [
-      for (final q in pool)
+      for (final q in questions)
         if (!q.hasFigure) q
     ];
     var d = 0, p = 0;
     return [
-      for (var i = 0; i < pool.length; i++)
+      for (var i = 0; i < questions.length; i++)
         // Take a figure question whenever fewer than their share so far.
         if (p == plain.length ||
-            d * pool.length < (i + 1) * drawn.length - pool.length ~/ 2)
+            d * questions.length <
+                (i + 1) * drawn.length - questions.length ~/ 2)
           drawn[d++]
         else
           plain[p++]
     ];
   }
 
-  /// Builds set number [setIndex] (0-based). Set k takes the k-th block of
-  /// each section's fixed pool, so consecutive sets don't repeat questions
-  /// until the pool runs out; after that sets wrap around and mix questions.
+  /// Builds set number [setIndex] (0-based). The paper's own figure questions
+  /// are dealt out evenly over the offered sets, and set k fills the rest of
+  /// each section from the k-th block of the shared pool, so offered sets don't
+  /// repeat questions; sets beyond them wrap around and mix questions.
   /// A question is never used twice in one test. If a subject runs short, the
   /// time is scaled down in proportion (minimum 5 minutes).
   static MockTest build(ContentRepository repo, Exam exam, ExamPaper paper,
       {int setIndex = 0}) {
+    final offered = uniqueSets(repo, exam, paper);
     final used = <String>{};
     final sections = <MockSection>[];
     for (var i = 0; i < paper.sections.length; i++) {
       final section = paper.sections[i];
-      final pool = _pool(repo, exam, paper, i)
-          .where((q) => !used.contains(q.id))
-          .toList();
-      final n = min(section.questions, pool.length);
-      final start =
-          pool.isEmpty ? 0 : (setIndex * section.questions) % pool.length;
-      final picked = [
-        for (var k = 0; k < n; k++) pool[(start + k) % pool.length]
-      ];
+      final (all, reserved) = _pools(repo, exam, paper, i);
+      final plain = all.where((q) => !used.contains(q.id)).toList();
+      final drawn = reserved.where((q) => !used.contains(q.id)).toList();
+      final n = min(section.questions, plain.length + drawn.length);
+      // Figure questions dealt to the sets before this one, and to this one.
+      final before = drawn.length * setIndex ~/ offered;
+      var d = min(drawn.length * (setIndex + 1) ~/ offered - before, n);
+      final p = min(n - d, plain.length);
+      d = n - p;
+      final start = setIndex * section.questions - before;
+      final picked = _spread([
+        for (var k = 0; k < d; k++) drawn[(before + k) % drawn.length],
+        for (var k = 0; k < p; k++) plain[(start + k) % plain.length],
+      ]);
       if (picked.isEmpty) continue;
       used.addAll(picked.map((q) => q.id));
       sections.add(MockSection(
@@ -164,7 +202,8 @@ class MockTestBuilder {
     for (var i = 0; i < paper.sections.length; i++) {
       final need = paper.sections[i].questions;
       if (need == 0) continue;
-      unique = min(unique, _pool(repo, exam, paper, i).length ~/ need);
+      final (plain, drawn) = _pools(repo, exam, paper, i);
+      unique = min(unique, (plain.length + drawn.length) ~/ need);
     }
     return max(1, unique);
   }

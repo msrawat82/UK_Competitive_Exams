@@ -7,6 +7,7 @@ import '../state/lang_scope.dart';
 import '../theme.dart';
 import '../widgets/ui_helpers.dart';
 import 'practice_screen.dart';
+import '../widgets/fit_text.dart';
 
 const _garhwal = Color(0xFF1F5BFF);
 const _kumaon = Color(0xFF0E9F6E);
@@ -28,7 +29,7 @@ class DistrictsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const AppBarGradient(),
-        title: Text(context.t('districts_title')),
+        title: FitText(context.t('districts_title')),
         actions: const [PageLangToggle(), HomeButton()],
       ),
       body: ListView(
@@ -334,7 +335,7 @@ class DistrictScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const AppBarGradient(),
-        title: Text(context.l(d.name)),
+        title: FitText(context.l(d.name)),
         actions: const [PageLangToggle(), HomeButton()],
       ),
       body: ListView(

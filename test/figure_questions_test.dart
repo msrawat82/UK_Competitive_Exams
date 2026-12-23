@@ -34,6 +34,45 @@ void main() {
     }
   });
 
+  test('no figure question is in the mocks of two papers', () {
+    final owner = <String, String>{};
+    final wanted = <String, int>{};
+    for (final e in repo.exams) {
+      for (final p in e.papers.where((p) => !p.descriptive)) {
+        final key = '${e.id}/${p.id}';
+        for (var k = 0; k < MockTestBuilder.uniqueSets(repo, e, p); k++) {
+          final set = MockTestBuilder.build(repo, e, p, setIndex: k);
+          for (final q in set.allQuestions.where((q) => q.hasFigure)) {
+            expect(q.mock, key, reason: '${q.id} is reserved for ${q.mock}');
+            expect(owner[q.id], isNull,
+                reason: '${q.id}: ${owner[q.id]} and $key set ${k + 1}');
+            owner[q.id] = '$key set ${k + 1}';
+            wanted[key] = (wanted[key] ?? 0) + 1;
+          }
+        }
+      }
+    }
+    // Every question reserved for a paper is asked there.
+    expect(owner.length, drawn.length);
+    for (final q in drawn) {
+      expect(owner, contains(q.id), reason: '${q.mock} never asks ${q.id}');
+    }
+  });
+
+  test('questions kept for mock tests stay out of practice', () {
+    final kept = drawn.where((q) => q.mockOnly).toList();
+    expect(kept, isNotEmpty);
+    final practice = {
+      for (final q in repo.questionsFor(['maths', 'reasoning'])) q.id
+    };
+    expect(kept.where((q) => practice.contains(q.id)), isEmpty);
+    for (var day = 0; day < 60; day++) {
+      final today =
+          repo.dailyQuestions(DateTime(2027).add(Duration(days: day)));
+      expect(today.where((q) => q.mockOnly), isEmpty);
+    }
+  });
+
   test('figures that are options are four different drawings', () {
     final questions = drawn.where((q) => q.optionFigures != null).toList();
     expect(questions, isNotEmpty);

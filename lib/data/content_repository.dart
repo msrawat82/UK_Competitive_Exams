@@ -253,9 +253,23 @@ class ContentRepository {
     );
   }
 
+  /// The questions of these subjects that can be practised (those kept for one
+  /// paper's mock tests are left out).
   List<Question> questionsFor(Iterable<String> subjectIds) {
     final ids = subjectIds.toSet();
-    return questions.where((q) => ids.contains(q.subject)).toList();
+    return questions
+        .where((q) => !q.mockOnly && ids.contains(q.subject))
+        .toList();
+  }
+
+  /// The questions of these subjects reserved for the mock tests of [paper],
+  /// given as 'examId/paperId'.
+  List<Question> questionsReservedFor(
+      String paper, Iterable<String> subjectIds) {
+    final ids = subjectIds.toSet();
+    return questions
+        .where((q) => q.mock == paper && ids.contains(q.subject))
+        .toList();
   }
 
   late final Map<String, Question> _byId = {for (final q in questions) q.id: q};
@@ -270,7 +284,7 @@ class ContentRepository {
     final rng = Random(seed);
     final bySubject = <String, List<Question>>{};
     for (final q in questions) {
-      bySubject.putIfAbsent(q.subject, () => []).add(q);
+      if (!q.mockOnly) bySubject.putIfAbsent(q.subject, () => []).add(q);
     }
     for (final pool in bySubject.values) {
       pool.sort((a, b) => a.id.compareTo(b.id));

@@ -12,6 +12,7 @@ Future<void> confirmResetAll(BuildContext context) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
+      scrollable: true,
       title: Text(Strings.get('reset_all', lang)),
       content: Text(Strings.get('reset_all_body', lang)),
       actions: [

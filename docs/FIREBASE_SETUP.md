@@ -3,9 +3,10 @@
 The app works fully offline without this. Once Firebase is connected, two
 features switch on by themselves:
 
-- **Rankings** – after a full mock test, the result screen shows "Rank X of N",
-  "better than P %" and the top 10 for that exact set. Only the first attempt of
-  each set counts. Learners sign in anonymously (no phone number, no e-mail).
+- **Rankings** – after a full mock test, the result screen asks whether to
+  publish the score. Nothing is uploaded unless the learner taps "Publish my
+  score"; the screen then shows "Rank X of N", "better than P %" and the top 10
+  for that exact set. Only the first attempt of each set can be published. Learners sign in anonymously (no phone number, no e-mail).
 - **Job alerts** – Home → Uttarakhand corner → Job alerts. Learners turn on
   notifications, follow exams, and read the latest notices with a link to the
   official page.

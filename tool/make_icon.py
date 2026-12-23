@@ -2,12 +2,13 @@
 
 Usage:  python3 tool/make_icon.py          (needs Pillow and numpy)
 
-The artwork: a sunrise over snow-capped Himalayan peaks that rise out of an
-open book. Everything is drawn here, so the icon can be changed and rebuilt.
+The artwork: a Brahma Kamal, Uttarakhand's state flower, opening around a
+golden pen nib, with two leaves below that open like the pages of a book.
+Everything is drawn here, so the icon can be changed and rebuilt.
 
 Layers (for Android adaptive icons):
-  background  sky and ground (full bleed)
-  foreground  sun, peaks and book (kept inside the adaptive-icon safe zone)
+  background  deep teal with a soft glow (full bleed)
+  foreground  flower, nib and leaves (kept inside the adaptive-icon safe zone)
   monochrome  one-colour silhouette for Android 13 themed icons
 """
 import math
@@ -27,36 +28,31 @@ def hexc(h, a=255):
 
 
 # --------------------------------------------------------------------------
-# Scene description (design coordinates, 0..1024)
+# Scene description (design coordinates, 0..1024, centred on 512, 512)
 # --------------------------------------------------------------------------
 SKY_STOPS = [  # (position 0..1 from top, colour)
-    (0.00, "#0E1A58"),
-    (0.30, "#2440C4"),
-    (0.52, "#7A5BC8"),
-    (0.64, "#FF8F5A"),
-    (0.72, "#FFC070"),
-    (0.76, "#27337F"),
-    (1.00, "#0C1650"),
+    (0.00, "#0A2A4A"),
+    (0.55, "#0E4A5E"),
+    (1.00, "#06203A"),
 ]
-SUN = (772, 410, 92)  # x, y, radius
-# Peaks: apex, left foot x, right foot x, base y, ridge offset, snow line y,
-#        left rock, right rock, left snow, right snow
-PEAKS = [
-    dict(a=(196, 512), l=-40, r=420, by=800, ridge=30, snow=585,
-         rock_l="#3B4DA8", rock_r="#5C66C4", snow_l="#C9D5FF", snow_r="#FFE8CC"),
-    dict(a=(748, 540), l=520, r=1100, by=800, ridge=40, snow=610,
-         rock_l="#3A4BA6", rock_r="#6A67C0", snow_l="#C9D5FF", snow_r="#FFE3C2"),
-    dict(a=(444, 262), l=60, r=830, by=800, ridge=44, snow=470,
-         rock_l="#2D3F98", rock_r="#5560BE", snow_l="#D4DEFF", snow_r="#FFF2DE"),
+GLOW = (512, 452, 470)  # x, y, radius
+BASE = (512, 690)  # where the petals grow from
+# Petals, back to front: angle from upright (degrees), length, half width, base colour, tip colour
+PETALS = [
+    (-78, 340, 92, "#8FD3B0", "#E4F7D8"),
+    (78, 340, 92, "#8FD3B0", "#E4F7D8"),
+    (-52, 420, 108, "#D9E9B4", "#FFF9E2"),
+    (52, 420, 108, "#D9E9B4", "#FFF9E2"),
+    (-26, 478, 112, "#EDE6B8", "#FFFDF2"),
+    (26, 478, 112, "#EDE6B8", "#FFFDF2"),
+    (0, 512, 128, "#F4E7AE", "#FFFFFF"),
 ]
-GROUND_Y = 752
-GROUND = "#16256F"
-BOOK_CX = 512
-COVER = "#FF8A00"
-COVER_DARK = "#D96400"
-PAGE_L = "#EEF2FF"
-PAGE_R = "#FFFFFF"
-PAGE_LINE = "#C3CEF5"
+LEAF_DARK = "#0E9F6E"
+LEAF_LIGHT = "#34D399"
+NIB_TOP = "#FFC247"
+NIB_BOTTOM = "#F26B1D"
+NIB_INK = "#5A2A06"
+STAR = (770, 250, 46)  # x, y, radius
 
 
 # --------------------------------------------------------------------------
@@ -123,180 +119,171 @@ def fill_mask(layer, mask, color):
 # --------------------------------------------------------------------------
 # Layers
 # --------------------------------------------------------------------------
-def background(size):
-    c = Canvas(size)
-    return vertical_gradient(c.n, SKY_STOPS)
+def cubic(p0, c1, c2, p1, steps=32):
+    out = []
+    for i in range(steps + 1):
+        t = i / steps
+        u = 1 - t
+        out.append(tuple(u**3 * p0[k] + 3 * u * u * t * c1[k] + 3 * u * t * t * c2[k] + t**3 * p1[k]
+                         for k in (0, 1)))
+    return out
 
 
-def peak_masks(c):
-    """Per-peak face masks and the union mask of all peaks."""
-    union = c.mask()
-    shapes = []
-    for p in PEAKS:
-        ax, ay = p["a"]
-        base = [(p["l"], p["by"]), (ax, ay), (p["r"], p["by"])]
-        ridge_x = ax + p["ridge"]
-        left = c.mask()
-        ImageDraw.Draw(left).polygon(
-            c.pts([(p["l"], p["by"]), (ax, ay), (ridge_x, p["by"])]), fill=255)
-        right = c.mask()
-        ImageDraw.Draw(right).polygon(
-            c.pts([(ax, ay), (p["r"], p["by"]), (ridge_x, p["by"])]), fill=255)
-        whole = c.mask()
-        ImageDraw.Draw(whole).polygon(c.pts(base), fill=255)
-        union = ImageChops.lighter(union, whole)
-        shapes.append((p, left, right, whole))
-    return shapes, union
+def turned(points, angle, origin):
+    """Points given upright around (0, 0), turned by `angle` degrees and moved to `origin`."""
+    a = math.radians(angle)
+    ox, oy = origin
+    return [(ox + x * math.cos(a) - y * math.sin(a), oy + x * math.sin(a) + y * math.cos(a))
+            for x, y in points]
 
 
-def snow_mask(c, p):
-    """Everything above a zig-zag snow line."""
-    ax, ay = p["a"]
-    y0 = p["snow"]
-    pts = [(p["l"] - 80, -300), (p["r"] + 80, -300)]
-    x = p["r"] + 80
-    i = 0
-    while x > p["l"] - 80:
-        pts.append((x, y0 + (20 if i % 2 else -20) + (x - ax) * 0.0))
-        x -= 34
-        i += 1
+def petal(angle, length, half, origin):
+    """A pointed petal: narrow at the foot, full in the middle, sharp at the tip."""
+    tip = (0, -length)
+    right = cubic((0, 0), (half * 1.25, -length * 0.22), (half * 1.05, -length * 0.66), tip)
+    left = cubic(tip, (-half * 1.05, -length * 0.66), (-half * 1.25, -length * 0.22), (0, 0))
+    return turned(right + left[1:], angle, origin)
+
+
+def leaf(sign):
+    """One page-like leaf under the flower."""
+    bx, by = BASE[0], BASE[1] - 14
+    tip = (bx + sign * 338, by - 2)
+    top = cubic((bx, by + 30), (bx + sign * 90, by - 44), (bx + sign * 236, by - 56), tip)
+    under = cubic(tip, (bx + sign * 292, by + 120), (bx + sign * 130, by + 170), (bx, by + 122))
+    return top + under[1:]
+
+
+def nib():
+    """A fountain-pen nib standing in the heart of the flower."""
+    cx, by = BASE[0], BASE[1] + 22
+    tip = (cx, by - 372)
+    right = cubic(tip, (cx + 34, by - 290), (cx + 104, by - 226), (cx + 100, by - 148))
+    right += [(cx + 62, by - 34), (cx + 62, by)]
+    left = [(2 * cx - x, y) for x, y in reversed(right)]
+    return right + left
+
+
+def star(x, y, r):
+    """A four-point sparkle: the moment of success."""
+    pts = []
+    for i in range(4):
+        a = -math.pi / 2 + i * math.pi / 2
+        b = a + math.pi / 4
+        pts.append((x + r * math.cos(a), y + r * math.sin(a)))
+        pts.append((x + r * 0.24 * math.cos(b), y + r * 0.24 * math.sin(b)))
+    return pts
+
+
+def poly_mask(c, points):
     m = c.mask()
-    ImageDraw.Draw(m).polygon(c.pts(pts), fill=255)
+    ImageDraw.Draw(m).polygon(c.pts(points), fill=255)
     return m
 
 
-def book_shapes(c):
-    cx = BOOK_CX
-    top, bot = 736, 858
-
-    def page(sign):
-        o = (cx, top + 14)
-        t_out = (cx + sign * 252, top - 20)
-        edge = quad(o, (cx + sign * 96, top - 62), t_out)
-        b_out = (cx + sign * 252, top + 92)
-        b_in = (cx, bot)
-        under = quad(b_out, (cx + sign * 96, bot - 36), b_in)
-        return edge + [b_out] + under[1:] + [(cx, top + 14)]
-
-    def cover(sign):
-        grow = 22
-        o = (cx, top + 28)
-        t_out = (cx + sign * (252 + grow), top - 2)
-        edge = quad(o, (cx + sign * 100, top - 40), t_out)
-        b_out = (cx + sign * (252 + grow), top + 118)
-        b_in = (cx, bot + 26)
-        under = quad(b_out, (cx + sign * 100, bot - 8), b_in)
-        return edge + [b_out] + under[1:] + [(cx, top + 28)]
-
-    return page(-1), page(1), cover(-1), cover(1)
+def shaded(c, points, start, end, a, b):
+    """Fills a shape with a gradient running from design point `a` to design point `b`."""
+    n = c.n
+    (x0, y0), (x1, y1) = c.pt(*a), c.pt(*b)
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    dx, dy = x1 - x0, y1 - y0
+    t = np.clip(((xx - x0) * dx + (yy - y0) * dy) / (dx * dx + dy * dy), 0, 1)
+    s, e = np.array(hexc(start)[:3], np.float32), np.array(hexc(end)[:3], np.float32)
+    rgb = (s + (e - s) * t[..., None]).astype(np.uint8)
+    out = Image.fromarray(rgb, "RGB").convert("RGBA")
+    out.putalpha(poly_mask(c, points))
+    return out
 
 
-def foreground(size, transform=None, with_sun=True):
+def background(size):
+    c = Canvas(size)
+    img = vertical_gradient(c.n, SKY_STOPS)
+    gx, gy, gr = GLOW
+    glow = radial(c.n, *c.pt(gx, gy), gr * c.px, (96, 214, 196), 0.55)
+    return Image.alpha_composite(img, glow)
+
+
+def nib_cuts(c, mask, fill):
+    """The slit and the breather hole of the nib, painted with `fill` on `mask`."""
+    d = ImageDraw.Draw(mask)
+    cx, by = BASE[0], BASE[1] + 22
+    scale = c.pt(1, 0)[0] - c.pt(0, 0)[0]
+    d.line(c.pts([(cx, by - 368), (cx, by - 168)]), fill=fill, width=int(13 * scale))
+    x, y = c.pt(cx, by - 150)
+    r = 27 * scale
+    d.ellipse([x - r, y - r, x + r, y + r], fill=fill)
+
+
+def foreground(size, transform=None):
     c = Canvas(size, transform)
     layer = c.layer()
-    scale = (transform(1, 0)[0] - transform(0, 0)[0]) if transform else 1
+    scale = c.pt(1, 0)[0] - c.pt(0, 0)[0]
 
-    # sun glow and disc
-    sx, sy, sr = SUN
-    if with_sun:
-        gx, gy = c.pt(sx, sy)
-        glow = radial(c.n, gx, gy, 330 * c.px * scale, (255, 206, 120), 0.65)
-        layer = Image.alpha_composite(layer, glow)
-        sun = c.mask()
-        ex, ey = c.pt(sx, sy)
-        rr = sr * c.px * scale
-        ImageDraw.Draw(sun).ellipse([ex - rr, ey - rr, ex + rr, ey + rr], fill=255)
-        disc = vertical_gradient(c.n, [(0, "#FFF6CF"), (1, "#FFC94D")])
-        layer.paste(disc, (0, 0), sun)
+    def over(image):
+        return Image.alpha_composite(layer, image)
 
-    # peaks, far to near
-    shapes, _ = peak_masks(c)
-    for p, left, right, whole in shapes:
-        fill_mask(layer, left, hexc(p["rock_l"]))
-        fill_mask(layer, right, hexc(p["rock_r"]))
-        snow = snow_mask(c, p)
-        fill_mask(layer, ImageChops.multiply(left, snow), hexc(p["snow_l"]))
-        fill_mask(layer, ImageChops.multiply(right, snow), hexc(p["snow_r"]))
+    def shadow(points, strength=90, spread=15, drop=9):
+        m = poly_mask(c, [(x, y + drop) for x, y in points])
+        m = m.filter(ImageFilter.GaussianBlur(spread * scale))
+        soft = Image.new("RGBA", layer.size, hexc("#041322", 0))
+        soft.putalpha(m.point(lambda v: v * strength // 255))
+        return over(soft)
 
-    # ground with a gently wavy edge
-    ground = []
-    x = -2000
-    while x <= W + 2000:
-        ground.append((x, GROUND_Y + 9 * math.sin(x / 62.0)))
-        x += 30
-    ground += [(W + 2000, 1500), (-2000, 1500)]
-    gm = c.mask()
-    ImageDraw.Draw(gm).polygon(c.pts(ground), fill=255)
-    fill_mask(layer, gm, hexc(GROUND))
+    for angle, length, half, start, end in PETALS:
+        shape = petal(angle, length, half, BASE)
+        tip = turned([(0, -length)], angle, BASE)[0]
+        layer = shadow(shape)
+        layer = over(shaded(c, shape, start, end, BASE, tip))
+        # a fine midrib
+        rib = turned([(0, -length * 0.16), (0, -length * 0.84)], angle, BASE)
+        line = c.layer()
+        ImageDraw.Draw(line).line(c.pts(rib), fill=hexc("#C9B766", 120), width=max(1, int(5 * scale)))
+        layer = over(line)
 
-    # book: soft shadow, cover rim, pages, spine, page lines
-    pl, pr, cl, cr = book_shapes(c)
-    sh = c.mask()
-    ex0, ey0 = c.pt(BOOK_CX - 300, 850)
-    ex1, ey1 = c.pt(BOOK_CX + 300, 930)
-    ImageDraw.Draw(sh).ellipse([ex0, ey0, ex1, ey1], fill=110)
-    sh = sh.filter(ImageFilter.GaussianBlur(14 * c.px))
-    fill_mask(layer, sh, hexc("#050B33"))
-    for shape in (cl, cr):
-        m = c.mask()
-        ImageDraw.Draw(m).polygon(c.pts(shape), fill=255)
-        fill_mask(layer, m, hexc(COVER_DARK))
-    # lighter strip along the top of the cover
-    for shape, sign in ((cl, -1), (cr, 1)):
-        m = c.mask()
-        ImageDraw.Draw(m).polygon(c.pts(shape), fill=255)
-        shifted = ImageChops.offset(m, 0, int(-11 * c.px))
-        rim = ImageChops.subtract(m, shifted)
-        fill_mask(layer, rim, hexc(COVER))
-    for shape, col in ((pl, PAGE_L), (pr, PAGE_R)):
-        m = c.mask()
-        ImageDraw.Draw(m).polygon(c.pts(shape), fill=255)
-        fill_mask(layer, m, hexc(col))
-    d = ImageDraw.Draw(layer)
-    d.line(c.pts([(BOOK_CX, 750), (BOOK_CX, 858)]), fill=hexc("#AEBBEA"), width=int(5 * c.px))
     for sign in (-1, 1):
-        for k, dy in enumerate((26, 52, 78)):
-            line = quad((BOOK_CX + sign * 24, 742 + dy), (BOOK_CX + sign * 110, 706 + dy),
-                        (BOOK_CX + sign * 214, 722 + dy), 16)
-            d.line(c.pts(line), fill=hexc(PAGE_LINE), width=int(4 * c.px))
+        shape = leaf(sign)
+        layer = shadow(shape, 120, 18, 14)
+        layer = over(shaded(c, shape, LEAF_DARK, LEAF_LIGHT, (BASE[0], BASE[1] + 110),
+                            (BASE[0] + sign * 320, BASE[1] - 40)))
+        line = c.layer()
+        bx, by = BASE[0], BASE[1] - 14
+        for dy, reach in ((58, 250), (88, 190)):
+            curve = quad((bx + sign * 22, by + dy + 8), (bx + sign * reach * 0.5, by + dy - 40),
+                         (bx + sign * reach, by + dy - 48), 20)
+            ImageDraw.Draw(line).line(c.pts(curve), fill=hexc("#E9FFF4", 190), width=max(1, int(8 * scale)))
+        layer = over(line)
 
+    body = nib()
+    layer = shadow(body, 130, 14, 10)
+    layer = over(shaded(c, body, NIB_TOP, NIB_BOTTOM, (BASE[0], BASE[1] - 340), (BASE[0], BASE[1] + 20)))
+    cuts = c.mask()
+    nib_cuts(c, cuts, 255)
+    ink = Image.new("RGBA", layer.size, hexc(NIB_INK, 0))
+    ink.putalpha(cuts)
+    layer = over(ink)
+
+    sx, sy, sr = STAR
+    halo = radial(c.n, *c.pt(sx, sy), sr * 2.6 * scale, (255, 214, 120), 0.7)
+    layer = over(halo)
+    layer = over(shaded(c, star(sx, sy, sr), "#FFF3C4", "#FFC247", (sx, sy - sr), (sx, sy + sr)))
     return layer.resize((size, size), Image.LANCZOS)
 
 
 def monochrome(size, transform):
-    """White silhouette: sun, peaks and book, with thin gaps between them."""
+    """White silhouette, with a thin gap wherever one part lies over another."""
     c = Canvas(size, transform)
-    scale = (transform(1, 0)[0] - transform(0, 0)[0])
-    shapes, union = peak_masks(c)
-    pl, pr, cl, cr = book_shapes(c)
-    book = c.mask()
-    bd = ImageDraw.Draw(book)
-    for s in (cl, cr):
-        bd.polygon(c.pts(s), fill=255)
-    gap = int(16 * c.px * scale)
+    scale = c.pt(1, 0)[0] - c.pt(0, 0)[0]
+    gap = int(15 * scale)
     gap += 1 - gap % 2
-    book_big = book.filter(ImageFilter.MaxFilter(gap))
-    peaks = ImageChops.subtract(union, book_big)
-    # keep the peaks above the (wavy) ground line only
-    ground = []
-    x = -2000
-    while x <= W + 2000:
-        ground.append((x, GROUND_Y + 9 * math.sin(x / 62.0)))
-        x += 30
-    ground += [(W + 2000, 1500), (-2000, 1500)]
-    gm = c.mask()
-    ImageDraw.Draw(gm).polygon(c.pts(ground), fill=255)
-    peaks = ImageChops.multiply(peaks, ImageChops.invert(gm))
-    sun = c.mask()
-    sx, sy, sr = SUN
-    ex, ey = c.pt(sx, sy)
-    rr = sr * c.px * scale
-    ImageDraw.Draw(sun).ellipse([ex - rr, ey - rr, ex + rr, ey + rr], fill=255)
-    peaks_big = peaks.filter(ImageFilter.MaxFilter(gap))
-    sun = ImageChops.subtract(sun, peaks_big)
     out = c.mask()
-    for m in (peaks, book, sun):
+    shapes = [petal(a, length, half, BASE) for a, length, half, _, _ in PETALS]
+    shapes += [leaf(-1), leaf(1), nib()]
+    for points in shapes:
+        m = poly_mask(c, points)
+        out = ImageChops.subtract(out, m.filter(ImageFilter.MaxFilter(gap)))
         out = ImageChops.lighter(out, m)
+    nib_cuts(c, out, 0)
+    out = ImageChops.lighter(out, poly_mask(c, star(*STAR)))
     layer = Image.new("RGBA", (c.n, c.n), (255, 255, 255, 0))
     layer.putalpha(out)
     return layer.resize((size, size), Image.LANCZOS)
@@ -305,16 +292,15 @@ def monochrome(size, transform):
 # --------------------------------------------------------------------------
 # Composition and output
 # --------------------------------------------------------------------------
-def adaptive_transform(s=0.86):
+def adaptive_transform(s=0.80):
     """Keeps the artwork inside the 66 dp safe zone of a 108 dp icon."""
-    return lambda x, y: (512 + (x - 512) * s, 512 + (y - 571) * s)
+    return lambda x, y: (512 + (x - 512) * s, 512 + (y - 505) * s)
 
 
 def full_icon(size, fit=1.0):
-    """Sky + artwork, full bleed. `fit` < 1 leaves a margin (maskable icons)."""
+    """Background + artwork, full bleed. `fit` < 1 leaves a margin (maskable icons)."""
     bg = background(size).resize((size, size), Image.LANCZOS)
-    tf = (lambda x, y: (512 + (x - 512) * 1.07, 520 + (y - 571) * 1.07)) if fit == 1.0 else \
-        adaptive_transform(fit)
+    tf = adaptive_transform(1.12 if fit == 1.0 else fit)
     fg = foreground(size, tf)
     return Image.alpha_composite(bg, fg)
 
@@ -365,7 +351,7 @@ def main():
     save(rounded(full_icon(192)).resize((48, 48), Image.LANCZOS), "web/favicon.png")
     save(rounded(full_icon(192)), "web/icons/Icon-192.png")
     save(rounded(master.resize((512, 512), Image.LANCZOS)), "web/icons/Icon-512.png")
-    mask512 = full_icon(512, fit=0.80)
+    mask512 = full_icon(512, fit=0.82)
     save(mask512, "web/icons/Icon-maskable-512.png")
     save(mask512.resize((192, 192), Image.LANCZOS), "web/icons/Icon-maskable-192.png")
     print("icon files written")

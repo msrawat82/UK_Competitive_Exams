@@ -369,7 +369,11 @@ void main() {
         'mech_thermal': 0.15,
       };
       minimum.forEach((subject, share) {
-        final all = repo.questions.where((q) => q.subject == subject).toList();
+        // Figure questions are a format of their own, so the share is taken
+        // among the questions asked in words.
+        final all = repo.questions
+            .where((q) => q.subject == subject && !q.hasFigure)
+            .toList();
         final styled = all.where((q) => style.hasMatch(q.text.en)).length;
         expect(styled / all.length, greaterThanOrEqualTo(share),
             reason: '$subject: $styled of ${all.length} are exam-style');

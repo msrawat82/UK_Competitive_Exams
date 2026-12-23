@@ -63,8 +63,8 @@ def text_layer():
 
 
 def scene():
-    # Sky, then the icon's sun, peaks and book scaled to fit the right side.
-    s, tx, ty = 0.74, 366, -174
+    # The icon's background, with its flower scaled to fit the right side.
+    s, tx, ty = 0.52, 510, -13
     tf = lambda x, y: (x * s + tx, y * s + ty)
     bg = icon.background(1024).resize((1024, 1024), Image.LANCZOS)
     fg = icon.foreground(1024, tf)

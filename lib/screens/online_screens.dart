@@ -12,6 +12,7 @@ import '../theme.dart';
 import '../widgets/ui_helpers.dart';
 import 'category_screen.dart';
 import 'uttarakhand_corner.dart';
+import '../widgets/fit_text.dart';
 
 /// Turns job alerts on or off. Turning them on asks for permission to show
 /// notifications first and stays off if it is refused.
@@ -79,6 +80,9 @@ Future<String?> askBoardName(BuildContext context) async {
 }
 
 /// "Your rank among everyone who took this set" on the result screen.
+///
+/// Opening a result only reads the leaderboard. A score is published when the
+/// learner taps "Publish my score", and only for the first attempt of a set.
 class RankCard extends StatefulWidget {
   const RankCard({super.key, required this.result});
 
@@ -89,30 +93,52 @@ class RankCard extends StatefulWidget {
 }
 
 class _RankCardState extends State<RankCard> {
-  Future<RankResult>? _rank;
+  /// Null inside the future: this learner has no score on this set yet.
+  Future<RankResult?>? _rank;
 
-  void _load() {
-    final r = widget.result;
-    final t = r.test;
+  String get _board {
+    final t = widget.result.test;
+    return boardIdFor(t.exam.id, t.paper.id, t.setIndex);
+  }
+
+  void _show(Future<RankResult?> lookup) {
     final state = AppScope.read(context);
-    final name = state.boardName.isEmpty
-        ? Strings.get('board_default_name', AppLang.en)
-        : state.boardName;
-    final board = boardIdFor(t.exam.id, t.paper.id, t.setIndex);
+    final board = _board;
     setState(() {
-      _rank = CloudService.instance
-          .submitScore(
-        boardId: board,
-        name: name,
-        score: r.score,
-        maxScore: r.maxScore,
-        seconds: r.timeTakenSeconds,
-      )
-          .then((rank) {
-        state.saveRank(board, rank.rank, rank.total);
+      _rank = lookup.then((rank) {
+        if (rank != null) state.saveRank(board, rank.rank, rank.total);
         return rank;
       });
     });
+  }
+
+  void _load() => _show(CloudService.instance.currentRank(_board));
+
+  void _publish() {
+    final r = widget.result;
+    _show(CloudService.instance.submitScore(
+      boardId: _board,
+      name: _name(AppScope.read(context), AppLang.en),
+      score: r.score,
+      maxScore: r.maxScore,
+      seconds: r.timeTakenSeconds,
+    ));
+  }
+
+  String _name(AppState state, AppLang lang) => state.boardName.isEmpty
+      ? Strings.get('board_default_name', lang)
+      : state.boardName;
+
+  /// Whether this set had no earlier attempt, so this score may be published.
+  bool _firstAttempt(AppState state) {
+    final t = widget.result.test;
+    return state.attempts
+            .where((a) =>
+                a.examId == t.exam.id &&
+                a.paperId == t.paper.id &&
+                a.setIndex == t.setIndex)
+            .length <=
+        1;
   }
 
   @override
@@ -133,13 +159,11 @@ class _RankCardState extends State<RankCard> {
     if (!state.online || widget.result.test.isSample) {
       return const SizedBox.shrink();
     }
-    final theme = Theme.of(context);
-    final lang = context.lang;
     return Card(
       margin: const EdgeInsets.only(top: 10),
       child: Padding(
         padding: const EdgeInsets.all(14),
-        child: FutureBuilder<RankResult>(
+        child: FutureBuilder<RankResult?>(
           future: _rank,
           builder: (context, snap) {
             if (snap.connectionState != ConnectionState.done) {
@@ -161,58 +185,84 @@ class _RankCardState extends State<RankCard> {
                     onPressed: _load, child: Text(context.t('try_again'))),
               ]);
             }
-            final r = snap.data!;
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(children: [
-                  const Icon(Icons.leaderboard,
-                      color: Color(0xFFFFB300), size: 32),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                              Strings.format(
-                                  'rank_of', lang, {'r': r.rank, 'n': r.total}),
-                              style: theme.textTheme.titleLarge
-                                  ?.copyWith(fontWeight: FontWeight.w800)),
-                          Text(Strings.format(
-                              'rank_better', lang, {'p': r.betterThanPercent})),
-                        ]),
-                  ),
-                ]),
-                if (!r.firstAttempt)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: Text(
-                        Strings.format('rank_first_only', lang,
-                            {'s': formatNumber(r.myScore)}),
-                        style: theme.textTheme.bodySmall),
-                  ),
-                const SizedBox(height: 6),
-                Wrap(spacing: 8, children: [
-                  OutlinedButton.icon(
-                    icon: const Icon(Icons.emoji_events_outlined),
-                    label: Text(context.t('top_10')),
-                    onPressed: () => showLeaderboard(context, r),
-                  ),
-                  TextButton.icon(
-                    icon: const Icon(Icons.badge_outlined),
-                    label: Text(Strings.format('board_as', lang, {
-                      'n': state.boardName.isEmpty
-                          ? context.t('board_default_name')
-                          : state.boardName
-                    })),
-                    onPressed: () => askBoardName(context),
-                  ),
-                ]),
-              ],
-            );
+            final r = snap.data;
+            if (r != null) return _ranked(context, state, r);
+            return _firstAttempt(state)
+                ? _ask(context, state)
+                : Text(context.t('rank_retry_note'));
           },
         ),
       ),
+    );
+  }
+
+  Widget _ask(BuildContext context, AppState state) {
+    final theme = Theme.of(context);
+    final lang = context.lang;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(context.t('rank_ask_title'),
+            style: theme.textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w700)),
+        const SizedBox(height: 6),
+        Text(Strings.format('rank_ask_body', lang, {
+          's': formatNumber(widget.result.score),
+          'm': formatNumber(widget.result.maxScore),
+          'n': _name(state, lang),
+        })),
+        const SizedBox(height: 10),
+        Wrap(spacing: 8, runSpacing: 4, children: [
+          FilledButton.icon(
+            icon: const Icon(Icons.leaderboard),
+            label: Text(context.t('rank_publish')),
+            onPressed: _publish,
+          ),
+          TextButton.icon(
+            icon: const Icon(Icons.badge_outlined),
+            label: Text(context.t('rank_change_name')),
+            onPressed: () => askBoardName(context),
+          ),
+        ]),
+      ],
+    );
+  }
+
+  Widget _ranked(BuildContext context, AppState state, RankResult r) {
+    final theme = Theme.of(context);
+    final lang = context.lang;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(children: [
+          const Icon(Icons.leaderboard, color: Color(0xFFFFB300), size: 32),
+          const SizedBox(width: 12),
+          Expanded(
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(Strings.format('rank_of', lang, {'r': r.rank, 'n': r.total}),
+                  style: theme.textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w800)),
+              Text(Strings.format(
+                  'rank_better', lang, {'p': r.betterThanPercent})),
+            ]),
+          ),
+        ]),
+        if (!r.firstAttempt || r.myScore != widget.result.score)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+                Strings.format(
+                    'rank_first_only', lang, {'s': formatNumber(r.myScore)}),
+                style: theme.textTheme.bodySmall),
+          ),
+        const SizedBox(height: 6),
+        OutlinedButton.icon(
+          icon: const Icon(Icons.emoji_events_outlined),
+          label: Text(context.t('top_10')),
+          onPressed: () => showLeaderboard(context, r),
+        ),
+      ],
     );
   }
 }
@@ -379,7 +429,7 @@ class _AlertsScreenState extends State<AlertsScreen> {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const AppBarGradient(),
-        title: Text(context.t('alerts_title')),
+        title: FitText(context.t('alerts_title')),
         actions: const [PageLangToggle(), HomeButton()],
       ),
       body: ListView(

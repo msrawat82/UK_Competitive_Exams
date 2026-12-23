@@ -61,7 +61,11 @@ class FakeCloud implements CloudService {
       total: board.length,
       myScore: mine,
       firstAttempt: true,
-      top: const [],
+      top: [
+        for (final e in board.entries)
+          LeaderEntry(
+              name: e.key, score: e.value, seconds: 60, isMe: e.key == 'me'),
+      ],
     );
   }
 
@@ -98,15 +102,19 @@ void main() {
   final repo = loadRepoFromDisk();
 
   Future<AppState> open(WidgetTester tester, Widget page,
-      {bool online = true}) async {
+      {bool online = true, AppState? state}) async {
     tester.view.physicalSize = const Size(400 * 3, 900 * 3);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    final state = AppState();
-    await state.load();
-    state.setLang(AppLang.en);
+    if (state == null) {
+      state = AppState();
+      await state.load();
+      state.setLang(AppLang.en);
+    }
     if (online) state.markOnline();
-    await tester.pumpWidget(UkLearningApp(repo: repo, state: state));
+    // A new key so that reopening starts from a clean navigator.
+    await tester
+        .pumpWidget(UkLearningApp(key: UniqueKey(), repo: repo, state: state));
     await tester.pumpAndSettle();
     tester
         .state<NavigatorState>(find.byType(Navigator).first)
@@ -127,15 +135,38 @@ void main() {
         timeTakenSeconds: 600);
   }
 
+  Future<void> publish(WidgetTester tester) async {
+    await tester.scrollUntilVisible(find.text('Publish my score'), 200);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Publish my score'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('nothing is published until the learner agrees', (tester) async {
+    final fake = FakeCloud();
+    CloudService.instance = fake;
+    await open(tester, ResultScreen(result: result(30)));
+    await tester.scrollUntilVisible(find.byType(RankCard), 200);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Publish your score'), findsOneWidget);
+    expect(find.textContaining('Rank '), findsNothing);
+    expect(fake.boards.values.any((b) => b.containsKey('me')), isFalse);
+  });
+
   testWidgets('result screen shows the rank and the top 10', (tester) async {
     final fake = FakeCloud();
     CloudService.instance = fake;
     // SSC GD: 2 marks a question, so 30 correct = 60 (board has 90 and 40).
     await open(tester, ResultScreen(result: result(30)));
-    await tester.scrollUntilVisible(find.byType(RankCard), 200);
+    await publish(tester);
+    // The card sits above the button that was tapped: bring it back into view.
+    await tester
+        .ensureVisible(find.textContaining('Rank 2 of 3', skipOffstage: false));
     await tester.pumpAndSettle();
     expect(find.textContaining('Rank 2 of 3'), findsOneWidget);
     expect(find.textContaining('better than 50%'), findsOneWidget);
+    await tester.ensureVisible(find.text('Top 10'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Top 10'));
     await tester.pumpAndSettle();
     expect(find.text('me'), findsOneWidget);
@@ -145,8 +176,7 @@ void main() {
     final fake = FakeCloud();
     CloudService.instance = fake;
     final state = await open(tester, ResultScreen(result: result(30)));
-    await tester.scrollUntilVisible(find.byType(RankCard), 200);
-    await tester.pumpAndSettle();
+    await publish(tester);
     expect(state.rankOn(boardIdFor('ssc_gd', 'cbe', 0)), (2, 3));
   });
 
@@ -154,10 +184,27 @@ void main() {
     final fake = FakeCloud();
     CloudService.instance = fake;
     await open(tester, ResultScreen(result: result(50)));
+    await publish(tester);
     await open(tester, ResultScreen(result: result(5)));
     await tester.scrollUntilVisible(find.byType(RankCard), 200);
     await tester.pumpAndSettle();
     expect(find.textContaining('first attempt'), findsOneWidget);
+    expect(find.text('Publish my score'), findsNothing);
+  });
+
+  testWidgets('a second attempt cannot be published', (tester) async {
+    final fake = FakeCloud();
+    CloudService.instance = fake;
+    final state = await open(tester, ResultScreen(result: result(5)));
+    final second = result(50);
+    state
+      ..addAttempt(Attempt.fromResult(result(5), state.category))
+      ..addAttempt(Attempt.fromResult(second, state.category));
+    await open(tester, ResultScreen(result: second), state: state);
+    await tester.scrollUntilVisible(find.byType(RankCard), 200);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Only your first attempt'), findsOneWidget);
+    expect(find.text('Publish my score'), findsNothing);
   });
 
   testWidgets('no rank card when online features are off', (tester) async {

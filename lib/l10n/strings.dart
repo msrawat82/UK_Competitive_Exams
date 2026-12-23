@@ -37,7 +37,7 @@ class Strings {
     'conducting_body': ['Conducted by', 'आयोजक'],
     'posts': ['Posts', 'पद'],
     'eligibility': ['Eligibility', 'पात्रता'],
-    'applicants': ['Applicants', 'आवेदक'],
+    'applicants': ['Applicants / posts', 'आवेदक / पद'],
     'official_site': ['Official website', 'आधिकारिक वेबसाइट'],
     'exam_pattern': ['Exam pattern', 'परीक्षा पैटर्न'],
     'syllabus': ['Syllabus', 'पाठ्यक्रम'],
@@ -338,9 +338,20 @@ class Strings {
     ],
     'top_10': ['Top 10', 'शीर्ष 10'],
     'my_ranks': ['My ranks', 'मेरी रैंक'],
-    'rank_none': [
-      'Not ranked yet – take this set online',
-      'अभी रैंक नहीं – इंटरनेट से यह सेट दें'
+    'rank_none': ['Not on the leaderboard', 'लीडरबोर्ड पर नहीं'],
+    'rank_ask_title': [
+      'Publish your score to the leaderboard?',
+      'क्या अपना स्कोर लीडरबोर्ड पर प्रकाशित करें?'
+    ],
+    'rank_ask_body': [
+      'Your score ({s} of {m}), your time and the name "{n}" will be visible to everyone who takes this set. A published score cannot be changed or removed from the app.',
+      'आपका स्कोर ({m} में से {s}), लगा समय और नाम "{n}" इस सेट को देने वाले सभी को दिखेगा। प्रकाशित स्कोर ऐप से बदला या हटाया नहीं जा सकता।'
+    ],
+    'rank_publish': ['Publish my score', 'मेरा स्कोर प्रकाशित करें'],
+    'rank_change_name': ['Change name', 'नाम बदलें'],
+    'rank_retry_note': [
+      'Only your first attempt of a set can go on the leaderboard.',
+      'लीडरबोर्ड पर किसी सेट का केवल पहला प्रयास जा सकता है।'
     ],
     'rank_offline_short': [
       'Offline – connect to see your rank',
@@ -711,14 +722,17 @@ class Strings {
     'ready_notes': ['Notes read', 'पढ़े नोट्स'],
     'weak_mode_title': ['Weak-area practice', 'कमज़ोर क्षेत्र अभ्यास'],
     // ---- Paid access ----
-    'unlock_title': ['Unlock all 20 sets', 'सभी 20 सेट अनलॉक करें'],
+    'unlock_title': [
+      'Unlock all sets for this exam',
+      'इस परीक्षा के सभी सेट अनलॉक करें'
+    ],
     'unlock_sub': [
       'Sets 1 and 2 of every paper are free. Unlock the rest once – no subscription.',
       'हर पेपर के सेट 1 और 2 मुफ़्त हैं। बाकी सेट एक बार में अनलॉक करें – कोई मासिक शुल्क नहीं।',
     ],
     'unlock_b1': [
-      '18 more full-length sets for every paper',
-      'हर पेपर के 18 और पूर्ण-लंबाई सेट'
+      'Every full-length set that is ready, for each paper',
+      'हर पेपर के सभी तैयार पूर्ण-लंबाई सेट'
     ],
     'unlock_b2': [
       'Real exam pattern, timing and scoring in every set',
@@ -755,9 +769,14 @@ class Strings {
       'ख़रीदारी पूरी नहीं हुई: {e}'
     ],
     'free_sets_note': [
-      'Sets 1–2 free · Sets 3–20 need unlocking',
-      'सेट 1–2 मुफ़्त · सेट 3–20 अनलॉक करें'
+      'Sets 1–2 free · Sets 3–{n} need unlocking',
+      'सेट 1–2 मुफ़्त · सेट 3–{n} अनलॉक करें'
     ],
+    'free_sets_third': [
+      'Sets 1–2 free · Set 3 needs unlocking',
+      'सेट 1–2 मुफ़्त · सेट 3 अनलॉक करें'
+    ],
+    'free_sets_all': ['All sets are free', 'सभी सेट मुफ़्त हैं'],
     'purchases': ['Purchases', 'ख़रीदारी'],
     'notif_title': ['Notifications', 'सूचनाएँ'],
     'notif_allow': ['Allow notifications', 'सूचनाएँ चालू करें'],
@@ -801,13 +820,13 @@ class Strings {
       'इस परीक्षा की प्रगति रीसेट करें'
     ],
     'reset_exam_body': [
-      'All mock-test attempts of this exam will be deleted and sets start again from Set 1. This cannot be undone.',
-      'इस परीक्षा के सभी मॉक टेस्ट प्रयास मिट जाएँगे और सेट फिर से सेट 1 से शुरू होंगे। इसे वापस नहीं किया जा सकता।',
+      'For this exam only, this deletes:\n• Mock test results (sets start again from Set 1)\n• Unfinished tests\n• Previous years questions: your answers and scores\n\nThis cannot be undone.',
+      'केवल इस परीक्षा के लिए यह मिट जाएगा:\n• मॉक टेस्ट के परिणाम (सेट फिर से सेट 1 से शुरू होंगे)\n• अधूरे टेस्ट\n• पिछले वर्षों के प्रश्न: आपके उत्तर और अंक\n\nइसे वापस नहीं किया जा सकता।',
     ],
     'reset_all': ['Reset all progress', 'सारी प्रगति रीसेट करें'],
     'reset_all_body': [
-      'Deletes all mock-test attempts, practice scores, topics marked read, saved mistakes and your daily streak. Language and category stay. This cannot be undone.',
-      'सभी मॉक टेस्ट प्रयास, अभ्यास स्कोर, पढ़े गए टॉपिक, सहेजी गलतियाँ और दैनिक स्ट्रीक मिट जाएँगे। भाषा व वर्ग की सेटिंग बनी रहेगी। इसे वापस नहीं किया जा सकता।',
+      'This deletes:\n• Mock test results and scores\n• Unfinished tests, including written answers\n• Practice scores, weak areas and exam readiness\n• Topics marked as read\n• Saved topics and saved questions\n• Mistakes to revise\n• Previous years questions: your answers and scores\n• Daily Challenge streak and badges\n\nKept: language, category, purchases, job alerts and your leaderboard name. Scores you have already published stay on the leaderboard.\n\nThis cannot be undone.',
+      'यह सब मिट जाएगा:\n• मॉक टेस्ट के परिणाम और अंक\n• अधूरे टेस्ट, लिखे हुए उत्तर सहित\n• अभ्यास स्कोर, कमज़ोर क्षेत्र और परीक्षा तैयारी\n• पढ़े हुए चिह्नित टॉपिक\n• सहेजे गए टॉपिक और प्रश्न\n• दोहराने वाली गलतियाँ\n• पिछले वर्षों के प्रश्न: आपके उत्तर और अंक\n• दैनिक चुनौती की स्ट्रीक और बैज\n\nबना रहेगा: भाषा, वर्ग, ख़रीदारी, भर्ती सूचनाएँ और लीडरबोर्ड वाला नाम। पहले से प्रकाशित स्कोर लीडरबोर्ड पर बने रहेंगे।\n\nइसे वापस नहीं किया जा सकता।',
     ],
     'reset': ['Reset', 'रीसेट'],
     'reset_done': ['Progress reset', 'प्रगति रीसेट हो गई'],

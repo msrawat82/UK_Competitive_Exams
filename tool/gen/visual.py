@@ -254,8 +254,8 @@ def _triangle_questions(bank, rng, wanted):
                 en = f"Any two of the {k + 2} lines from the top make a triangle with the base, {base} in all."
                 hi = f"शीर्ष से निकली {k + 2} रेखाओं में से कोई भी दो, आधार के साथ एक त्रिभुज बनाती हैं: कुल {base}।"
                 if m:
-                    lines = "line" if m == 1 else "lines"
-                    en += f" The {m} parallel {lines} repeat them: {base} × {m + 1} = {n}."
+                    said = f"{m} parallel lines repeat" if m > 1 else "parallel line repeats"
+                    en += f" The {said} them: {base} × {m + 1} = {n}."
                     hi += f" {m} समांतर रेखाओं पर यही दोहराता है: {base} × {m + 1} = {n}।"
         elif sizes > 1:
             en = f"Count them size by size, smallest first: {parts} = {n}."
@@ -1165,8 +1165,9 @@ def _pie_questions(bank, rng, wanted):
         if values[i] < values[j]:
             i, j = j, i
         (a, ah), (b, bh) = names[i], names[j]
-        lead_en = f"{title_en} is shown in the pie chart. The total is {money}{total:,}."
-        lead_hi = f"{title_hi} पाई चार्ट में दिखाया गया है। कुल {money}{total:,} है।"
+        shows = f"The pie chart shows {title_en[0].lower()}{title_en[1:]}."
+        lead_en = f"{shows} The total is {money}{total:,}."
+        lead_hi = f"पाई चार्ट देखिए: {title_hi}। कुल {money}{total:,} है।"
         if kind in (0, 4):
             ans = amount[i]
             q = (f"How much is for {a}?", f"{ah} का भाग कितना है?")
@@ -1185,8 +1186,8 @@ def _pie_questions(bank, rng, wanted):
             q = (f"What is the angle of the {a} sector at the centre?", f"{ah} के खंड का केंद्रीय कोण कितना है?")
             work = f"{values[i]}% of 360 = {ans}"
         else:
-            lead_en = f"{title_en} is shown in the pie chart. The share of {a} is {money}{amount[i]:,}."
-            lead_hi = f"{title_hi} पाई चार्ट में दिखाया गया है। {ah} का भाग {money}{amount[i]:,} है।"
+            lead_en = f"{shows} The share of {a} is {money}{amount[i]:,}."
+            lead_hi = f"पाई चार्ट देखिए: {title_hi}। {ah} का भाग {money}{amount[i]:,} है।"
             ans = total
             q = ("What is the total?", "कुल कितना है?")
             work = f"{amount[i]:,} × 100 / {values[i]} = {ans:,}"

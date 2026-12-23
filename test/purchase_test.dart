@@ -115,9 +115,10 @@ void main() {
 
     await tester.tap(find.byTooltip('Set 3'));
     await tester.pumpAndSettle();
-    expect(find.text('Unlock all 20 sets'), findsWidgets);
+    expect(find.text('Unlock all sets for this exam'), findsWidgets);
     expect(find.text('Buy for ₹49.00'), findsOneWidget);
-    expect(find.text('Buy for ₹99.00'), findsOneWidget);
+    // The second offer can start below the fold of the test window.
+    expect(find.text('Buy for ₹99.00', skipOffstage: false), findsOneWidget);
 
     await tester.tap(find.text('Buy for ₹49.00'));
     await tester.pump();

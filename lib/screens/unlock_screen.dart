@@ -8,6 +8,7 @@ import '../state/app_scope.dart';
 import '../state/lang_scope.dart';
 import '../state/purchases.dart';
 import '../widgets/ui_helpers.dart';
+import '../widgets/fit_text.dart';
 
 /// Offer screen for Sets 3–20: one exam (₹49) or all exams (₹99).
 /// Pops with `true` once the exam is unlocked.
@@ -92,7 +93,7 @@ class _UnlockScreenState extends State<UnlockScreen> {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const AppBarGradient(),
-        title: Text(context.t('unlock_title')),
+        title: FitText(context.t('unlock_title')),
         actions: const [PageLangToggle(), HomeButton()],
       ),
       body: ListView(

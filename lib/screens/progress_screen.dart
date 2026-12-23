@@ -9,6 +9,7 @@ import '../widgets/engagement_widgets.dart';
 import '../widgets/progress_widgets.dart';
 import '../widgets/reset_dialog.dart';
 import '../widgets/ui_helpers.dart';
+import '../widgets/fit_text.dart';
 
 class ProgressScreen extends StatelessWidget {
   const ProgressScreen({super.key});
@@ -26,7 +27,7 @@ class ProgressScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
           flexibleSpace: const AppBarGradient(),
-          title: Text(context.t('progress')),
+          title: FitText(context.t('progress')),
           actions: const [PageLangToggle(), HomeButton()]),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),

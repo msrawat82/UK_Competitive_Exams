@@ -14,6 +14,8 @@ import 'package:uk_learning_app/state/lang_scope.dart';
 import 'package:uk_learning_app/state/purchases.dart';
 import 'package:uk_learning_app/widgets/question_figure.dart';
 
+import 'package:uk_learning_app/widgets/fit_text.dart';
+
 import 'test_helpers.dart';
 
 /// Previous year papers with official answer keys: a fourth exam tab, papers
@@ -186,7 +188,7 @@ void main() {
           }
         }
       }
-      expect(figures, 82);
+      expect(figures, 83);
     });
 
     testWidgets('a question can have a figure and figures as options',
@@ -421,8 +423,11 @@ void main() {
     testWidgets('an exam with answer keys has the tabs in the right order',
         (tester) async {
       await openExam(tester, 'uksssc_graduate');
-      final labels =
-          tester.widgetList<Tab>(find.byType(Tab)).map((t) => t.text).toList();
+      final labels = tester
+          .widgetList<FitText>(find.descendant(
+              of: find.byType(Tab), matching: find.byType(FitText)))
+          .map((t) => t.text)
+          .toList();
       expect(labels,
           ['Overview', 'Study', 'Mock Tests', 'Previous Years Questions']);
     });

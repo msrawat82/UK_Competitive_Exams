@@ -7,6 +7,7 @@ import '../theme.dart';
 import '../widgets/ui_helpers.dart';
 import 'practice_screen.dart';
 import 'subject_screen.dart';
+import '../widgets/fit_text.dart';
 
 /// Everything the student has starred: study topics and questions.
 class SavedScreen extends StatelessWidget {
@@ -35,7 +36,7 @@ class SavedScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const AppBarGradient(),
-        title: Text(context.t('saved_title')),
+        title: FitText(context.t('saved_title')),
         actions: const [PageLangToggle(), HomeButton()],
       ),
       body: ListView(

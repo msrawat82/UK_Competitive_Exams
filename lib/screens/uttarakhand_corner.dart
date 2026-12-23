@@ -9,6 +9,7 @@ import '../theme.dart';
 import '../widgets/ui_helpers.dart';
 import 'news_section.dart';
 import 'practice_screen.dart';
+import '../widgets/fit_text.dart';
 
 /// Opens [url] in the phone's browser; shows the address if that fails.
 Future<void> openOfficialLink(BuildContext context, String url) async {
@@ -91,7 +92,7 @@ class OfficialLinksScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const AppBarGradient(),
-        title: Text(context.t('links_title')),
+        title: FitText(context.t('links_title')),
         actions: const [PageLangToggle(), HomeButton()],
       ),
       body: ListView(
@@ -200,7 +201,7 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const AppBarGradient(),
-        title: Text(context.t('ca_title')),
+        title: FitText(context.t('ca_title')),
         actions: const [PageLangToggle(), HomeButton()],
       ),
       body: ListView(

@@ -17,6 +17,7 @@ import '../widgets/ui_helpers.dart';
 import 'mock_test_screen.dart';
 import 'online_screens.dart';
 import 'unlock_screen.dart';
+import '../widgets/fit_text.dart';
 
 class ResultScreen extends StatelessWidget {
   const ResultScreen({super.key, required this.result});
@@ -31,11 +32,13 @@ class ResultScreen extends StatelessWidget {
     final readySets = MockTestBuilder.uniqueSets(
         AppScope.repoOf(context), test.exam, test.paper);
 
+    final header = barTitle(
+        context, '${context.t('result')} – ${context.l(test.exam.shortName)}');
     return Scaffold(
       appBar: AppBar(
           flexibleSpace: const AppBarGradient(),
-          title: Text(
-              '${context.t('result')} – ${context.l(test.exam.shortName)}'),
+          title: header.$1,
+          bottom: header.$2,
           actions: const [PageLangToggle(), HomeButton()]),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),

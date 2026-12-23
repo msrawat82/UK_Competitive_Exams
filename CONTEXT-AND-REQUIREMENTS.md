@@ -86,7 +86,7 @@ It runs on Android (the main target) and in a web browser, both built from one F
 | `assets/content/questions/generated/` | Generated questions (one file per subject) — **do not edit** |
 | `assets/content/pyq/` | Previous-year papers (`index.json` + one file per paper) |
 | `assets/content/districts.json`, `current_affairs.json`, `diagrams.json`, `links.json`, `writing.json`, `areas.json` | District profiles, hand-checked current affairs, diagrams, official links, CAPF writing sets, weak-area map |
-| `tool/gen/` | Question generators and fact tables; `formats.py`, `enrich.py`, `enrich_more.py` build the exam-style formats, `visual.py` the figure questions |
+| `tool/gen/` | Question generators and fact tables; `formats.py`, `enrich.py`, `enrich_more.py` build the exam-style formats, `visual.py` and `visual_exams.py` the figure questions |
 | `tool/generate_questions.py` | Runs all generators and writes the generated question files, fact-file topics and writing sets |
 | `tool/validate_content.py`, `tool/shortfall.py`, `tool/format_report.py` | Content checker, pool check, exam-style share per subject |
 | `tool/build_notes.py`, `tool/notes/` | Detailed notes |
@@ -102,7 +102,9 @@ It runs on Android (the main target) and in a web browser, both built from one F
 - Each paper is a list of sections; each section names the subjects it draws from and how many questions.
 - `MockTestBuilder` shuffles each subject's pool with a fixed seed, so **set *k* is the same on every device**.
   The pool is split into non-overlapping sets: sets offered = pool ÷ questions needed (up to 20).
-- Questions with a figure or table are spaced evenly through each pool, so every set gets its share of them.
+- A figure question carries the one paper it belongs to (`mock`); only that paper's mocks ask it. Those made just for
+  mocks (`mockOnly`) are left out of practice and the daily challenge. Each paper's figure questions are dealt evenly
+  over its offered sets and spaced through each section; the rest of a section comes from the shared pool.
 - Questions are stored once per language; the page toggle shows either language without reloading.
 
 ---
@@ -135,9 +137,10 @@ It runs on Android (the main target) and in a web browser, both built from one F
   `qualifying` or `merit` as in `exams.json`). Category-wise pass marks appear only where the exam has them.
 - **20 sets per paper**, each fixed. "Start Set *k*" offers the set after the last one taken; any set can be chosen;
   each set shows its best score. Sets 1–2 are free, the rest need an unlock.
-- **Figure questions** (maths and reasoning, 562): the figure is drawn by the app from shapes stored with the question
+- **Figure questions** (maths and reasoning, 2,908; no two exams' mock tests share one): the figure is drawn by the app from shapes stored with the question
   (`fig`, `tbl`, and `of` when the four options are figures), never an image or a scan. Answers are worked out by
-  `tool/gen/visual.py` from the same data as the figure.
+  `tool/gen/visual.py` and `visual_exams.py` from the same data as the figure. `visual_exams.py` also sets, per paper,
+  the level (1–3), the mix of kinds and the subject of the charts and diagrams.
 - **Resume**: a half-finished test is saved automatically (answers, marks, position, time left; the clock stops while
   away) and its set card is highlighted. Save / Discard / Stay on leaving.
 - **Results**: score, pass/fail where it applies, per-subject and per-area breakdown, review of every question with
@@ -147,7 +150,8 @@ It runs on Android (the main target) and in a web browser, both built from one F
 - **CAPF Paper II** (descriptive): 20 timed writing sets (two essays with choice of topic, counter-argument, report,
   précis, comprehension, language) with model answers and a self-check.
 - **Reset** one exam's progress (Tests tab) or all progress (Settings → My progress).
-- **Rankings** (optional, Firebase): rank, percentile and top 10 per set, first attempt only.
+- **Rankings** (optional, Firebase): rank, percentile and top 10 per set, first attempt only. A score is
+  published only after the learner taps "Publish my score".
 
 ### 3.4 Question types ("exam-style")
 Every subject carries a real share of the formats used in the actual papers, not only one-line recall:
@@ -257,7 +261,7 @@ Progress, attempts and best scores, saved/resumable tests, Daily Challenge strea
 purchases (unlocks), language and theme. Nothing leaves the phone unless the optional online features are on.
 
 ### 4.5 Counts (current)
-25 exams, 44 papers, 20 subjects, about 19,300 generated + hand-written questions (562 with a figure or table), about 12,170 past-paper questions,
+25 exams, 44 papers, 20 subjects, about 21,700 generated + hand-written questions (2,908 with a figure or table), about 12,170 past-paper questions,
 about 190 study topics, 27 diagrams, 13 districts. Past papers add about 7 MB to the app.
 
 ---
@@ -276,6 +280,7 @@ about 190 study topics, 27 diagrams, 13 districts. Past papers add about 7 MB to
 
 ### 5.3 Privacy and security
 - No account, no personal data collected by default. Optional Firebase uses anonymous sign-in only.
+- A mock score and leaderboard name are uploaded only when the learner chooses to publish them.
 - No secrets in the repo; Firestore rules are in `firestore.rules`.
 - Release builds must use a proper signing key (not yet created).
 

@@ -336,7 +336,17 @@ class Question {
     this.figure,
     this.table,
     this.optionFigures,
+    this.mock,
+    this.mockOnly = false,
   });
+
+  /// The one paper ('examId/paperId') whose mock tests ask this question; null
+  /// for questions that any paper may ask. Figure questions have it, so that
+  /// no two exams' mock tests show the same one.
+  final String? mock;
+
+  /// True for a question kept for those mock tests, out of practice.
+  final bool mockOnly;
 
   /// District id for district-wise Uttarakhand GK questions.
   final String? district;
@@ -391,6 +401,8 @@ class Question {
         optionFigures: json['of'] is List
             ? [for (final f in json['of'] as List) QuestionFigure.fromJson(f)]
             : null,
+        mock: json['mock'] as String?,
+        mockOnly: json['mockOnly'] as bool? ?? false,
         why: (json['why'] as List?)
             ?.map((w) => w == null ? null : LText.fromJson(w))
             .toList(),

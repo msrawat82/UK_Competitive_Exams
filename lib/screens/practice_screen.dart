@@ -11,6 +11,7 @@ import '../widgets/explanation_widgets.dart';
 import '../widgets/option_tile.dart';
 import '../widgets/question_figure.dart';
 import '../widgets/ui_helpers.dart';
+import '../widgets/fit_text.dart';
 
 enum PracticeMode { subject, daily, mistakes, saved, weak, topic }
 
@@ -126,7 +127,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
       return Scaffold(
         appBar: AppBar(
             flexibleSpace: const AppBarGradient(),
-            title: Text(_title(context)),
+            title: FitText(_title(context)),
             actions: const [PageLangToggle(), HomeButton()]),
         body: Center(
           child: Padding(
@@ -150,7 +151,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
       appBar: AppBar(
         flexibleSpace: const AppBarGradient(),
         actions: const [PageLangToggle(), HomeButton()],
-        title: Text(_title(context)),
+        title: FitText(_title(context)),
       ),
       body: Column(
         children: [

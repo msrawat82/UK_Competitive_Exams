@@ -10,6 +10,7 @@ import '../widgets/diagram_view.dart';
 import '../widgets/notes_view.dart';
 import '../widgets/ui_helpers.dart';
 import 'practice_screen.dart';
+import '../widgets/fit_text.dart';
 
 /// Study notes for one subject, plus a button to practise its questions.
 class SubjectScreen extends StatelessWidget {
@@ -27,10 +28,12 @@ class SubjectScreen extends StatelessWidget {
     final total = subject.topics.length;
     final read = state.readCount(subject.id);
 
+    final header = barTitle(context, context.l(subject.name));
     return Scaffold(
       appBar: AppBar(
           flexibleSpace: const AppBarGradient(),
-          title: Text(context.l(subject.name)),
+          title: header.$1,
+          bottom: header.$2,
           actions: const [PageLangToggle(), HomeButton()]),
       floatingActionButton: questionCount == 0
           ? null
@@ -117,10 +120,12 @@ class TopicScreen extends StatelessWidget {
     final read = state.isRead(subject.id, topic.id);
     final hasNext = index < subject.topics.length - 1;
 
+    final header = barTitle(context, context.l(topic.title));
     return Scaffold(
       appBar: AppBar(
           flexibleSpace: const AppBarGradient(),
-          title: Text(context.l(topic.title)),
+          title: header.$1,
+          bottom: header.$2,
           actions: [
             IconButton(
               tooltip: context.t(

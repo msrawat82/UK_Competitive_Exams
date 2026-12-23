@@ -62,6 +62,9 @@ def main():
             visual = importlib.import_module("gen.visual")
             made = visual.add_reasoning(bank) if name == "reasoning" else visual.add_maths(bank)
             print(f"{name:14s} {made} figure questions")
+            # Every figure question is reserved for one paper's mocks, and more are made for each.
+            shared, own = importlib.import_module("gen.visual_exams").add(bank)
+            print(f"{name:14s} {shared} shared out, {own} more made for single exams")
         kept = []
         for q in bank.items:
             sig = _signature(q)
@@ -70,7 +73,8 @@ def main():
                 continue
             taken.add(sig)
             kept.append(q)
-        bank.items = kept
+        tidy = importlib.import_module("gen.common").tidy
+        bank.items, bank.topics = tidy(kept), tidy(bank.topics)
         lines = [json.dumps(q, ensure_ascii=False) for q in bank.items]
         (out_dir / f"{bank.subject}.json").write_text("[\n  " + ",\n  ".join(lines) + "\n]\n", encoding="utf-8")
         total += len(bank.items)

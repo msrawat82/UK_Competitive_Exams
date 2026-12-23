@@ -9,6 +9,7 @@ import '../state/lang_scope.dart';
 import '../theme.dart';
 import '../widgets/question_figure.dart';
 import '../widgets/ui_helpers.dart';
+import '../widgets/fit_text.dart';
 
 /// How a past paper of [exam] is marked: marks for a right answer and the
 /// fraction of that lost for a wrong one (taken from the exam's first paper).
@@ -185,11 +186,12 @@ class _PyqPaperScreenState extends State<PyqPaperScreen> {
       builder: (context, snap) {
         final paper = snap.data;
         final ready = paper != null && paper.questions.isNotEmpty;
+        final header = barTitle(context, context.l(widget.info.title));
         return Scaffold(
           appBar: AppBar(
             flexibleSpace: const AppBarGradient(),
-            title: Text(context.l(widget.info.title),
-                overflow: TextOverflow.ellipsis),
+            title: header.$1,
+            bottom: header.$2,
             actions: [
               if (ready && widget.info.keyed)
                 IconButton(
@@ -497,7 +499,7 @@ class _PyqResultScreenState extends State<PyqResultScreen> {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const AppBarGradient(),
-        title: Text(context.t('pyq_result_title')),
+        title: FitText(context.t('pyq_result_title')),
         actions: const [PageLangToggle(), HomeButton()],
       ),
       body: ListView(

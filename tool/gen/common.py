@@ -1,11 +1,43 @@
 """Shared helpers for building multiple-choice questions."""
 import json
 import random
+import re
 
 
 def T(en, hi=None):
     """Bilingual text; Hindi falls back to English when not given."""
     return {"en": en, "hi": en if hi is None else hi}
+
+
+# Words that the fact tables put after "A {a}" / "is a {b}" and that need "an" (or, after "an", need "a").
+_NEEDS_AN = "overhanging|indirect|audio|image|excel|anti-tank|indigenous|anemometer|ammeter|odometer|altimeter"
+_NEEDS_A = "rectifier|super passage"
+
+
+def _ordinal(m):
+    n = int(m.group(1))
+    return m.group(1) + ("th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th"))
+
+
+def _tidy_text(s):
+    """Grammar slips that come from filling numbers and words into a sentence template."""
+    s = re.sub(r"\b(\d+)(?:st|nd|rd|th)\b", _ordinal, s)
+    s = re.sub(r"(?<![\d.,/:^-])\b1 (day|hour|week|month|year|minute|cylinder)s\b", r"1 \1", s)
+    s = re.sub(rf"\b([Aa]) (?=(?i:{_NEEDS_AN})\b)", r"\1n ", s)
+    s = re.sub(rf"\b([Aa])n (?=(?:{_NEEDS_A})\b)", r"\1 ", s)
+    return s.replace("D.C..", "D.C.")
+
+
+def tidy(value):
+    """_tidy_text on every string of a finished question or study topic. It runs after ids, option
+    order and repeats have been settled, so it changes the wording only."""
+    if isinstance(value, str):
+        return _tidy_text(value)
+    if isinstance(value, list):
+        return [tidy(v) for v in value]
+    if isinstance(value, dict):
+        return {k: tidy(v) for k, v in value.items()}
+    return value
 
 
 def _norm(x):
